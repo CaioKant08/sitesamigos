@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sites Amigos</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4efe6;
+      color: #2b2b2b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    main { max-width: 560px; }
+    h1 { font-size: 2.6rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    p { font-size: 1.15rem; line-height: 1.6; margin-bottom: 1.5rem; }
+    button {
+      font: inherit;
+      background: #2b2b2b;
+      color: #f4efe6;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      cursor: pointer;
+    }
+    button:hover { background: #c2410c; }
+    #contador { margin-top: 1rem; font-size: 0.95rem; color: #666; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sites Amigos</h1>
+    <p>Site de teste publicado no GitHub Pages. Se você está lendo isso, a publicação funcionou.</p>
+    <button id="botao">Clique aqui</button>
+    <p id="contador">Cliques: 0</p>
+  </main>
+  <script>
+    let cliques = 0;
+    document.getElementById("botao").addEventListener("click", () => {
+      cliques++;
+      document.getElementById("contador").textContent = "Cliques: " + cliques;
+    });
+  </script>
+</body>
+</html>
