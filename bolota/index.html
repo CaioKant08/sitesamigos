@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bolota</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="trancado">
+
+  <!-- 1. ABERTURA -->
+  <section id="abertura" aria-label="Abertura">
+    <div class="ab-topo">
+      <span class="ab-pisca"></span> placar especial · transmissão exclusiva
+    </div>
+    <div class="ab-centro">
+      <p class="ab-pre">entra em campo</p>
+      <h1 class="led led-vermelho" id="ab-apelido" data-texto="BOLOTA"></h1>
+      <p class="ab-nome" id="ab-nome"></p>
+    </div>
+    <div class="letreiro" aria-hidden="true"><div class="letreiro-trilho" id="ab-letreiro"></div></div>
+    <button class="botao-grande" id="ab-entrar" type="button">
+      <span>entrar em campo</span>
+      <small>toque · com som</small>
+    </button>
+  </section>
+
+  <button id="som" class="som" type="button" aria-label="Tocar ou pausar música" hidden>
+    <span class="som-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="som-texto" id="som-texto"></span>
+  </button>
+  <audio id="musica" preload="none" loop></audio>
+
+  <main id="site">
+
+    <!-- 2. LINHA DO TEMPO -->
+    <section id="linha" class="secao">
+      <header class="secao-cab">
+        <span class="etiqueta">álbum oficial</span>
+        <h2>Do 1º ao 3º<br>ano, figurinha<br>por figurinha</h2>
+        <p class="dica">role pra colar as figurinhas</p>
+      </header>
+      <div id="anos"></div>
+    </section>
+
+    <!-- 3. FICHA DO CRAQUE -->
+    <section id="craque" class="secao secao-azul">
+      <header class="secao-cab">
+        <span class="etiqueta etiqueta-preta">ficha do craque</span>
+        <h2>Nº 67 · <span id="cq-apelido"></span></h2>
+      </header>
+
+      <div class="carta-craque">
+        <canvas id="cq-avatar" class="cq-avatar" width="20" height="24" aria-label="Bolota em pixel art"></canvas>
+        <div class="cq-info">
+          <p class="cq-rotulo">nome completo</p>
+          <p class="cq-nome" id="cq-nome"></p>
+          <p class="cq-rotulo">ama</p>
+          <ul class="cq-gostos" id="cq-gostos"></ul>
+        </div>
+      </div>
+
+      <h3 class="sub">melhores lances</h3>
+      <ol class="lances" id="lances"></ol>
+
+      <div class="aura">
+        <p class="aura-titulo">aura-ômetro</p>
+        <div class="aura-visor led led-azul" id="aura-num">0</div>
+        <div class="aura-barra"><div id="aura-barra"></div></div>
+        <button class="botao-aura" id="aura-botao" type="button">farmar aura</button>
+        <p class="aura-msg" id="aura-msg">toca aí</p>
+      </div>
+    </section>
+
+    <!-- 4. CONTADOR DE AMIZADE -->
+    <section id="contador" class="secao">
+      <header class="secao-cab">
+        <span class="etiqueta">tempo de jogo</span>
+        <h2>A gente se conhece há</h2>
+      </header>
+      <div class="placar">
+        <div class="placar-cel"><b class="led led-vermelho" id="ct-dias">0</b><span>dias</span></div>
+        <div class="placar-cel"><b class="led led-vermelho" id="ct-horas">00</b><span>horas</span></div>
+        <div class="placar-cel"><b class="led led-vermelho" id="ct-min">00</b><span>min</span></div>
+        <div class="placar-cel"><b class="led led-vermelho" id="ct-seg">00</b><span>seg</span></div>
+      </div>
+      <p class="placar-rodape">desde <span id="ct-desde"></span> · e o cronômetro não para</p>
+    </section>
+
+    <!-- 5. MAQUINA DO TEMPO -->
+    <section id="maquina" class="secao secao-preta">
+      <header class="secao-cab">
+        <span class="etiqueta">máquina do tempo</span>
+        <h2>Uma fita que<br>só roda no dia certo</h2>
+      </header>
+
+      <div class="tv" id="tv">
+        <div class="tv-corpo">
+          <div class="tv-tela" id="tv-tela">
+            <canvas class="tv-chiado" id="tv-chiado" width="120" height="90"></canvas>
+            <div class="tv-osd" id="tv-osd">
+              <div class="osd-topo"><span id="osd-modo">■ STOP</span><span>CH 06</span></div>
+              <p class="osd-aviso" id="osd-aviso">ainda não é a hora</p>
+              <p class="osd-conta" id="osd-conta">---D --:--:--</p>
+              <p class="osd-rodape" id="osd-rodape"></p>
+            </div>
+            <div class="tv-video" id="tv-video"></div>
+            <div class="tv-rolo"></div>
+          </div>
+          <div class="tv-painel">
+            <span class="tv-marca">bolotron</span>
+            <span class="tv-botoes"><i></i><i></i><i class="tv-led" id="tv-led"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vcr">
+        <div class="vcr-boca"></div>
+        <span class="vcr-relogio" id="vcr-relogio">--:--</span>
+      </div>
+
+      <button class="fita" id="fita" type="button" aria-label="Fita da máquina do tempo">
+        <span class="fita-janela"><i class="fita-roda"></i><i class="fita-roda"></i></span>
+        <span class="fita-rotulo">
+          <span class="fita-para">p/ Bolota</span>
+          <span class="fita-data" id="fita-data"></span>
+        </span>
+        <span class="fita-selo">lacrado</span>
+      </button>
+
+      <div class="rebobina">
+        <div class="rebobina-cab"><span>rebobinando</span><span id="rb-pct">0%</span></div>
+        <div class="rebobina-barra"><div id="rb-barra"></div></div>
+      </div>
+      <p class="maquina-msg" id="maquina-msg">Antes da data a fita não entra. Pode tentar.</p>
+    </section>
+
+    <!-- 6. JOGO -->
+    <section id="jogo" class="secao secao-vermelha">
+      <header class="secao-cab">
+        <span class="etiqueta etiqueta-preta">fliperama</span>
+        <h2>Bolota<br><span class="vs">vs</span><br>Ozempic</h2>
+      </header>
+      <div class="jogo-capa">
+        <canvas id="capa-jogo" width="64" height="48" aria-hidden="true"></canvas>
+        <ul class="jogo-regras">
+          <li><b>arrasta</b> o dedo pra andar</li>
+          <li><b>come</b> os brainrots que caem</li>
+          <li><b>desvia</b> do ozempic</li>
+          <li>meta: <b id="jg-meta">67</b> brainrots</li>
+        </ul>
+        <button class="botao-grande botao-preto" id="jg-abrir" type="button"><span>jogar</span><small>tela cheia</small></button>
+      </div>
+    </section>
+
+    <!-- 7. CARTA FINAL -->
+    <section id="carta" class="secao">
+      <header class="secao-cab">
+        <span class="etiqueta">carta final</span>
+        <h2>Uma última coisa</h2>
+      </header>
+      <div class="envelope">
+        <div class="envelope-selo">para<br><b id="cr-para"></b></div>
+        <div class="carta-video" id="carta-video"></div>
+      </div>
+    </section>
+
+    <!-- 8. FECHAMENTO -->
+    <section id="fim" class="secao secao-preta">
+      <p class="fim-apito">apito final</p>
+      <h2 class="led led-vermelho fim-led" data-texto="FIM"></h2>
+      <p class="fim-frase" id="fim-frase"></p>
+      <button class="link-topo" id="fim-topo" type="button">↑ voltar pro início</button>
+    </section>
+  </main>
+
+  <!-- tela cheia do jogo -->
+  <div id="arena" hidden>
+    <canvas id="tela-jogo"></canvas>
+    <div class="hud">
+      <span id="hud-pontos">0/67</span>
+      <span id="hud-vidas"></span>
+      <button id="hud-sair" type="button" aria-label="Sair do jogo">✕</button>
+    </div>
+    <div class="painel-jogo" id="painel-jogo"></div>
+  </div>
+
+  <!-- foto ampliada -->
+  <div id="zoom" hidden>
+    <figure><img id="zoom-img" alt=""><figcaption id="zoom-leg"></figcaption></figure>
+  </div>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/pixel.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/maquina.js"></script>
+  <script src="js/jogo.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+COMO COLOCAR O SITE DO BOLOTA NO AR
+
+1. TESTAR NO COMPUTADOR
+   Jeito rapido: abra a pasta "bolota" e de dois cliques no index.html.
+   Jeito mais fiel (igual ao site publicado): abra o PowerShell na pasta
+   "sitesamigos" e rode:
+       python -m http.server 8737
+   Depois abra no navegador: http://localhost:8737/bolota/
+   ("servidor local" = o seu computador fingindo ser a hospedagem.)
+
+   Para ver no tamanho de celular: aperte F12 no Chrome e clique no
+   iconezinho de celular no topo do painel.
+
+2. TESTAR A MAQUINA DO TEMPO SEM ESPERAR A DATA
+   Coloque ?agora=2027-12-16 no fim do endereco:
+       http://localhost:8737/bolota/?agora=2027-12-16
+   O site finge que ja e essa data. Toque na fita.
+
+3. PUBLICAR NO GITHUB PAGES (gratis)
+   O repositorio ja esta configurado. Toda vez que voce enviar mudancas
+   (git push) para o GitHub, o site atualiza sozinho em 1 ou 2 minutos.
+       git add bolota
+       git commit -m "atualiza site do bolota"
+       git push
+   Endereco do site:
+       https://caiokant08.github.io/sitesamigos/bolota/
+
+   Atencao: no GitHub Pages gratuito o repositorio e publico. Qualquer
+   pessoa que achar o repositorio ve as fotos e os videos.
+
+4. GRAVAR NO CARTAO NFC
+   - Instale no celular o app "NFC Tools" (Android ou iPhone).
+   - Abra o app > Escrever > Adicionar um registro > URL/URI.
+   - Cole o endereco do passo 3.
+   - Toque em Escrever e encoste o cartao no celular.
+   - Teste encostando o cartao em outro celular.
+
+5. MAQUINA DO TEMPO NO DIA DA LIBERACAO (15/12/2027)
+   - Data e nome do arquivo ficam em js/conteudo.js
+     (campos "liberacao" e "videoMaquina").
+   - A verificacao fica em js/maquina.js, funcao procuraVideo().
+   - No dia, coloque o video com o nome exato
+       bolota/videos/maquina-do-tempo.mp4
+     e faca o git push. Antes disso, NAO envie esse arquivo.
+
+6. TROCAR O CONTEUDO (para outro amigo)
+   Copie a pasta "bolota" inteira com outro nome, troque as fotos,
+   videos e audio, e edite so o js/conteudo.js.
