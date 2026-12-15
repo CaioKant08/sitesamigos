@@ -1,0 +1,21 @@
+COMO USAR ESTE MODELO (um por amigo)
+
+1. Renomeie esta pasta com o apelido, sem acento e sem espaço (ex.: bolota).
+   Esse nome vira o endereço do site.
+
+2. Preencha ficha.txt (uns 15 minutos).
+
+3. Coloque a mídia, do jeito que saiu do celular:
+     fotos/    as fotos   (veja fotos/LEIA-ME.txt para o nome dos arquivos)
+     videos/   carta-final.mp4  e, se quiser testar, maquina-do-tempo.mp4
+     audio/    musica.mp3
+
+4. Mande a pasta para o Codex junto com ESPECIFICACAO-CODEX.txt.
+   Ele comprime a mídia, devolve a pasta e começa o jogo em jogo/.
+
+5. Com a pasta comprimida, peça ao Claude:
+     "faz o site do <apelido>, a pasta está em <caminho>"
+   O Claude já sabe o resto (as regras ficam numa skill do projeto).
+
+6. Quando o jogo do Codex ficar pronto, copie a pasta jogo/ para dentro da
+   pasta do site e peça ao Claude para integrar e publicar.

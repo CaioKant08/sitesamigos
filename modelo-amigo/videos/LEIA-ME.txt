@@ -1,0 +1,14 @@
+PASTA DE VÍDEOS
+
+Dois arquivos, com estes nomes exatos:
+
+  carta-final.mp4        a carta em vídeo. Abre quando o amigo vence o jogo.
+                         Sem ela, a carta aparece em texto (ficha).
+
+  maquina-do-tempo.mp4   a mensagem que só abre na data de liberação.
+                         Opcional no zip: no site de verdade ele só é
+                         publicado no dia. Se mandar agora, serve só de teste.
+
+- Grave na vertical, de preferência.
+- Pode mandar o arquivo original; o Codex comprime depois.
+- Não mude os nomes.

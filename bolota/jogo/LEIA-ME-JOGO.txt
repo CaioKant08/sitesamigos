@@ -1,0 +1,13 @@
+JOGO DO BOLOTA (versão de referência, feita pelo Claude no beta)
+
+Ideia: o Bolota em pixel art come brainrots que caem do céu e desvia das
+canetas de ozempic. Meta: 67 (seis sete). Cada brainrot deixa ele maior.
+
+Como jogar: arrastar o dedo. 3 vidas. Depois de 3 derrotas aparece a ajuda
+(modo fácil: menos ozempic, mais devagar, +2 vidas).
+
+Onde mudar: config.js (meta, vidas, mensagem final, bordões, fotos, cores).
+Desenhos: pixel.js.
+
+Integração: segue ESPECIFICACAO-CODEX.txt (mensagens pronto, venceu, sair;
+escuta pausar e retomar).

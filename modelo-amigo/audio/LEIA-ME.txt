@@ -1,0 +1,8 @@
+PASTA DE ÁUDIO (opcional)
+
+Uma música que lembra o amigo, com o nome:  musica.mp3
+Escreva na ficha o nome da música e o artista.
+
+- Pode mandar o arquivo original; o Codex comprime depois.
+- No celular, o som só toca depois do primeiro toque na tela. O site cuida disso.
+- Sem música, deixe a pasta vazia.

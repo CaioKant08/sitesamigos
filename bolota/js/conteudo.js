@@ -58,11 +58,15 @@ window.CONTEUDO = {
   // usada so se o video nao existir
   cartaTexto: "Bolota, esse site é pra você lembrar dos três anos que a gente passou junto. Valeu por tudo.",
 
+  // jogo feito a parte (pasta jogo/). null = ainda nao tem jogo, carta fica aberta
   jogo: {
-    meta: 67,            // brainrots para vencer (seis sete)
-    vidas: 3,
-    mensagemFinal: "parabéns"
+    pasta: "jogo/index.html",
+    premio: "Vence o jogo pra destravar a carta final."
   },
 
-  despedida: "Fim de jogo. Mas a resenha continua."
+  // nome curto do site, usado para guardar no celular que ele venceu
+  chave: "bolota",
+
+  despedida: "Fim de jogo. Mas a resenha continua.",
+  assinatura: "" // vazio: o site nao assina
 };

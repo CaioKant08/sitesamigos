@@ -17,7 +17,7 @@
     </div>
     <div class="ab-centro">
       <p class="ab-pre">entra em campo</p>
-      <h1 class="led led-vermelho" id="ab-apelido" data-texto="BOLOTA"></h1>
+      <h1 class="led led-vermelho" id="ab-apelido"></h1>
       <p class="ab-nome" id="ab-nome"></p>
     </div>
     <div class="letreiro" aria-hidden="true"><div class="letreiro-trilho" id="ab-letreiro"></div></div>
@@ -27,10 +27,10 @@
     </button>
   </section>
 
-  <button id="som" class="som" type="button" aria-label="Tocar ou pausar música" hidden>
+  <button id="som" class="som" type="button" aria-label="Tocar ou pausar a música" hidden>
     <span class="som-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="som-texto" id="som-texto"></span>
   </button>
+  <div class="som-aviso" id="som-aviso" aria-live="polite"></div>
   <audio id="musica" preload="none" loop></audio>
 
   <main id="site">
@@ -40,9 +40,10 @@
       <header class="secao-cab">
         <span class="etiqueta">álbum oficial</span>
         <h2>Do 1º ao 3º<br>ano, figurinha<br>por figurinha</h2>
-        <p class="dica">role pra colar as figurinhas</p>
+        <p class="dica">arrasta pro lado · toca pra virar</p>
       </header>
       <div id="anos"></div>
+      <p class="album-placar">figurinhas coladas <b id="album-conta">0/0</b></p>
     </section>
 
     <!-- 3. FICHA DO CRAQUE -->
@@ -74,19 +75,28 @@
       </div>
     </section>
 
+    <!-- 3b. VIOLAO -->
+    <section id="violao" class="secao secao-preta">
+      <header class="secao-cab">
+        <span class="etiqueta">intervalo musical</span>
+        <h2>O violão<br>do <span id="vl-apelido"></span></h2>
+        <p class="dica">escolhe o acorde · passa o dedo nas cordas</p>
+      </header>
+      <div class="acordes" id="acordes" role="group" aria-label="Acordes"></div>
+      <div class="braco" id="braco" aria-label="Cordas do violão">
+        <div class="boca-violao" aria-hidden="true"></div>
+      </div>
+      <p class="violao-rodape" id="violao-rodape">nenhuma batida ainda</p>
+    </section>
+
     <!-- 4. CONTADOR DE AMIZADE -->
     <section id="contador" class="secao">
       <header class="secao-cab">
         <span class="etiqueta">tempo de jogo</span>
-        <h2>A gente se conhece há</h2>
+        <h2>A gente se<br>conhece há</h2>
       </header>
-      <div class="placar">
-        <div class="placar-cel"><b class="led led-vermelho" id="ct-dias">0</b><span>dias</span></div>
-        <div class="placar-cel"><b class="led led-vermelho" id="ct-horas">00</b><span>horas</span></div>
-        <div class="placar-cel"><b class="led led-vermelho" id="ct-min">00</b><span>min</span></div>
-        <div class="placar-cel"><b class="led led-vermelho" id="ct-seg">00</b><span>seg</span></div>
-      </div>
-      <p class="placar-rodape">desde <span id="ct-desde"></span> · e o cronômetro não para</p>
+      <button class="placar" id="placar" type="button" aria-label="Trocar a unidade do contador"></button>
+      <p class="placar-rodape">desde <span id="ct-desde"></span> · <b>toca no placar pra trocar</b></p>
     </section>
 
     <!-- 5. MAQUINA DO TEMPO -->
@@ -96,22 +106,31 @@
         <h2>Uma fita que<br>só roda no dia certo</h2>
       </header>
 
+      <div class="placa-data">
+        <span class="placa-rotulo" id="placa-rotulo">abre em</span>
+        <strong id="placa-data"></strong>
+        <span class="placa-falta" id="placa-falta"></span>
+      </div>
+
       <div class="tv" id="tv">
         <div class="tv-corpo">
           <div class="tv-tela" id="tv-tela">
             <canvas class="tv-chiado" id="tv-chiado" width="120" height="90"></canvas>
             <div class="tv-osd" id="tv-osd">
               <div class="osd-topo"><span id="osd-modo">■ STOP</span><span>CH 06</span></div>
-              <p class="osd-aviso" id="osd-aviso">ainda não é a hora</p>
-              <p class="osd-conta" id="osd-conta">---D --:--:--</p>
-              <p class="osd-rodape" id="osd-rodape"></p>
+              <div class="osd-meio">
+                <p class="osd-aviso" id="osd-aviso">faltam</p>
+                <p class="osd-dias" id="osd-dias">---</p>
+                <p class="osd-unidade" id="osd-unidade">dias</p>
+              </div>
+              <p class="osd-relogio" id="osd-relogio">--h --m --s</p>
             </div>
             <div class="tv-video" id="tv-video"></div>
             <div class="tv-rolo"></div>
           </div>
           <div class="tv-painel">
             <span class="tv-marca">bolotron</span>
-            <span class="tv-botoes"><i></i><i></i><i class="tv-led" id="tv-led"></i></span>
+            <span class="tv-botoes"><i></i><i></i><i class="tv-led"></i></span>
           </div>
         </div>
       </div>
@@ -131,7 +150,7 @@
       </button>
 
       <div class="rebobina">
-        <div class="rebobina-cab"><span>rebobinando</span><span id="rb-pct">0%</span></div>
+        <div class="rebobina-cab"><span>do dia que a gente se conheceu até a abertura</span><span id="rb-pct">0%</span></div>
         <div class="rebobina-barra"><div id="rb-barra"></div></div>
       </div>
       <p class="maquina-msg" id="maquina-msg">Antes da data a fita não entra. Pode tentar.</p>
@@ -145,47 +164,40 @@
       </header>
       <div class="jogo-capa">
         <canvas id="capa-jogo" width="64" height="48" aria-hidden="true"></canvas>
-        <ul class="jogo-regras">
-          <li><b>arrasta</b> o dedo pra andar</li>
-          <li><b>come</b> os brainrots que caem</li>
-          <li><b>desvia</b> do ozempic</li>
-          <li>meta: <b id="jg-meta">67</b> brainrots</li>
-        </ul>
+        <p class="jogo-premio" id="jogo-premio"></p>
         <button class="botao-grande botao-preto" id="jg-abrir" type="button"><span>jogar</span><small>tela cheia</small></button>
       </div>
     </section>
 
     <!-- 7. CARTA FINAL -->
-    <section id="carta" class="secao">
+    <section id="carta" class="secao secao-carta">
       <header class="secao-cab">
         <span class="etiqueta">carta final</span>
-        <h2>Uma última coisa</h2>
+        <h2 class="titulo-calmo">Uma última coisa</h2>
       </header>
-      <div class="envelope">
-        <div class="envelope-selo">para<br><b id="cr-para"></b></div>
-        <div class="carta-video" id="carta-video"></div>
+      <div class="envelope" id="envelope">
+        <div class="env-fundo"></div>
+        <div class="env-carta" id="env-carta"><div class="carta-video" id="carta-video"></div></div>
+        <div class="env-frente">
+          <span class="env-para">para <b id="cr-para"></b></span>
+        </div>
+        <div class="env-aba"></div>
+        <button class="env-lacre" id="env-lacre" type="button"><span id="lacre-txt">67</span></button>
       </div>
+      <p class="carta-status" id="carta-status"></p>
+      <button class="botao-grande" id="carta-acao" type="button" hidden></button>
     </section>
 
     <!-- 8. FECHAMENTO -->
     <section id="fim" class="secao secao-preta">
-      <p class="fim-apito">apito final</p>
-      <h2 class="led led-vermelho fim-led" data-texto="FIM"></h2>
+      <div class="album-final" id="album-final" aria-hidden="true"></div>
+      <p class="fim-apito" id="fim-album"></p>
+      <h2 class="led led-vermelho fim-led" id="fim-led"></h2>
       <p class="fim-frase" id="fim-frase"></p>
+      <p class="fim-assina" id="fim-assina"></p>
       <button class="link-topo" id="fim-topo" type="button">↑ voltar pro início</button>
     </section>
   </main>
-
-  <!-- tela cheia do jogo -->
-  <div id="arena" hidden>
-    <canvas id="tela-jogo"></canvas>
-    <div class="hud">
-      <span id="hud-pontos">0/67</span>
-      <span id="hud-vidas"></span>
-      <button id="hud-sair" type="button" aria-label="Sair do jogo">✕</button>
-    </div>
-    <div class="painel-jogo" id="painel-jogo"></div>
-  </div>
 
   <!-- foto ampliada -->
   <div id="zoom" hidden>
@@ -195,7 +207,9 @@
   <script src="js/conteudo.js"></script>
   <script src="js/pixel.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/violao.js"></script>
   <script src="js/maquina.js"></script>
-  <script src="js/jogo.js"></script>
+  <script src="js/ponte-jogo.js"></script>
+  <script src="js/carta.js"></script>
 </body>
 </html>

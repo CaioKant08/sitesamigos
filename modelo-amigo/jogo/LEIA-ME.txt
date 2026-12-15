@@ -1,0 +1,12 @@
+PASTA DO JOGO
+
+Fica vazia até o Codex entregar o jogo.
+
+Quando estiver pronto, esta pasta terá pelo menos:
+  jogo/index.html
+  (mais CSS, JavaScript, imagens e sons do próprio jogo)
+
+Regras do jogo e da integração: ESPECIFICACAO-CODEX.txt, na raiz do zip.
+
+Enquanto estiver vazia, o site mostra a seção do jogo como "em breve"
+e a carta final fica liberada.

@@ -16,6 +16,12 @@ COMO COLOCAR O SITE DO BOLOTA NO AR
        http://localhost:8737/bolota/?agora=2027-12-16
    O site finge que ja e essa data. Toque na fita.
 
+   TESTAR A CARTA TRANCADA
+   A carta so abre depois de vencer o jogo. O celular lembra da vitoria.
+       ?venceu=0   apaga a vitoria (carta trancada de novo)
+       ?venceu=1   finge que ja venceu
+   O jogo fica em jogo/ e funciona sozinho: jogo/index.html.
+
 3. PUBLICAR NO GITHUB PAGES (gratis)
    O repositorio ja esta configurado. Toda vez que voce enviar mudancas
    (git push) para o GitHub, o site atualiza sozinho em 1 ou 2 minutos.

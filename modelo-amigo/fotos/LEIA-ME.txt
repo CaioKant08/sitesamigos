@@ -1,0 +1,16 @@
+PASTA DE FOTOS
+
+Nome de cada arquivo:  [ano]_[o-que-mostra].jpg
+  1ano_festa-junina.jpg
+  2ano_viagem-da-turma.jpg
+  3ano_formatura.jpg
+  extra_camisa-do-time.jpg     (lembra o amigo, mas não tem ano)
+
+- Sempre comece com 1ano_, 2ano_, 3ano_ ou extra_.
+- O resto do nome vira a legenda: hífen no lugar de espaço, sem acento.
+- Duas fotos do mesmo momento: termine com número (festa-junina2.jpg).
+- Entre 10 e 30 fotos boas é o ideal.
+- Pode colocar do jeito que saíram do celular (jpg, png ou heic):
+  o Codex comprime e converte depois.
+- Foto em que o amigo aparece bem (rosto visível): coloque "_destaque" no
+  fim do nome (ex.: 3ano_formatura_destaque.jpg). Ajuda a escolher a capa.

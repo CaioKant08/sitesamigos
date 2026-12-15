@@ -1,0 +1,111 @@
+ESPECIFICAÇÃO PARA O CODEX — MÍDIA E JOGO
+
+Contexto: site-presente de recordação do ensino médio, aberto no celular por
+um cartão NFC. O site é feito por outra pessoa (Claude). Você cuida de duas
+coisas: (A) comprimir a mídia e (B) fazer o jogo na pasta jogo/.
+Os dados do amigo estão em ficha.txt. Não invente fatos sobre ele(a) e
+respeite o campo "O que NÃO pode aparecer".
+
+==================================================================
+PARTE A — MÍDIA (fazer primeiro e devolver a pasta)
+==================================================================
+Comprima no lugar, mantendo os nomes (só a extensão pode mudar para .jpg).
+
+Fotos (fotos/)
+- JPG, lado maior 1600 px, qualidade ~80. Meta: até 350 KB cada.
+- Corrija a rotação (EXIF) e remova metadados (localização do GPS!).
+- HEIC e PNG viram JPG com o mesmo nome.
+
+Vídeos (videos/)
+- MP4, H.264 + AAC, até 720 px no lado menor, 30 fps,
+  com "faststart" (começa a tocar antes de baixar tudo).
+- Meta: até 25 MB cada. Mantenha a orientação original.
+- Gere também a capa: carta-final-capa.jpg (um quadro bom do vídeo, 720 px).
+
+Áudio (audio/)
+- musica.mp3 em 128 kbps.
+
+Ao terminar, liste os tamanhos antes/depois.
+
+==================================================================
+PARTE B — JOGO
+==================================================================
+1. IDEIA
+   Você cria a ideia, os personagens, a arte e a mecânica a partir da ficha
+   (gostos, bordões, piadas internas, memórias, cores). Pode usar fotos da
+   pasta fotos/. O jogo deve parecer feito para essa pessoa.
+
+2. DURAÇÃO E DIFICULDADE
+   - Uma partida vencedora leva de 3 a 5 minutos.
+   - Tela inicial, progresso visível (pontos, fases ou barra) e tela final
+     de vitória com uma mensagem curta.
+   - TEM que ser vencível por qualquer pessoa: vencer o jogo destrava a
+     carta final do site. Depois de 3 derrotas, ofereça uma ajuda (modo
+     fácil, mais vidas, menos velocidade). Ninguém pode ficar preso.
+
+3. REGRAS TÉCNICAS
+   - Pasta independente: jogo/index.html + seus próprios CSS, JS, imagens
+     e sons. Caminhos relativos. Nada fora de jogo/ (copie para
+     jogo/assets/ as fotos que usar, já comprimidas).
+   - HTML, CSS e JavaScript puros, sem CDN e sem internet. Biblioteca só se
+     for indispensável, pequena e salva dentro de jogo/.
+   - Tamanho total de jogo/: até 8 MB.
+   - Funciona abrindo jogo/index.html direto (duplo clique) e em servidor.
+   - Celular na vertical, 360 a 430 px de largura, só toque. Ocupe 100% da
+     largura e da altura da janela, respeite as áreas seguras do iPhone
+     (env(safe-area-inset-*)) e adapte quando a janela mudar de tamanho.
+   - Bloqueie rolagem e zoom durante o jogo (touch-action: none).
+   - 60 fps num Android intermediário. devicePixelRatio limitado a 2.
+   - Pause sozinho quando a aba ficar escondida (visibilitychange).
+   - Som só depois do primeiro toque, com botão de mudo.
+   - Proibido: alert/confirm/prompt, window.open, mudar a página de cima
+     (window.top.location), depender da API de tela cheia (o site já faz
+     a tela cheia; o iPhone não suporta essa API).
+   - Cores, fontes e textos do amigo num só lugar: jogo/config.js
+     (ex.: window.JOGO_CONFIG = { cores: {...}, apelido: "...", ... }).
+     Assim o visual pode ser ajustado para combinar com o site.
+   - localStorage (memória do navegador) só com chaves começando por "jogo-".
+
+4. INTEGRAÇÃO COM O SITE (obrigatório)
+   O site abre o jogo assim: <iframe src="jogo/index.html"> numa camada fixa
+   que ocupa a tela toda. Iframe = uma página dentro da outra. As duas
+   conversam por mensagens (postMessage). Use exatamente estes formatos:
+
+   Jogo -> site  (envie só se estiver dentro do site: window.parent !== window)
+
+     window.parent.postMessage({ origem: "jogo", tipo: "pronto" }, "*");
+         quando o jogo terminar de carregar.
+
+     window.parent.postMessage({ origem: "jogo", tipo: "venceu", pontos: 123 }, "*");
+         assim que o jogador vencer (toda vez que vencer). É isso que
+         destrava a carta. "pontos" é opcional.
+
+     window.parent.postMessage({ origem: "jogo", tipo: "sair" }, "*");
+         quando o jogador tocar no botão "voltar ao site" do jogo.
+         Esse botão deve existir na tela inicial, na pausa e na tela final.
+         Fora do site (abrindo o jogo sozinho), esconda esse botão.
+
+   Site -> jogo  (escute com window.addEventListener("message", ...))
+
+     { origem: "site", tipo: "pausar" }
+         o site vai esconder o jogo: pare o loop e todos os sons.
+
+     { origem: "site", tipo: "retomar" }
+         o jogador voltou: mostre a tela de pausa com "continuar"
+         (não volte a rodar sozinho).
+
+   Ignore mensagens sem origem "site".
+
+   O site cuida de: botão X de fechar, pausar e retomar a música do site,
+   voltar ao mesmo ponto da página e guardar que o amigo venceu.
+
+5. TESTE DA INTEGRAÇÃO
+   Abra ferramentas/testar-jogo.html (está neste zip). Ele carrega o jogo
+   como o site carrega, mostra as mensagens recebidas e tem botões de
+   pausar/retomar. Confira: "pronto" ao abrir, "venceu" ao vencer, "sair"
+   no botão, pausa e retomada funcionando, nenhum erro no console.
+
+6. ENTREGA
+   - A pasta jogo/ completa.
+   - jogo/LEIA-ME-JOGO.txt com: ideia em 2 linhas, como jogar, tempo médio
+     de uma vitória, o que usou da ficha e onde mudar cores e textos.

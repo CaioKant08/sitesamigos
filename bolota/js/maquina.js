@@ -1,18 +1,16 @@
 /* MAQUINA DO TEMPO
    Antes da data: so contagem regressiva. O caminho do video nem e montado.
-   Depois da data: toque na fita -> a pagina procura videos/maquina-do-tempo.mp4.
-   Se existir, toca na TV. Se nao, mostra "a mensagem ainda sera publicada".
-
-   Para testar sem esperar: abra o site com ?agora=2027-12-16 no fim do endereco. */
+   Depois da data: toque na fita -> a pagina procura o video (conteudo.js,
+   campo videoMaquina). Se existir, toca na TV. Se nao, "a mensagem ainda sera publicada".
+   Teste sem esperar: ?agora=2027-12-16 no fim do endereco. */
 (function () {
   var C = window.CONTEUDO;
   var $ = function (id) { return document.getElementById(id); };
-  var dataBR = window.UTIL.dataBR;
+  var U = window.UTIL;
 
   var liberacao = new Date(C.liberacao);
   var conhecemos = new Date(C.conhecemos);
 
-  // relogio "de mentira" so para teste (?agora=AAAA-MM-DD)
   var desvio = 0;
   var simulado = new URLSearchParams(location.search).get("agora");
   if (simulado) {
@@ -26,17 +24,27 @@
   var msg = $("maquina-msg");
   var estado = "esperando"; // esperando | liberado | rodando | sem-video | tocando
 
-  $("fita-data").textContent = "não assistir antes de " + dataBR(liberacao);
+  $("fita-data").textContent = "não assistir antes de " + U.dataBR(liberacao);
+  $("placa-data").textContent = U.dataExtenso(liberacao);
 
-  function dois(n) { return String(n).padStart(2, "0"); }
+  // "daqui a 1 ano", "daqui a 3 meses", "daqui a 12 dias"
+  function falta(ms) {
+    var dias = Math.ceil(ms / 86400000);
+    if (dias >= 360) {
+      var anos = Math.round(dias / 365);
+      return "daqui a " + (anos <= 1 ? "1 ano" : anos + " anos");
+    }
+    if (dias >= 45) return "daqui a " + Math.round(dias / 30.4) + " meses";
+    if (dias > 1) return "daqui a " + dias + " dias";
+    return "é amanhã";
+  }
 
   function tick() {
     var t = agora();
     var rel = new Date(t);
-    $("vcr-relogio").textContent = dois(rel.getHours()) + ":" + dois(rel.getMinutes());
+    $("vcr-relogio").textContent = U.dois(rel.getHours()) + ":" + U.dois(rel.getMinutes());
 
-    var total = liberacao - conhecemos;
-    var pct = Math.max(0, Math.min(1, (t - conhecemos) / total));
+    var pct = Math.max(0, Math.min(1, (t - conhecemos) / (liberacao - conhecemos)));
     $("rb-barra").style.width = (pct * 100).toFixed(2) + "%";
     $("rb-pct").textContent = (pct * 100).toFixed(1) + "%";
 
@@ -44,24 +52,24 @@
       var s = Math.max(0, Math.floor((liberacao - t) / 1000));
       if (s === 0) return libera();
       var dias = Math.floor(s / 86400);
-      $("osd-conta").textContent = String(dias).padStart(3, "0") + "D " + dois(Math.floor(s / 3600) % 24) + ":" + dois(Math.floor(s / 60) % 60) + ":" + dois(s % 60);
+      $("osd-dias").textContent = dias;
+      $("osd-unidade").textContent = dias === 1 ? "dia" : "dias";
+      $("osd-relogio").textContent = U.dois(Math.floor(s / 3600) % 24) + "h " + U.dois(Math.floor(s / 60) % 60) + "m " + U.dois(s % 60) + "s";
+      $("placa-falta").textContent = falta(liberacao - t);
     }
-  }
-
-  function esperando() {
-    $("osd-modo").textContent = "■ STOP";
-    $("osd-aviso").textContent = "ainda não é a hora";
-    $("osd-rodape").textContent = "trancada até " + dataBR(liberacao);
   }
 
   function libera() {
     estado = "liberado";
     fita.classList.add("liberada");
     fita.querySelector(".fita-selo").textContent = "liberado";
+    $("placa-rotulo").textContent = "abriu em";
+    $("placa-falta").textContent = "chegou a hora";
     $("osd-modo").innerHTML = '<span class="osd-pisca">▶ PLAY</span>';
     $("osd-aviso").textContent = "chegou a hora";
-    $("osd-conta").textContent = "INSIRA A FITA";
-    $("osd-rodape").textContent = "toque na fita lá embaixo";
+    $("osd-dias").textContent = "▶";
+    $("osd-unidade").textContent = "insira a fita";
+    $("osd-relogio").textContent = "toque na fita lá embaixo";
     msg.textContent = "Agora pode. Toca na fita.";
   }
 
@@ -114,8 +122,9 @@
         caixa.textContent = "";
         $("osd-modo").textContent = "■ STOP";
         $("osd-aviso").textContent = "fita vazia";
-        $("osd-conta").textContent = "EM BREVE";
-        $("osd-rodape").textContent = "a mensagem ainda será publicada";
+        $("osd-dias").textContent = "…";
+        $("osd-unidade").textContent = "em breve";
+        $("osd-relogio").textContent = "a mensagem ainda será publicada";
         msg.textContent = "A mensagem ainda será publicada. Volta mais tarde e toca na fita de novo.";
         fita.classList.remove("entrando");
       }, 1200);
@@ -155,7 +164,7 @@
     }
   });
 
-  if (agora() >= liberacao) libera(); else esperando();
+  if (agora() >= liberacao) libera();
   tick();
   setInterval(tick, 1000);
 })();
