@@ -76,6 +76,7 @@
     var ab = $("abertura");
     ab.classList.add("saindo");
     document.body.classList.remove("trancado");
+    document.body.removeAttribute("data-caio-pausa");
     setTimeout(function () { ab.remove(); avisa("♪ " + C.musica.titulo + " · " + C.musica.artista); }, 800);
   });
 

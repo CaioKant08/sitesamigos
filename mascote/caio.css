@@ -1,0 +1,52 @@
+#caio{position:fixed;z-index:45;scroll-margin-bottom:env(safe-area-inset-bottom,0px);width:clamp(30px,3.6vw,40px);aspect-ratio:1/2;left:0;top:0;color:#161616;font:14px/1.34 Arial,sans-serif;isolation:isolate}
+#caio [hidden],#caio[hidden]{display:none}
+#caio .actor{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab;transform-origin:50% 25%}
+#caio .actor:active{cursor:grabbing}
+#caio .body{display:block;position:absolute;inset:0;transform-origin:bottom center;animation:breath 3s ease-in-out infinite;pointer-events:none}
+#caio .body svg,#caio img{position:absolute;inset:0;width:100%;height:100%}
+#caio img{filter:drop-shadow(0 2px 1px #0004)}
+#caio .shade{position:absolute;bottom:-3px;left:14%;width:72%;height:5%;border-radius:100%;background:#10102840;z-index:-1}
+#caio .talk{position:absolute;width:min(208px,calc(100vw - 40px));background:#fffdf4;padding:12px 15px 13px;border-radius:15px;border:2px solid;box-shadow:4px 4px 0 #171716;z-index:2}
+#caio .talk:after{content:'';position:absolute;width:13px;height:13px;background:#fffdf4;bottom:-9px;left:var(--tail);transform:rotate(45deg);border:solid;border-width:0 2px 2px 0}
+#caio .below:after{top:-9px;bottom:auto;transform:rotate(225deg)}
+#caio .name{color:#204ff4;font:bold 14px monospace;letter-spacing:1px}
+#caio .close{position:absolute;top:0;right:0;width:36px;height:36px;font:22px Arial}
+#caio p{margin:7px 0 0;font:inherit;text-align:left}
+#caio .next{display:inline-block;color:#204ff4;font-weight:bold;margin-top:9px}
+#caio .mini{position:absolute;bottom:0;right:0;background:#204ff4;color:white;border:2px solid #fff;border-radius:50%;width:26px;height:26px;font:bold 17px Arial;box-shadow:1px 2px #171716}
+#caio .mini:hover,#caio .next:hover{filter:brightness(.75)}
+#caio.compact{width:38px;height:38px}
+#caio.compact .actor{overflow:hidden;border-radius:50%;background:#ffdb64;border:2px solid}
+#caio.compact .body{width:86px;height:172px;left:-26px;top:1px;animation:none}
+#caio.compact .shade,#caio.compact .mini,#caio[data-motion] .mini,#caio[data-motion] .shade{display:none}
+#caio .chute{position:absolute;left:-37%;width:174%;bottom:64%;z-index:-1;transform-origin:50% 100%;display:none}
+#caio[data-motion=glide] .chute{display:block;animation:unfold .25s ease-out}
+#caio[data-motion=glide] .actor{animation:sway 1.3s ease-in-out infinite alternate}
+#caio[data-motion=drag] .actor{transform:rotate(var(--lean))}
+#caio[data-motion=fly] .actor{transform:rotate(-12deg)}
+#caio .blink{animation:blinkCaio 4.6s steps(1) infinite}
+#caio .oh,#caio .laugh,#caio .mouth{opacity:0}
+#caio[data-face=oh] .oh,#caio[data-face=laugh] .laugh{opacity:1}
+#caio.speaking:not([data-face]) .mouth{animation:chatCaio .42s steps(1) infinite}
+@keyframes blinkCaio{0%,96%,100%{opacity:0}97%{opacity:1}}
+@keyframes chatCaio{0%{opacity:1}50%{opacity:0}}
+@keyframes breath{50%{transform:scaleY(.984)}}
+@keyframes unfold{from{transform:scale(.12)}75%{transform:scale(1.06)}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media(max-height:510px){#caio{width:28px}#caio .talk{font-size:13px;padding:8px 12px;max-height:44vh;overflow:auto}}
+@media(prefers-reduced-motion:reduce){#caio *{animation:none!important}}
+
+#caio,#caio *{box-sizing:border-box}
+#caio button{border:none;background:none;padding:0;color:inherit;cursor:pointer}
+#caio .actor{cursor:grab}
+#caio .mini{background:#204ff4;color:white;border:2px solid white;right:-12px;bottom:-6px;width:22px;height:22px;font-size:15px;line-height:1}
+#caio.compact .actor{background:#ffdb64;border:2px solid}
+#caio .wing{position:absolute;width:244%;height:auto;bottom:63%;left:-72%;display:none;pointer-events:none;z-index:-1;transform-origin:50% 100%}
+#caio[data-motion=wing] .wing{display:block;animation:unfold .22s ease-out}
+#caio[data-motion=wing] .actor{animation:sway .6s ease-in-out infinite alternate}
+#caio.sick .body{filter:hue-rotate(86deg) saturate(1.4);animation:woozy .45s ease-in-out infinite alternate}
+#caio.sick .blink{animation:none;opacity:1}
+#caio.sick .mouth{display:none}
+#caio.sick .body:after{content:'✦  ✦';position:absolute;left:-15%;top:-15%;width:130%;color:#529100;font:bold 17px monospace;white-space:pre;text-shadow:1px 1px white}
+@keyframes woozy{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){#caio.sick .body{animation:none}}

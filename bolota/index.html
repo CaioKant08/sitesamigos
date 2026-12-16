@@ -8,7 +8,7 @@
   <title>Bolota</title>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body class="trancado">
+<body class="trancado" data-caio-pausa>
 
   <!-- 1. ABERTURA -->
   <section id="abertura" aria-label="Abertura">
@@ -36,7 +36,7 @@
   <main id="site">
 
     <!-- 2. LINHA DO TEMPO -->
-    <section id="linha" class="secao">
+    <section id="linha" data-caio="Arrasta o álbum pro lado e toca nas figurinhas." class="secao">
       <header class="secao-cab">
         <span class="etiqueta">álbum oficial</span>
         <h2>Do 1º ao 3º<br>ano, figurinha<br>por figurinha</h2>
@@ -47,7 +47,7 @@
     </section>
 
     <!-- 3. FICHA DO CRAQUE -->
-    <section id="craque" class="secao secao-azul">
+    <section id="craque" data-caio="Toca em tudo aqui, tem surpresa." class="secao secao-azul">
       <header class="secao-cab">
         <span class="etiqueta etiqueta-preta">ficha do craque</span>
         <h2>Nº 67 · <span id="cq-apelido"></span></h2>
@@ -76,7 +76,7 @@
     </section>
 
     <!-- 3b. VIOLAO -->
-    <section id="violao" class="secao secao-preta">
+    <section id="violao" data-caio="Toca nas cordas do violão." class="secao secao-preta">
       <header class="secao-cab">
         <span class="etiqueta">intervalo musical</span>
         <h2>O violão<br>do <span id="vl-apelido"></span></h2>
@@ -90,7 +90,7 @@
     </section>
 
     <!-- 4. CONTADOR DE AMIZADE -->
-    <section id="contador" class="secao">
+    <section id="contador" data-caio="Toca no número pra trocar a unidade." class="secao">
       <header class="secao-cab">
         <span class="etiqueta">tempo de jogo</span>
         <h2>A gente se<br>conhece há</h2>
@@ -100,7 +100,7 @@
     </section>
 
     <!-- 5. MAQUINA DO TEMPO -->
-    <section id="maquina" class="secao secao-preta">
+    <section id="maquina" data-caio="Toca na fita pra pôr na TV." class="secao secao-preta">
       <header class="secao-cab">
         <span class="etiqueta">máquina do tempo</span>
         <h2>Uma fita que<br>só roda no dia certo</h2>
@@ -157,7 +157,7 @@
     </section>
 
     <!-- 6. JOGO -->
-    <section id="jogo" class="secao secao-vermelha">
+    <section id="jogo" data-caio="Vence o jogo pra destravar a carta." class="secao secao-vermelha">
       <header class="secao-cab">
         <span class="etiqueta etiqueta-preta">fliperama</span>
         <h2>Bolota<br><span class="vs">vs</span><br>Ozempic</h2>
@@ -170,7 +170,7 @@
     </section>
 
     <!-- 7. CARTA FINAL -->
-    <section id="carta" class="secao secao-carta">
+    <section id="carta" data-caio="A carta abre depois que você vencer o jogo." class="secao secao-carta">
       <header class="secao-cab">
         <span class="etiqueta">carta final</span>
         <h2 class="titulo-calmo">Uma última coisa</h2>
@@ -189,7 +189,7 @@
     </section>
 
     <!-- 8. FECHAMENTO -->
-    <section id="fim" class="secao secao-preta">
+    <section id="fim" data-caio="Valeu por ter vindo até aqui." class="secao secao-preta">
       <div class="album-final" id="album-final" aria-hidden="true"></div>
       <p class="fim-apito" id="fim-album"></p>
       <h2 class="led led-vermelho fim-led" id="fim-led"></h2>
@@ -211,5 +211,6 @@
   <script src="js/maquina.js"></script>
   <script src="js/ponte-jogo.js"></script>
   <script src="js/carta.js"></script>
+  <script defer src="../mascote/caio.js"></script>
 </body>
 </html>
