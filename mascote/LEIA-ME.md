@@ -16,4 +16,6 @@ Durante uma partida adicione data-caio-pausa ao body. Remova ao voltar ao menu. 
 
 ## Interações
 
-Arraste devagar para posicionar, lance para cima para abrir o paraquedas ou solte rápido na horizontal para a asa-delta. Inverta a direção horizontal três vezes em 1,25 s para o enjoo. Cinco cliques rápidos fazem decolar. O botão de menos recolhe o mascote. Use as setas com o personagem em foco para movê-lo. Respeite a preferência de movimento reduzido.
+O Caio sempre volta pro canto de casa (esquerdo; `data-caio-canto="direita"` no body muda). Solte devagar e ele anda ou desce de paraquedas até o canto. Lance pra cima: paraquedas. Lance rápido pro lado: asa-delta. Balance três vezes em 1,25 s: enjoo, depois volta voando. Cinco cliques rápidos fazem decolar. O botão de menos recolhe o mascote. Respeita a preferência de movimento reduzido.
+
+Regras completas do projeto: `.claude/skills/site-de-recordacao/references/mascote.md`.

@@ -50,3 +50,5 @@
 #caio.sick .body:after{content:'✦  ✦';position:absolute;left:-15%;top:-15%;width:130%;color:#529100;font:bold 17px monospace;white-space:pre;text-shadow:1px 1px white}
 @keyframes woozy{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 @media(prefers-reduced-motion:reduce){#caio.sick .body{animation:none}}
+#caio[data-motion=walk] .actor{animation:waddle .28s ease-in-out infinite alternate}
+@keyframes waddle{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-2px)}}

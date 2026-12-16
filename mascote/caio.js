@@ -4,7 +4,7 @@ const asset=file=>new URL(file,document.currentScript.src).href
 const style=document.createElement('link')
 style.rel='stylesheet'
 style.href=asset('caio.css')
-style.onload=()=>{pet.style.visibility='';place(0,Infinity)}
+style.onload=()=>{pet.style.visibility='';place(homeX(),Infinity)}
 document.head.append(style)
 const pet=document.createElement('aside')
 pet.id='caio'
@@ -23,7 +23,7 @@ pet.innerHTML=`
 <path fill="#ff462f" stroke="#171716" stroke-width="4" d="M4 70V50H10V36H20V24H35V15H52V8H70V4H110V8H128V15H145V24H160V36H170V50H176V70Q154 51 132 70Q90 50 48 70Q26 51 4 70Z"/>
 <path fill="#fff8df" stroke="#171716" stroke-width="3" d="M48 70Q48 20 79 5H101Q132 20 132 70Q90 50 48 70Z"/>
 <path fill="#204ff4" d="M78 60V32L85 5H95L102 32V60Z"/></svg>
-<button class="actor" aria-label="Conversar com Caio. Arraste para mover ou use as setas." title="Clique ou me arraste!">
+<button class="actor" aria-label="Conversar com Caio. Arraste e solte que ele volta pro canto." title="Clique ou me arraste!">
 <span class="body"><img src="${asset('caio.png')}" draggable="false" alt="">
 <svg viewBox="0 0 887 1774" aria-hidden="true">
 <defs><g id="caio-eyes"><rect x="365" y="167" width="53" height="30" fill="#f9a25f"/><rect x="463" y="167" width="52" height="30" fill="#f9a25f"/></g></defs>
@@ -60,6 +60,9 @@ function hint(){
 const seen=new Set()
 let x=0,y=Infinity,page='',compact=false,drag=null,frame,hideTimer,faceTimer,voiceTimer,guideTimer,lastTap=-Infinity,taps=0
 const clamp=(v,max)=>Math.max(10,Math.min(v,max))
+const right=document.body.dataset.caioCanto==='direita'
+const homeX=()=>right?innerWidth:0
+const atHome=()=>Math.abs(x-clamp(homeX(),innerWidth-pet.offsetWidth-14))<3&&y>=floor()-1
 const floor=()=>innerHeight-pet.offsetHeight-16-(parseFloat(getComputedStyle(pet).scrollMarginBottom)||0)
 function place(a,b){
  x=clamp(a,innerWidth-pet.offsetWidth-14);y=clamp(b,floor())
@@ -100,8 +103,28 @@ function hop(){
 function stop(){
  cancelAnimationFrame(frame);delete pet.dataset.motion
 }
+function land(){
+ stop()
+ if(!atHome())return walk()
+ react('laugh');hop();say(['Voltei pro meu canto.'])
+}
+function walk(){
+ quiet();stop()
+ if(reduced.matches){place(homeX(),Infinity);return}
+ let prev=performance.now()
+ pet.dataset.motion='walk'
+ function move(now){
+  const dt=Math.min(.04,(now-prev)/1000);prev=now
+  const hx=clamp(homeX(),innerWidth-pet.offsetWidth-14),d=hx-x
+  if(Math.abs(d)<3){place(hx,Infinity);return land()}
+  place(x+Math.sign(d)*Math.min(Math.abs(d),240*dt),Infinity)
+  frame=requestAnimationFrame(move)
+ }
+ frame=requestAnimationFrame(move)
+}
 function toss(vx,vy,wing=false){
  quiet();stop()
+ if(reduced.matches){place(homeX(),Infinity);return}
  let prev=performance.now()
  pet.dataset.motion=wing?'wing':'fly'
  react('oh')
@@ -112,24 +135,31 @@ function toss(vx,vy,wing=false){
   if(pet.dataset.motion==='glide')vy=Math.min(165,vy)
   if(wing)vy=Math.min(135,vy)
   if(y+vy*dt<10)vy=1
+  // Descendo: o paraquedas/asa-delta puxa o Caio de volta pro canto.
+  if(vy>0&&pet.dataset.motion!=='fly'){
+   const hx=clamp(homeX(),innerWidth-pet.offsetWidth-14)
+   const want=Math.max(-260,Math.min(260,(hx-x)*1.6))
+   vx+=(want-vx)*Math.min(1,(wing?2.2:3)*dt)
+  }else vx*=Math.exp(-1.2*dt)
   const a=x+vx*dt
   place(a,y+vy*dt)
-  if(x!==a)vx*=wing?-.78:-.45
-  vx*=Math.exp((wing?-.85:-2)*dt)
-  if(y>=floor()-1&&vy>0){
-   stop();react('laugh');hop();say(['Pousei!'])
-  }else frame=requestAnimationFrame(move)
+  if(x!==a)vx*=-.45
+  if(y>=floor()-1&&vy>0)land()
+  else frame=requestAnimationFrame(move)
  }
  frame=requestAnimationFrame(move)
+}
+function goHome(){
+ if(floor()-y>75)toss(0,0)
+ else walk()
 }
 
 function minimize(value){
  quiet();stop()
  compact=value
- const bottom=y+pet.offsetHeight,right=x+pet.offsetWidth
  pet.classList.toggle('compact',compact)
- actor.setAttribute('aria-label',compact?'Mostrar Caio':'Conversar com Caio. Arraste ou use as setas para mover.')
- place(right-pet.offsetWidth,bottom-pet.offsetHeight)
+ actor.setAttribute('aria-label',compact?'Mostrar Caio':'Conversar com Caio. Arraste e solte que ele volta pro canto.')
+ place(homeX(),Infinity)
  actor.focus({preventScroll:true})
 }
 function tap(){
@@ -178,7 +208,11 @@ function release(e){
  if(e.type!=='pointerup'){recover();return}
  if(d.sick){
   say(['Tô enjoado…'])
-  recovery=setTimeout(recover,2900)
+  recovery=setTimeout(()=>{
+   recover()
+   if(Math.random()<.5)toss(0,-700)
+   else toss((Math.random()<.5?-1:1)*520,-650,true)
+  },1600)
   return
  }
  if(!compact&&!reduced.matches&&e.timeStamp-d.t<130&&Math.abs(d.vx)>650&&Math.abs(d.vx)>Math.abs(d.vy)){
@@ -188,14 +222,10 @@ function release(e){
  if(!d.moved)return tap()
  if(!compact&&!reduced.matches&&e.timeStamp-d.t<130&&d.vy<-310)
   toss(Math.max(-900,Math.min(900,d.vx)),Math.max(-1450,d.vy*1.35))
- else react('laugh')
+ else{react('laugh');goHome()}
 }
 actor.onpointerup=actor.onpointercancel=actor.onlostpointercapture=release
 actor.onclick=e=>{if(e.detail===0)tap()}
-actor.onkeydown=e=>{
- const step={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowDown:[0,24],ArrowUp:[0,-24]}[e.key]
- if(step){e.preventDefault();stop();place(x+step[0],y+step[1])}
-}
 q('.mini').onclick=()=>minimize(true)
 q('.close').onclick=next.onclick=quiet
 document.addEventListener('keydown',e=>{if(e.key==='Escape')quiet()})
@@ -214,7 +244,7 @@ function visibility(){
  if(busy===pet.hidden)return
  if(busy){quiet();stop();drag=null}
  pet.hidden=busy
- if(!busy){place(x,y);guide()}
+ if(!busy){place(homeX(),Infinity);guide()}
 }
 new MutationObserver(visibility).observe(document.body,{attributes:true,attributeFilter:['data-caio-pausa']})
 new MutationObserver(visibility).observe(document.documentElement,{attributes:true,attributeFilter:['class']})
@@ -224,6 +254,6 @@ for(const event of ['play','pause','ended'])document.addEventListener(event,visi
 const machine=document.querySelector('#maquina .screen')
 if(machine)new MutationObserver(()=>{if(page==='maquina')say(hint())}).observe(machine,{childList:true})
 addEventListener('scroll',guide,{passive:true})
-addEventListener('resize',()=>{if(!pet.hidden)place(x,y)})
+addEventListener('resize',()=>{if(!pet.hidden&&!pet.dataset.motion&&!drag)place(homeX(),Infinity)})
 pet.style.visibility='hidden';visibility();guide()
 })()
