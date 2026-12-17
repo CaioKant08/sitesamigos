@@ -1,0 +1,33 @@
+COMO COLOCAR O SITE DO HEITOR NO AR
+
+1. TESTAR NO COMPUTADOR
+   Na pasta sitesamigos, rode:
+     python -m http.server 8737
+   e abra http://localhost:8737/heitor/ no navegador.
+
+2. TESTAR A MAQUINA DO TEMPO E O JOGO
+   Maquina depois da data:   http://localhost:8737/heitor/?agora=2027-12-17
+   (toca no selo: o video desembaralha e toca)
+   Jogo:                     ?venceu=0 apaga a vitoria, ?venceu=1 finge que venceu
+
+3. O JOGO
+   Fica em jogo/Heitor.html. O jogo/index.html e so um adaptador que liga o jogo
+   ao site: quando ele toca em "Abrir minha carta" no fim, o site marca a vitoria,
+   fecha o jogo e a carta destrava. Nao precisa mexer.
+
+4. PUBLICAR
+   git add heitor mascote
+   git commit -m "Site do Heitor"
+   git push origin main
+   Endereco: https://caiokant08.github.io/sitesamigos/heitor/
+   (leva 1 ou 2 minutos para atualizar)
+
+5. GRAVAR NO CARTAO NFC
+   App "NFC Tools" > Escrever > Adicionar registro > URL > colar o endereco
+   > Escrever > encostar o cartao no celular.
+
+6. MAQUINA DO TEMPO
+   Abre sozinha em 16/12/2027. O video ja esta publicado, embaralhado
+   (videos/maquina-do-tempo.cofre). Nao precisa fazer nada no dia.
+   A data fica em js/conteudo.js, campo "liberacao".
+   O video original e a chave ficam em originais/heitor/ (fora do git). Nunca publique o .mp4.

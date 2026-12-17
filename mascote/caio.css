@@ -52,3 +52,4 @@
 @media(prefers-reduced-motion:reduce){#caio.sick .body{animation:none}}
 #caio[data-motion=walk] .actor{animation:waddle .28s ease-in-out infinite alternate}
 @keyframes waddle{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-2px)}}
+#caio .chute,#caio .wing{max-width:none}

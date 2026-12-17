@@ -58,7 +58,7 @@ function hint(){
  return ['Vídeo em breve.','Jogar','jogo']
 }
 const seen=new Set()
-let x=0,y=Infinity,page='',compact=false,drag=null,frame,hideTimer,faceTimer,voiceTimer,guideTimer,lastTap=-Infinity,taps=0
+let x=0,y=Infinity,page='',compact=true,drag=null,frame,hideTimer,faceTimer,voiceTimer,guideTimer,lastTap=-Infinity,taps=0
 const clamp=(v,max)=>Math.max(10,Math.min(v,max))
 const right=document.body.dataset.caioCanto==='direita'
 const homeX=()=>right?innerWidth:0
@@ -83,7 +83,7 @@ function quiet(){
 }
 function say([msg,label,id]){
  quiet()
- if(compact||drag||pet.hidden||pet.dataset.motion)return
+ if(drag||pet.hidden||pet.dataset.motion)return
  q('p').textContent=msg
  next.hidden=!id||!document.getElementById(id);next.textContent=label?label+' →':'';next.href='#'+id
  talk.hidden=false;place(x,y)
@@ -163,7 +163,7 @@ function minimize(value){
  actor.focus({preventScroll:true})
 }
 function tap(){
- if(compact){minimize(false);say(hint());return}
+ if(compact){hop();react('laugh');say(hint());return}
  const now=performance.now()
  taps=now-lastTap<1050?(taps+1)%5:0;lastTap=now
  hop()
@@ -235,7 +235,6 @@ function guide(){
  const current=sections.find(s=>s.getBoundingClientRect().bottom>mid)?.id||sections.at(-1)?.id||'default'
  if(current===page)return
  page=current;quiet();lastTap=-Infinity
- if(seen.has(page))return
  seen.add(page)
  guideTimer=setTimeout(()=>say(hint()),550)
 }
@@ -255,5 +254,7 @@ const machine=document.querySelector('#maquina .screen')
 if(machine)new MutationObserver(()=>{if(page==='maquina')say(hint())}).observe(machine,{childList:true})
 addEventListener('scroll',guide,{passive:true})
 addEventListener('resize',()=>{if(!pet.hidden&&!pet.dataset.motion&&!drag)place(homeX(),Infinity)})
+pet.classList.add('compact')
+actor.setAttribute('aria-label','Caio. Toque pra ele dizer o que fazer aqui.')
 pet.style.visibility='hidden';visibility();guide()
 })()
