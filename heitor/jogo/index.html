@@ -59,7 +59,23 @@
     } catch (e) {}
   }
 
-  quadro.addEventListener("load", function () { envia("pronto"); confereVitoria(); });
+  // SOM NO IPHONE: o jogo so tenta ligar o audio no primeiro "pointerdown",
+  // e o iPhone so libera audio em "touchend"/"click". Entao, a cada toque,
+  // chama de novo a funcao audio() do proprio jogo. E pede ao Safari que trate
+  // como musica (toca mesmo com a chave de silencioso ligada).
+  function destravaSom(win) {
+    try { if (win.navigator.audioSession) win.navigator.audioSession.type = "playback"; } catch (e) {}
+    var liga = function () { try { if (typeof win.audio === "function") win.audio(); } catch (e) {} };
+    win.document.addEventListener("touchend", liga, { passive: true });
+    win.document.addEventListener("click", liga);
+  }
+
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  quadro.addEventListener("load", function () {
+    try { destravaSom(quadro.contentWindow); } catch (e) {}
+    envia("pronto");
+    confereVitoria();
+  });
   setInterval(confereVitoria, 2000);
 })();
 </script>

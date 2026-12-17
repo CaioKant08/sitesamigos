@@ -22,6 +22,8 @@
 
   /* ---------- som gerado na hora (Web Audio), compartilhado ---------- */
   var ctx = null;
+  // iPhone: trata o som do site como musica (toca mesmo no modo silencioso)
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
   function audioCtx() {
     if (!ctx) {
       var AC = window.AudioContext || window.webkitAudioContext;
