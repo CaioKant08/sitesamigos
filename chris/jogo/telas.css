@@ -214,3 +214,14 @@ footer{position:absolute;inset:90% 4% 0 7%;border-top:2px solid;display:flex;ali
 @media(min-aspect-ratio:63/100){main{max-width:62dvh}}
 
 
+
+/* Safari do iPhone: a largura minima dos itens vinha do tamanho original da imagem
+   e empurrava os personagens pra fora da tela. Aqui a largura fica presa na coluna. */
+.candidate,.tile{min-width:0}
+.candidate{flex:1 1 0;width:0}
+.candidate img,.tile img{min-width:0;max-width:100%;object-fit:contain}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.family{grid-template-columns:repeat(5,minmax(0,1fr))}
+.family img{min-width:0}
+.duo img{flex:none;width:auto;aspect-ratio:178/610}
+.duo svg{flex:none;width:auto;aspect-ratio:96/110}
