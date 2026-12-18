@@ -1,0 +1,69 @@
+CHRIS • CADERNO DE BATALHA
+
+Chris achou o caderno e os desenhos dos amigos começaram a duelar.
+Faça o traço de cada golpe, monte o time e termine o retrato que faltava.
+
+COMO ABRIR
+Abra jogo/index.html com dois cliques, mantendo os arquivos da pasta juntos.
+O jogo funciona offline, na vertical. Toque no alto-falante para silenciar.
+
+COMO JOGAR
+Escolha Ruann, Aires ou Guigay. A ordem dos rivais muda conforme a escolha.
+O número na barra é a vida. O texto amarelo antecipa o golpe do adversário.
+Toque no símbolo para usar um golpe ou desenhe por cima dele para somar
+5 de dano. Um desenho incompleto pode ser refeito sem perder a vez.
+O seu ataque resolve primeiro. Se a vida do rival zerar, ele não revida.
+Feche o círculo ou toque nele para adicionar o novo desenho à coleção.
+
+Toque em Time para ver as fichas, mudar o parceiro ou substituir alguém
+nos três espaços. A vida segue para o duelo seguinte, com recuperação
+de 18 pontos após cada convite. Cantoria cura até 20 uma vez por duelo.
+No ranking, escolha os números do maior para o menor. Quem ficar em
+primeiro começa com 6 de dano extra. Na chuva, acompanhe o caminho azul
+ou toque em Completar trecho. Na oficina, Respect protege o time de um
+golpe por duelo. O último desenho é o do Chris. Assine para concluir.
+Perdeu a tinta? Refaça só o duelo. Depois de três derrotas aparece
+Jogar com ajuda. Nesse modo os parceiros não caem e ganham 12 de dano.
+A partida fica em memória enquanto a página está aberta. Pausa e retorno
+preservam a jogada. Recarregar a página começa uma nova campanha.
+
+ARTE E TEXTO
+Os dez personagens vieram do elenco-v4. A capa, a mesa, o laboratório,
+o pódio, o morro e a oficina são ilustrações originais geradas para o jogo.
+Diegão aparece numa ilustração simbólica. Os rabiscos, efeitos e a música
+são feitos no navegador. Não há gravações de músicas comerciais.
+O caderno, o esquecimento, as motos, a cantoria, Hidráulica, o ranking
+e a subida na chuva vêm da ficha e das lembranças contadas pelo Kio.
+Os diálogos, os poderes e a mensagem assinada por Kio são adaptações.
+Em config.js ficam cores, fontes, personagens, golpes, falas e final.
+Os ícones e efeitos ficam em arte.js. As regras e os controles ficam
+em jogo.js. A apresentação usa estilo.css e telas.css.
+
+PARA INTEGRAR
+Copie jogo/ inteira. O site abre jogo/index.html em iframe.
+O jogo emite pronto, sair e venceu com origem jogo. Recebe pausar e
+retomar com origem site da janela pai. Ao retomar, toque em Continuar.
+A vitória é enviada uma vez ao terminar o retrato. Abrir a coleção do
+final não repete o evento. A carta e o registro da vitória cabem ao site.
+Fora do iframe, o botão de saída e as mensagens ficam desativados.
+Som e derrotas usam jogo-chris-mute e jogo-chris-perdas, quando disponíveis.
+
+VERIFICAÇÃO
+No Edge de computador, testado por arquivo e HTTP local nas larguras
+360, 390 e 430 px. Usado o simulador local do kit, em cópia isolada com
+ferramentas/testar-jogo.html. Três vitórias na mesma sessão, três eventos
+venceu. Testados saída na capa, pausa e final, pausa repetida, mensagem
+inválida, redimensionamento e gesto da subida em duas partes.
+Cerca de 60 quadros por segundo em um turno animado no computador.
+
+Tempo ativo estimado em três campanhas simuladas, sem menus ou falas
+de transição, somando as animações e intervalos de decisão definidos
+no teste. Média de 3 min 52 s. Ruann com traços e toques, 3 min 31 s.
+Guigay iniciante, 5 min 03 s. Aires com ajuda, 3 min 03 s, sem contar as
+três derrotas simuladas iniciando com pouca vida. A leitura pode aumentar
+o tempo total. Faltam testes em Android e iPhone físicos e no site final.
+
+Também foi concluída uma partida em Chris.html por toques automatizados
+com as animações na velocidade normal, em 1 min 43 s, sem tempo humano
+de leitura ou de decisão. Os 18 golpes dos amigos foram exercitados e
+a troca com o time cheio e a pausa ao ocultar a aba foram simuladas.

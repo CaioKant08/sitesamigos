@@ -1,0 +1,17 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;background:#263b75;color:#183ba2;overflow:hidden;font-family:Arial,sans-serif}
+body{height:100dvh;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#152856 0 2px,#162958 2px 5px);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{position:relative;isolation:isolate;width:100%;height:100%;container-type:size;overflow:hidden;box-shadow:0 0 60px #020d34aa;background-color:var(--paper);background-image:linear-gradient(#4586bb26 1px,transparent 1px),linear-gradient(90deg,#4586bb26 1px,transparent 1px);background-size:16px 16px;touch-action:none}
+main:before{content:"";position:absolute;inset:0 0 0 5%;border-left:1px solid #ee545688;z-index:-1}
+main:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23p)' opacity='.62' d='M0 0h140v140H0z'/%3E%3C/svg%3E");opacity:.23;mix-blend-mode:multiply}
+.rings{height:5%;display:flex;justify-content:space-evenly;background:linear-gradient(#12255a 0 23%,#fffdf2 23% 50%,transparent)}
+.rings i{width:2.4cqw;position:relative;height:2.4cqw;border-radius:50%;top:48%;background:#0b1841;box-shadow:1px 1px 2px white,-1px -1px 1px #bbb}
+.rings i:before{content:"";position:absolute;width:1.45cqw;height:4.6cqh;bottom:15%;left:15%;transform:skew(-6deg);background:linear-gradient(90deg,#404661,#fff 46%,#747987 79%,#172451);border-radius:1cqw;box-shadow:2px 1px 1px #18204060}
+header{position:absolute;left:8%;width:87%;top:5.4%;display:flex;justify-content:space-between;border-bottom:1.5px solid;align-items:center;padding-bottom:.45cqh;font:700 3.1cqw 'Courier New',monospace;letter-spacing:.06em}
+header strong{font-style:italic;font-family:Arial,sans-serif;font-weight:1000;letter-spacing:-.025em}
+header span{color:var(--red)}
+.hand{font-family:'Segoe Print','Comic Sans MS','Chalkboard SE',cursive;font-weight:700}
+svg{overflow:visible;display:block}
+.title{position:absolute;top:9.8%;left:7%;width:85%;height:10%;transform:rotate(-3deg)}
+button{cursor:pointer;color:inherit;background:none;border:none;font:inherit;padding:0;touch-action:none}
+button:focus-visible{outline:2px dashed var(--red);outline-offset:2px}

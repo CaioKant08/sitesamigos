@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101f4a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Chris</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="trancado" data-caio-pausa>
+
+  <!-- desenhos usados em mais de um lugar -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="placa" viewBox="0 0 100 100"><path d="M18 5C28 13 40 12 50 5C60 12 72 13 82 5L97 22C88 36 91 46 95 58C98 79 76 87 50 97C24 87 2 79 5 58C9 46 12 36 3 22Z" fill="#101f4a"/><path d="M20 12C30 19 41 17 50 11C59 17 70 19 80 12L90 23C83 36 86 47 89 59C92 75 74 81 50 90C26 81 8 75 11 59C14 47 17 36 10 23Z" fill="#fff6df"/><path d="M14 36H86" stroke="#101f4a" stroke-width="3"/></symbol>
+
+      <!-- beira da estrada -->
+      <symbol id="c-cacto" viewBox="0 0 60 100"><path d="M30 100V14M30 66H14V40M30 54H46V28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="c-mesa" viewBox="0 0 220 100"><path d="M0 100L34 62H48L58 22H118L126 46H150L160 70H186L220 100Z" fill="currentColor"/></symbol>
+      <symbol id="c-pinho" viewBox="0 0 60 100"><path d="M30 2L48 34H40L54 60H44L60 88H35V100H25V88H0L16 60H6L20 34H12Z" fill="currentColor"/></symbol>
+      <symbol id="c-agua" viewBox="0 0 80 120"><path d="M8 34L40 8L72 34ZM10 36H70V66C70 72 10 72 10 66ZM16 70L8 120H14L21 72ZM64 70L72 120H66L59 72ZM37 72H43V120H37ZM12 92H68V96H12Z" fill="currentColor"/></symbol>
+      <symbol id="c-poste" viewBox="0 0 40 120"><path d="M17 0H23V120H17ZM0 14H40V19H0ZM5 28H35V32H5ZM2 8H6V14H2ZM34 8H38V14H34Z" fill="currentColor"/></symbol>
+      <symbol id="c-diner" viewBox="0 0 170 100"><path d="M0 100V54H10V44H160V54H170V100Z" fill="currentColor"/><path d="M14 60H48V80H14ZM54 60H88V80H54ZM122 60H156V80H122Z" fill="#efb737"/><path d="M96 60H114V100H96Z" fill="#fff6df" opacity=".55"/><path d="M60 44V10H136V36H80V44Z" fill="#c2302b"/><text x="98" y="30" text-anchor="middle" fill="#fff6df" font-family="Arial Black,Roboto,sans-serif" font-weight="900" font-size="18">DINER</text></symbol>
+      <symbol id="c-bomba" viewBox="0 0 60 100"><path d="M8 100V30C8 22 14 18 20 18H34C40 18 46 22 46 30V100Z" fill="#c2302b"/><circle cx="27" cy="12" r="12" fill="#fff6df"/><path d="M15 34H39V52H15Z" fill="#fff6df"/><path d="M46 50H52V80C52 88 58 86 58 80V44" fill="none" stroke="currentColor" stroke-width="4"/><path d="M4 94H50V100H4Z" fill="currentColor"/></symbol>
+
+      <!-- insignias -->
+      <symbol id="i-lapis" viewBox="0 0 40 40"><path d="M7 33L10 23L27 6L34 13L17 30ZM23 10L30 17M10 23L17 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+      <symbol id="i-folha" viewBox="0 0 40 40"><path d="M20 35C20 22 17 12 11 5M20 35C20 20 22 12 29 4M20 35C18 26 12 19 4 16M20 35C22 26 28 19 36 16" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/></symbol>
+      <symbol id="i-nota" viewBox="0 0 40 40"><path d="M15 30V8L32 5V26" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linejoin="round"/><circle cx="11" cy="30" r="5" fill="currentColor"/><circle cx="28" cy="26" r="5" fill="currentColor"/></symbol>
+      <symbol id="i-engrenagem" viewBox="0 0 40 40"><path d="M17 4H23L24 9L28 11L32 8L36 13L33 17L34 21L38 23L36 29L31 29L28 32L28 37L22 38L20 34L16 33L12 36L7 32L9 27L7 23L3 21L4 15L9 15L12 11L12 7Z" fill="currentColor"/><circle cx="20" cy="21" r="5.500" fill="var(--furo)"/></symbol>
+      <symbol id="i-estrela" viewBox="0 0 40 40"><path d="M20 3L25 15L38 16L28 24L31 37L20 30L9 37L12 24L2 16L15 15Z" fill="currentColor"/></symbol>
+      <symbol id="i-coracao" viewBox="0 0 40 40"><path d="M20 35C-6 16 10 -2 20 11C30 -2 46 16 20 35Z" fill="currentColor"/></symbol>
+
+      <!-- coisas perdidas -->
+      <symbol id="p-chave" viewBox="0 0 44 44"><g fill="none" stroke="#101f4a" stroke-width="8" stroke-linecap="round"><circle cx="14" cy="15" r="7"/><path d="M20 20L36 36M30 30L35 25"/></g><g fill="none" stroke="#efb737" stroke-width="4" stroke-linecap="round"><circle cx="14" cy="15" r="7"/><path d="M20 20L36 36M30 30L35 25"/></g></symbol>
+      <symbol id="p-lapis" viewBox="0 0 44 44"><path d="M6 38L10 26L31 5L39 13L18 34Z" fill="#efb737" stroke="#101f4a" stroke-width="2.500" stroke-linejoin="round"/><path d="M27 9L31 5L39 13L35 17Z" fill="#c2302b" stroke="#101f4a" stroke-width="2.500"/><path d="M6 38L10 26L18 34Z" fill="#fff6df" stroke="#101f4a" stroke-width="2.500" stroke-linejoin="round"/></symbol>
+      <symbol id="p-fone" viewBox="0 0 44 44"><path d="M8 27V21C8 3 36 3 36 21V27" fill="none" stroke="#101f4a" stroke-width="5"/><rect x="4" y="23" width="10" height="16" rx="4" fill="#c2302b" stroke="#101f4a" stroke-width="2.500"/><rect x="30" y="23" width="10" height="16" rx="4" fill="#c2302b" stroke="#101f4a" stroke-width="2.500"/></symbol>
+      <symbol id="p-estojo" viewBox="0 0 44 44"><rect x="3" y="13" width="38" height="20" rx="8" fill="#4f86c6" stroke="#101f4a" stroke-width="2.500"/><path d="M8 19H34" stroke="#fff6df" stroke-width="2.500" stroke-dasharray="3 2"/><path d="M34 19V26" stroke="#efb737" stroke-width="3.500" stroke-linecap="round"/></symbol>
+      <symbol id="p-carteira" viewBox="0 0 44 44"><rect x="5" y="10" width="34" height="26" rx="4" fill="#8a4b2a" stroke="#101f4a" stroke-width="2.500"/><path d="M39 18H28C23 18 23 28 28 28H39" fill="#a9633b" stroke="#101f4a" stroke-width="2.500"/><circle cx="30" cy="23" r="2" fill="#efb737"/></symbol>
+      <symbol id="p-capacete" viewBox="0 0 44 44"><path d="M4 30C2 4 36 0 40 22L34 24V36H12C7 36 4 34 4 30Z" fill="#c2302b" stroke="#101f4a" stroke-width="2.500" stroke-linejoin="round"/><path d="M40 22L22 20C20 26 24 29 34 29V24Z" fill="#101f4a"/><path d="M9 14C14 8 22 6 29 8" stroke="#fff6df" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+      <symbol id="p-garrafa" viewBox="0 0 44 44"><path d="M17 4H27V11L31 16V37C31 40 13 40 13 37V16L17 11Z" fill="#9cc9d3" stroke="#101f4a" stroke-width="2.500" stroke-linejoin="round"/><path d="M13 20H31V30H13Z" fill="#fff6df" stroke="#101f4a" stroke-width="2"/><path d="M16 3H28V9H16Z" fill="#c2302b" stroke="#101f4a" stroke-width="2"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. ABERTURA: cartao-postal -->
+  <section id="abertura" aria-label="Abertura">
+    <div class="ab-raios" aria-hidden="true"></div>
+    <div class="ab-carta">
+      <p class="ab-de">Greetings from</p>
+      <h1 id="ab-titulo"></h1>
+    </div>
+    <svg class="ab-terra" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60L40 40H70L84 12H128L140 34H172L196 58L238 46L262 22H318L330 44L368 50L400 66V120H0Z" fill="#a8412c"/><path d="M0 84C70 62 130 92 210 78S340 70 400 88V120H0Z" fill="#7a2d2a"/></svg>
+    <div class="ab-pista" aria-hidden="true"><div class="ab-moto" id="ab-moto"></div></div>
+    <div class="ab-pe">
+      <p class="ab-nome" id="ab-nome"></p>
+      <button class="botao" id="ab-entrar" type="button">dar a partida</button>
+      <p class="ab-som">liga o som</p>
+    </div>
+  </section>
+
+  <button id="som" class="som" type="button" aria-label="Tocar ou pausar a música" hidden>
+    <span class="som-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="som-aviso" id="som-aviso" aria-live="polite"></div>
+  <audio id="musica" preload="none" loop></audio>
+
+  <main id="site">
+
+    <!-- ROTA 1. POSTAIS (album) -->
+    <section id="postais" class="secao s-creme" data-caio="Arrasta os postais e toca pra virar.">
+      <header class="cab"><h2>Postais da estrada</h2><p class="dica">Arrasta pro lado. Toca no postal pra ver o verso.</p></header>
+      <div class="trilho" id="trilho"></div>
+      <div class="trilho-pe"><p><b id="album-conta">0/0</b> postais vistos</p><p id="trilho-pos"></p></div>
+    </section>
+
+    <div class="pista" style="--de:var(--creme);--pra:var(--ceu)" data-cena="cacto:8:54,mesa:40:70,cacto:78:74" data-perdido="chave:60"></div>
+
+    <!-- ROTA 2. CARTEIRA (quem e ele) -->
+    <section id="carteira" class="secao s-ceu" data-caio="Toca nas insígnias, uma por uma.">
+      <header class="cab"><h2>Carteira de treinador</h2><p class="dica">Passa o dedo nela pra ver se é verdadeira.</p></header>
+      <div class="doc-caixa"><div class="doc" id="doc">
+        <div class="doc-faixa"><svg aria-hidden="true"><use href="#i-estrela"/></svg><strong>Trainer license</strong><span>classe M</span></div>
+        <div class="doc-corpo">
+          <div class="doc-foto"><img src="img/chris.webp" alt="O Chris em pixel art" width="178" height="610"></div>
+          <dl id="doc-linhas"></dl>
+        </div>
+        <div class="doc-brilho" aria-hidden="true"></div>
+      </div></div>
+      <div class="insignias" id="insignias"></div>
+      <div class="ins-texto" aria-live="polite"><h3 id="ins-titulo"></h3><p id="ins-frase"></p></div>
+      <p class="ins-conta" id="ins-conta"></p>
+    </section>
+
+    <div class="pista" style="--de:var(--ceu);--pra:var(--mostarda)" data-cena="poste:6:96,diner:24:92,poste:88:96" data-perdido="fone:80"></div>
+
+    <!-- ROTA 3. MEMORIAS -->
+    <section id="memorias" class="secao s-mostarda" data-caio="Toca na cortina, no pódio e limpa o vidro.">
+      <header class="cab"><h2>Paradas obrigatórias</h2><p class="dica">Três memórias que mereciam placa na estrada.</p></header>
+
+      <button class="teatro" id="teatro" type="button" aria-label="Abrir a cortina">
+        <span class="teatro-fundo"><span class="teatro-tada" id="teatro-tada">TADÃ!</span></span>
+        <span class="cortina cortina-e"></span><span class="cortina cortina-d"></span>
+        <span class="teatro-topo"></span>
+      </button>
+      <p class="mem-texto" id="tada-texto" aria-live="polite">Toca na cortina.</p>
+
+      <div class="podio" id="podio">
+        <button type="button" data-l="2" aria-label="Segundo lugar"><i></i><b>2</b></button>
+        <button type="button" data-l="1" aria-label="Primeiro lugar"><i></i><b>1</b></button>
+        <button type="button" data-l="3" aria-label="Terceiro lugar"><i></i><b>3</b></button>
+      </div>
+      <p class="mem-texto" id="rank-texto"></p>
+      <p class="mem-nota" id="rank-nota" aria-live="polite">Toca numa tarja pra ver o nome.</p>
+
+      <div class="janela" id="janela">
+        <img src="img/chuva.jpg" alt="Ladeira molhada com o sol abrindo" width="800" height="534" loading="lazy">
+        <canvas id="vidro" aria-label="Vidro embaçado pela chuva: passe o dedo pra limpar" role="img"></canvas>
+        <div class="chuva" id="chuva" aria-hidden="true"></div>
+        <span class="carimbo" id="carimbo"></span>
+      </div>
+      <p class="mem-texto" id="chuva-texto"></p>
+      <p class="mem-nota" id="chuva-nota">Limpa o vidro com o dedo, de um lado pro outro.</p>
+    </section>
+
+    <div class="pista" style="--de:var(--mostarda);--pra:var(--verde)" data-cena="bomba:14:62,pinho:56:70,pinho:68:96,pinho:82:78" data-perdido="carteira:34"></div>
+
+    <!-- ROTA 4. MATO ALTO -->
+    <section id="mato" class="secao s-verde" data-caio="Desenha um bicho no papel e solta.">
+      <header class="cab"><h2>Mato alto</h2><p class="dica">Desenha um bicho no papel. Qualquer rabisco serve, o mato resolve o resto.</p></header>
+      <canvas class="campo" id="campo" role="img" aria-label="Mato alto onde os bichos desenhados aparecem"></canvas>
+      <p class="bicho-texto" id="bicho-texto" aria-live="polite"></p>
+      <div class="papel"><canvas id="papel" role="img" aria-label="Folha para desenhar com o dedo"></canvas><span id="papel-dica">desenha aqui</span></div>
+      <div class="lapis" id="lapis" role="group" aria-label="Cor do lápis"></div>
+      <div class="papel-acoes">
+        <button class="botao" id="soltar" type="button" disabled>soltar no mato</button>
+        <button class="link" id="apagar" type="button">apagar</button>
+      </div>
+      <p class="mato-conta" id="mato-conta"></p>
+    </section>
+
+    <div class="pista" style="--de:var(--verde);--pra:var(--laranja)" data-cena="pinho:6:92,pinho:18:70,agua:60:104,poste:88:92" data-perdido="estojo:44"></div>
+
+    <!-- ROTA 5. CONTADOR (painel da moto) -->
+    <section id="km" class="secao s-laranja" data-caio="Toca no painel pra trocar a conta.">
+      <header class="cab"><h2>Quilômetros rodados</h2><p class="dica">Rodando junto desde <span id="km-desde"></span>.</p></header>
+      <button class="painel" id="painel" type="button" aria-label="Trocar a unidade do contador">
+        <svg viewBox="0 0 300 172" aria-hidden="true"><path d="M22 160A128 128 0 0 1 278 160" fill="none" stroke="#fff6df" stroke-width="3"/><g id="painel-marcas" stroke="#fff6df"></g><g id="ponteiro"><path d="M150 166L146 156L150 50L154 156Z" fill="#e0472f"/></g><circle cx="150" cy="160" r="13" fill="#fff6df"/></svg>
+        <span class="tambores" id="tambores"></span>
+        <span class="tambor-nome" id="tambor-nome"></span>
+        <span class="painel-resto" id="painel-resto"></span>
+      </button>
+      <p class="painel-dica">toca no painel pra trocar a conta</p>
+    </section>
+
+    <div class="pista" style="--de:var(--laranja);--pra:var(--noite)" data-cena="mesa:4:64,cacto:62:60,mesa:72:48" data-perdido="capacete:52"></div>
+
+    <!-- ROTA 6. MAQUINA DO TEMPO (drive-in) -->
+    <section id="drivein" class="secao s-noite" data-caio="O filme é só ano que vem. Toca na tela.">
+      <header class="cab"><h2>Drive-in</h2><p class="dica">Tem um filme meu que só passa no dia certo.</p></header>
+      <div class="letreiro"><span id="placa-rotulo">estreia em</span><strong id="placa-data"></strong><span id="placa-falta"></span></div>
+      <button class="telao" id="telao" type="button" aria-label="Telão do drive-in">
+        <span class="telao-tela">
+          <span id="tela-aviso">faltam</span><b id="tela-dias">---</b><span id="tela-unidade">dias</span><span class="tela-relogio" id="tela-relogio">--h --m --s</span>
+        </span>
+        <span class="telao-pes"></span>
+      </button>
+      <div class="carros" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="maquina-msg" id="maquina-msg" aria-live="polite">Antes do dia o projetor não liga. Mas pode tentar.</p>
+      <div class="video-caixa" id="maquina-video" hidden></div>
+      <div class="caminho"><p><span>do dia que a gente se conheceu até a estreia</span><b id="cm-pct">0%</b></p><div class="caminho-barra"><i id="cm-barra"></i></div></div>
+    </section>
+
+    <div class="pista" style="--de:var(--noite);--pra:var(--espaco)" data-cena="poste:10:96,pinho:34:60,agua:76:100" data-perdido="lapis:24"></div>
+
+    <!-- ROTA 7. CANTA ATE A LUA -->
+    <section id="lua" class="secao s-espaco" data-caio="Segura o dedo e segue a linha.">
+      <header class="cab"><h2>Canta até a lua</h2><p class="dica">Segura o dedo no céu e segue as linhas. Dedo mais alto, nota mais alta.</p></header>
+      <div class="ceu"><canvas id="ceu" role="img" aria-label="Céu noturno: arraste o dedo para cantar e levar a moto até a lua"></canvas>
+        <button class="botao" id="cantar" type="button">cantar</button></div>
+      <p class="lua-texto" id="lua-texto" aria-live="polite"></p>
+    </section>
+
+    <div class="pista" style="--de:var(--espaco);--pra:var(--noite)" data-cena="cacto:16:80,diner:44:84" data-perdido="garrafa:30"></div>
+
+    <!-- ROTA 8. JOGO -->
+    <section id="jogo" class="secao s-noite" data-caio="Esse outdoor abre o jogo.">
+      <header class="cab"><h2>Agora é batalha</h2><p class="dica" id="jogo-premio"></p></header>
+      <div class="outdoor"><img src="img/capa-jogo.jpg" alt="Caderno de Batalha, Chris" width="640" height="1100" loading="lazy"></div>
+      <div class="centro"><button class="botao" id="jg-abrir" type="button">jogar</button></div>
+    </section>
+
+    <div class="pista" style="--de:var(--noite);--pra:var(--creme)" data-cena="pinho:8:72,poste:40:96,pinho:72:88,pinho:86:64"></div>
+
+    <!-- ROTA 9. CARTA -->
+    <section id="carta" class="secao s-creme s-carta" data-caio="Essa é pra ouvir com calma.">
+      <header class="cab cab-calma"><h2>Chegou correio</h2><p class="dica">Uma carta que eu gravei pra você.</p></header>
+      <button class="correio" id="correio" type="button" aria-label="Abrir a caixa de correio">
+        <svg viewBox="0 0 260 300" aria-hidden="true">
+          <path d="M112 190H148V300H112Z" fill="#8a4b2a"/><path d="M112 190H122V300H112Z" fill="#6d3820"/>
+          <g class="cx-bandeira"><path d="M214 128V62H244V86H222V128Z" fill="#c2302b" stroke="#101f4a" stroke-width="4" stroke-linejoin="round"/><circle cx="218" cy="128" r="7" fill="#101f4a"/></g>
+          <path d="M44 198V104C44 52 82 24 130 24S216 52 216 104V198Z" fill="#8fa3bd" stroke="#101f4a" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M58 188V106C58 62 92 38 130 38S202 62 202 106V188Z" fill="#101f4a"/>
+          <g class="cx-carta"><rect x="72" y="104" width="116" height="78" rx="3" fill="#fff6df"/><path d="M72 104H188V182H72Z" fill="none" stroke="#c2302b" stroke-width="7" stroke-dasharray="12 12"/><path d="M72 104H188V182H72Z" fill="none" stroke="#4f86c6" stroke-width="7" stroke-dasharray="12 12" stroke-dashoffset="12"/><path d="M78 110L130 150L182 110" fill="none" stroke="#101f4a" stroke-width="3"/><circle cx="130" cy="148" r="12" fill="#c2302b"/></g>
+          <g class="cx-porta"><path d="M54 192V106C54 60 90 34 130 34S206 60 206 106V192Z" fill="#b6c4d6" stroke="#101f4a" stroke-width="4" stroke-linejoin="round"/><path d="M114 62H146V74H114Z" fill="#101f4a"/><text x="130" y="138" text-anchor="middle" font-family="Rockwell,Georgia,serif" font-weight="700" font-size="30" fill="#101f4a">CHRIS</text><path d="M78 152H182" stroke="#101f4a" stroke-width="3"/><text x="130" y="174" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#101f4a">rota 9</text></g>
+        </svg>
+      </button>
+      <p class="carta-status" id="carta-status"></p>
+      <div class="centro"><button class="botao" id="carta-acao" type="button"></button></div>
+      <div class="video-caixa carta-video" id="carta-video" hidden></div>
+    </section>
+
+    <!-- FIM: amanhece -->
+    <section id="fim" class="secao s-fim" data-caio="Fim da estrada. Toca nos postais.">
+      <div class="fim-leque" id="fim-leque" role="group" aria-label="Os postais"></div>
+      <p class="fim-conta" id="fim-conta"></p>
+      <h2 class="fim-titulo">Achados e perdidos</h2>
+      <div class="achados" id="achados"></div>
+      <p class="fim-conta" id="achados-conta"></p>
+      <p class="fim-frase" id="fim-frase"></p>
+      <p class="fim-assina" id="fim-assina"></p>
+      <canvas class="desfile" id="desfile" role="img" aria-label="A moto e os bichos desenhados indo embora pela estrada"></canvas>
+      <div class="fim-pe"><button class="link" id="fim-topo" type="button">pegar a estrada de novo</button></div>
+    </section>
+  </main>
+
+  <div id="zoom" hidden role="dialog" aria-label="Foto ampliada">
+    <figure><img id="zoom-img" alt=""><figcaption id="zoom-leg"></figcaption></figure>
+  </div>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/moto.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/estrada.js"></script>
+  <script src="js/memorias.js"></script>
+  <script src="js/bichos.js"></script>
+  <script src="js/lua.js"></script>
+  <script src="js/cofre.js"></script>
+  <script src="js/maquina.js"></script>
+  <script src="js/ponte-jogo.js"></script>
+  <script src="js/carta.js"></script>
+  <script defer src="../mascote/caio.js"></script>
+</body>
+</html>

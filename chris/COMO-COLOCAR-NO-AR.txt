@@ -1,0 +1,33 @@
+COMO COLOCAR O SITE DO CHRIS NO AR
+
+1. TESTAR NO COMPUTADOR
+   Na pasta sitesamigos, rode:
+     python -m http.server 8737
+   e abra http://localhost:8737/chris/ no navegador.
+
+2. TESTAR A MAQUINA DO TEMPO (drive-in)
+   Depois da data: http://localhost:8737/chris/?agora=2027-12-19
+   (toca no telao: o video desembaralha e toca)
+
+3. O JOGO
+   Fica em jogo/. Vencer levanta a bandeirinha e destrava a carta.
+   Textos e cores do jogo: jogo/config.js.
+   O zip original esta em originais/chris/jogo-original/.
+   Teste: ?venceu=0 apaga a vitoria, ?venceu=1 finge que venceu.
+
+4. PUBLICAR
+   git add chris mascote
+   git commit -m "Site do Chris"
+   git push origin main
+   Endereco: https://caiokant08.github.io/sitesamigos/chris/
+   (leva 1 ou 2 minutos para atualizar)
+
+5. GRAVAR NO CARTAO NFC
+   App "NFC Tools" > Escrever > Adicionar registro > URL > colar o endereco
+   > Escrever > encostar o cartao no celular.
+
+6. MAQUINA DO TEMPO
+   Abre sozinha em 18/12/2027. O video ja vai publicado, embaralhado
+   (videos/maquina-do-tempo.cofre). Nao precisa fazer nada no dia.
+   A data fica em js/conteudo.js, campo "liberacao".
+   O video original fica em originais/ (fora do git). Nunca publique o .mp4.
