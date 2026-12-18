@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#296d2e">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ruann</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="trancado" data-caio-pausa>
+
+  <!-- desenhos usados em mais de um lugar -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="cal" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="10" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <clipPath id="camisa-corte"><path d="M20 4L4 12L9 25L15 22V53H45V22L51 25L56 12L40 4C37 10 23 10 20 4Z"/></clipPath>
+      <symbol id="camisa" viewBox="0 0 60 56"><g clip-path="url(#camisa-corte)"><path d="M0 0H60V56H0Z" fill="#c4161c"/><path d="M0 12H60V20H0ZM0 28H60V36H0ZM0 44H60V52H0Z" fill="#16120f"/></g><path d="M20 4L4 12L9 25L15 22V53H45V22L51 25L56 12L40 4C37 10 23 10 20 4Z" fill="none" stroke="#f7f6ee" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bola" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#f7f6ee" stroke="#16120f" stroke-width="2.4"/><path d="M20 12.5L27 17.6L24.4 26H15.6L13 17.6ZM20 1.5L26 4L20 8L14 4ZM37.5 15L38 22L33.4 19L34.8 13.4ZM31.5 34.2L25.8 37.5L27.4 31.8L32.8 29.8ZM8.5 34.2L14.2 37.5L12.6 31.8L7.2 29.8ZM2.5 15L2 22L6.6 19L5.2 13.4Z" fill="#16120f"/><path d="M20 12.5V8M27 17.6L33.4 19M24.4 26L27.4 31.8M15.6 26L12.6 31.8M13 17.6L6.6 19" stroke="#16120f" stroke-width="1.6"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. ABERTURA: o campo visto de cima, o carrinho de cal escreve o apelido -->
+  <section id="abertura" aria-label="Abertura">
+    <div class="ab-linhas" aria-hidden="true"></div>
+    <div class="ab-meio">
+      <h1 id="ab-titulo"><svg viewBox="0 0 344 140" aria-hidden="true">
+        <g id="ab-riscos" class="ab-riscos"></g>
+        <g id="ab-carrinho"><path d="M-40 0H-18" stroke="#16120f" stroke-width="4"/><path d="M-41-9V9" stroke="#16120f" stroke-width="5" stroke-linecap="round"/><rect x="-20" y="-13" width="28" height="26" rx="3" fill="#c4161c" stroke="#16120f" stroke-width="3"/><rect x="-14" y="-7" width="16" height="14" fill="#f7f6ee"/><path d="M-14-17H0M-14 17H0" stroke="#16120f" stroke-width="6" stroke-linecap="round"/></g>
+      </svg></h1>
+      <p id="ab-nome" class="ab-nome"></p>
+    </div>
+    <button id="ab-entrar" class="ab-entrar" type="button">
+      <svg viewBox="0 0 150 106" aria-hidden="true"><path d="M84 30H146V52H108A38 38 0 1 1 84 30Z" fill="#f7c325" stroke="#16120f" stroke-width="5" stroke-linejoin="round"/><path d="M88 30H106V44H88Z" fill="#16120f"/><circle cx="72" cy="66" r="16" fill="#16120f"/><circle class="ab-ervilha" cx="75" cy="70" r="7" fill="#f7f6ee"/><circle cx="26" cy="48" r="9" fill="none" stroke="#16120f" stroke-width="5"/></svg>
+      <span>apita o início</span>
+    </button>
+    <p class="ab-som">Liga o som.</p>
+  </section>
+
+  <button id="som" class="som" type="button" aria-label="Tocar ou pausar a música" hidden>
+    <span class="som-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="som-aviso" id="som-aviso" aria-live="polite"></div>
+  <audio id="musica" preload="none" loop></audio>
+
+  <main id="site">
+    <svg class="bola" id="bola" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-bola"/></svg>
+
+    <!-- 2. ALBUM -->
+    <section id="alambrado" class="secao s-alambrado" data-caio="Arrasta as faixas e toca pra virar.">
+      <header class="cab"><h2>Faixas no alambrado</h2><p>A torcida veio. Arrasta pro lado e toca numa faixa pra virar.</p></header>
+      <div class="trilho" id="trilho"></div>
+      <p class="trilho-pe"><b id="album-conta"></b> faixas estendidas</p>
+    </section>
+
+    <div class="passe" aria-hidden="true"></div>
+
+    <!-- 3. QUEM E -->
+    <section id="escalacao" class="secao" data-caio="Toca em cada camisa do time.">
+      <header class="cab"><h2>Time titular</h2><p>Toca nas camisas. Todo mundo aqui é conhecido.</p></header>
+      <div class="quadra" id="quadra"><div class="quadra-linhas" aria-hidden="true"></div></div>
+      <div class="ficha-jogador" aria-live="polite"><h3 id="time-titulo"></h3><p id="time-frase"></p></div>
+      <div class="banco" id="banco"></div>
+      <p class="conta" id="time-conta"></p>
+    </section>
+
+    <div class="passe" aria-hidden="true"></div>
+
+    <!-- 4. MEMORIAS -->
+    <section id="lances" class="secao" data-caio="Leva a bola pelo tracejado.">
+      <header class="cab"><h2>Lances pra rever</h2><p>Puxa a bola pelo tracejado que o lance volta.</p></header>
+      <div id="lances-pilha"></div>
+    </section>
+
+    <div class="passe" aria-hidden="true"></div>
+
+    <!-- 5. CUBO -->
+    <section id="cubo" class="secao" data-caio="Arrasta numa peça pra girar a camada.">
+      <header class="cab"><h2>Cubo mágico</h2><p>Você monta muito rápido? Prova. Arrasta numa peça pra girar, e fora do cubo pra olhar os outros lados.</p></header>
+      <canvas id="cubo-tela" class="cubo-tela" role="img" aria-label="Cubo mágico 3D que gira com o dedo"></canvas>
+      <div class="cubo-placar"><strong id="cubo-tempo">0:00,0</strong><span id="cubo-recorde"></span></div>
+      <p class="cubo-msg" id="cubo-msg" aria-live="polite">Embaralha pra começar.</p>
+      <div class="botoes">
+        <button class="botao" id="cubo-embaralha" type="button">embaralhar</button>
+        <button class="botao botao-claro" id="cubo-leve" type="button">só 3 giros</button>
+        <button class="botao-texto" id="cubo-desfaz" type="button" disabled>desfazer giro</button>
+      </div>
+    </section>
+
+    <div class="passe" aria-hidden="true"></div>
+
+    <!-- 6. VIOLA -->
+    <section id="viola" class="secao s-viola" data-caio="Escolhe o acorde e passa o dedo de lado.">
+      <header class="cab"><h2>Viola caipira</h2><p>Dez cordas, afinação cebolão em ré. Segue os acordes de baixo e fecha um modão.</p></header>
+      <div class="acordes" id="acordes"></div>
+      <canvas id="viola-tela" class="viola-tela" role="img" aria-label="Viola caipira: passe o dedo nas cordas pra tocar"></canvas>
+      <div class="modao" id="modao" aria-hidden="true"></div>
+      <p class="viola-msg" id="viola-msg" aria-live="polite"></p>
+    </section>
+
+    <div class="passe" aria-hidden="true"></div>
+
+    <!-- 7. CONTADOR -->
+    <section id="contador" class="secao" data-caio="Toca no círculo pra trocar a conta.">
+      <header class="cab"><h2>Bola rolando</h2><p>O tempo de jogo dessa amizade. Toca no círculo pra contar de outro jeito.</p></header>
+      <button class="circulo" id="circulo" type="button" aria-label="Trocar a unidade do contador">
+        <span class="ct-orbita" id="ct-bola" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#i-bola"/></svg></span>
+        <span class="ct-centro" id="ct-centro"><b id="ct-num"></b><span id="ct-uni"></span></span>
+      </button>
+      <div class="ct-linha" role="group" aria-label="Tempo de amizade">
+        <p><b id="ct-d"></b>dias</p><p><b id="ct-h"></b>horas</p><p><b id="ct-m"></b>minutos</p><p><b id="ct-s"></b>segundos</p>
+      </div>
+      <p class="conta" id="ct-desde"></p>
+    </section>
+
+    <div class="passe" aria-hidden="true"></div>
+
+    <!-- 8. MAQUINA DO TEMPO -->
+    <section id="acrescimos" class="secao" data-caio="Essa placa só abre na data.">
+      <header class="cab"><h2>Acréscimos</h2><p>Gravei um vídeo pra você que só abre depois do apito final.</p></header>
+      <div class="maq-aviso"><p id="maq-rotulo">Abre em</p><strong id="maq-data"></strong><p id="maq-falta"></p></div>
+      <button class="placa" id="placa" type="button">
+        <span class="placa-cima" id="placa-cima"></span>
+        <span class="placa-num" id="placa-num"></span>
+        <span class="placa-baixo" id="placa-baixo"></span>
+        <span class="placa-relogio" id="placa-relogio"></span>
+      </button>
+      <p class="maq-msg" id="maquina-msg" aria-live="polite"></p>
+      <div class="video-caixa" id="maquina-video" hidden></div>
+      <div class="maq-tempo"><div class="maq-trilho"><i id="maq-barra"></i></div><p><span id="maq-de"></span><b id="maq-pct"></b><span id="maq-ate"></span></p></div>
+    </section>
+
+    <div class="passe" aria-hidden="true"></div>
+
+    <!-- 9. JOGO -->
+    <section id="jogo" class="secao" data-caio="O cartaz abre o jogo.">
+      <div class="cartaz">
+        <p class="cartaz-topo">Tem jogo no campo</p>
+        <div class="cartaz-vs"><svg viewBox="0 0 60 56" aria-hidden="true"><use href="#camisa"/><text x="30" y="39" text-anchor="middle">10</text></svg><b>x</b><span class="cartaz-turma"><img src="jogo/assets/chris.webp" alt="" loading="lazy"><img src="jogo/assets/xandao.webp" alt="" loading="lazy"><img src="jogo/assets/mussum.webp" alt="" loading="lazy"></span></div>
+        <h2>Ruann 10</h2>
+        <p class="cartaz-sub">A lenda do futsal contra a turma toda</p>
+        <p class="cartaz-premio" id="jogo-premio"></p>
+        <button class="botao" id="jg-abrir" type="button">jogar</button>
+      </div>
+    </section>
+
+    <div class="passe" aria-hidden="true"></div>
+
+    <!-- 10. CARTA -->
+    <section id="carta" class="secao s-carta" data-caio="Chuta a bola pra cima.">
+      <header class="cab cab-calma"><h2>A última cobrança</h2><p>Tem uma carta minha presa na gaveta.</p></header>
+      <div class="penalti" id="penalti">
+        <svg viewBox="0 0 340 310" aria-hidden="true">
+          <defs><pattern id="rede" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 0H13M0 0V13" stroke="#f7f6ee" stroke-width="1.5" opacity=".75"/></pattern></defs>
+          <path d="M22 186H318L340 250H0Z" fill="#b5683a" opacity=".4"/><path d="M22 186H318L340 250M22 186L0 250" fill="none" stroke="#f7f6ee" stroke-width="4"/>
+          <g class="rede"><path d="M28 40H312V186H28Z" fill="#10351a" opacity=".55"/><path d="M28 40H312V186H28Z" fill="url(#rede)"/></g>
+          <path d="M28 188V38H312V188" fill="none" stroke="#f7f6ee" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+          <g class="goleiro"><path d="M152 186L158 138H182L188 186H174L170 156L166 186Z" fill="#16120f"/><path d="M150 96H190L222 70L230 80L188 116V142H152V116L110 80L118 70Z" fill="#f7c325" stroke="#16120f" stroke-width="3" stroke-linejoin="round"/><circle cx="170" cy="82" r="14" fill="#a86b42" stroke="#16120f" stroke-width="3"/><circle cx="225" cy="72" r="9" fill="#f7f6ee" stroke="#16120f" stroke-width="3"/><circle cx="115" cy="72" r="9" fill="#f7f6ee" stroke="#16120f" stroke-width="3"/></g>
+          <g class="envelope"><g class="env-gira"><rect x="-31" y="-21" width="62" height="42" rx="2" fill="#f7f6ee" stroke="#16120f" stroke-width="2.5"/><path d="M-31-21L0 4L31-21" fill="none" stroke="#16120f" stroke-width="2.5"/><circle cy="3" r="7" fill="#c4161c"/></g></g>
+        </svg>
+        <button class="pen-bola" id="pen-bola" type="button" aria-label="Chutar a bola"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-bola"/></svg></button>
+      </div>
+      <p class="carta-status" id="carta-status" aria-live="polite"></p>
+      <div class="centro"><button class="botao" id="carta-acao" type="button"></button></div>
+      <div class="video-caixa carta-video" id="carta-video" hidden></div>
+    </section>
+
+    <!-- 11. FIM -->
+    <section id="fim" class="secao s-fim" data-caio="Fim de jogo. Toca nas fotos.">
+      <h2>Volta olímpica</h2>
+      <div class="pista" id="pista"><p class="fim-conta" id="fim-conta"></p></div>
+      <p class="fim-frase" id="fim-frase"></p>
+      <p class="fim-assina" id="fim-assina"></p>
+      <button class="botao-texto" id="fim-topo" type="button">voltar pro começo do jogo</button>
+    </section>
+  </main>
+
+  <div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <figure><img id="zoom-img" alt=""><figcaption id="zoom-leg"></figcaption></figure>
+    <button id="zoom-fecha" type="button">fechar</button>
+  </div>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/lances.js"></script>
+  <script src="js/cubo.js"></script>
+  <script src="js/viola.js"></script>
+  <script src="js/cofre.js"></script>
+  <script src="js/maquina.js"></script>
+  <script src="js/ponte-jogo.js"></script>
+  <script src="js/carta.js"></script>
+  <script defer src="../mascote/caio.js"></script>
+</body>
+</html>

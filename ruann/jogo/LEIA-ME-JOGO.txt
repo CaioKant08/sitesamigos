@@ -1,0 +1,30 @@
+RUANN 10 • A LENDA DO FUTSAL
+
+Ruann encara a turma na quadra e precisa marcar três gols em cada uma das três fases.
+Na final, o Davi fecha o gol com granito. O camisa 10 quebra a placa no soco e volta pra bola.
+
+COMO JOGAR
+
+Abra index.html no navegador e toque em JOGAR. Use o celular na vertical.
+• Toque na faixa livre ou arraste para mudar de faixa. Na semifinal vêm dois rivais de uma vez. Na final, a seta amarela indica para onde o marcador vai correr.
+• Cada desarme custa um coração. O biscoito de banana dá velocidade e proteção por alguns segundos. A marmita de churrasco e os gols recuperam toda a energia.
+• No gol, toque num alvo verde ou em LIVRE. Se o goleiro defender, você pode chutar de novo.
+• No granito, espere o marcador entrar na faixa verde e toque em qualquer ponto da quadra. São três socos. O Davi já saiu da frente. Depois, faça o gol do título e espere a decisão do VAR.
+• Se perder, retome o ataque atual. Depois de três derrotas, JOGAR COM AJUDA dá energia infinita e facilita o chute e o soco. Você ainda precisa tocar para finalizar as jogadas.
+• Use os controles de som e pausa no alto da tela. Ao trocar de aba durante a partida, toque em CONTINUAR para voltar.
+
+PERSONALIZAÇÃO
+
+A ficha inspirou o uniforme rubro-negro, o futsal, a camisa 10, a data da capa avulsa, o biscoito, a marmita, o modão nas placas e a memória do granito. A copa, o replay e o VAR fazem parte da ficção do jogo. Os rostos vieram do elenco-v4. O goleiro Davi usa o personagem do Mussum. A trilha é original, gerada no navegador.
+
+Edite config.js para trocar os textos, nomes, cores principais e a composição das fases. O desenho das letras e dos personagens fica em arte.js. O arquivo telas.js desenha cada cena, e jogo.js contém as regras e o áudio.
+
+INTEGRAÇÃO
+
+Mantenha a pasta jogo/ inteira. O site abre jogo/index.html em um iframe. O jogo avisa quando está pronto, quando o jogador vence e quando pede para sair. Só o site cuida da carta. O botão VOLTAR AO SITE aparece dentro do iframe.
+
+TESTES LOCAIS
+
+Média de 3min34s nas simulações sem erros a 30 e 60 quadros por segundo. Com 27 erros de drible, nove defesas e um soco fora do tempo, a partida levou 4min16s. Com ajuda, 3min42s após ativá-la. Tempos de jogo simulados, sem contar menus e pausas.
+
+Verificação no Edge com toques emulados, arquivo local e servidor local. O simulador do kit foi usado em uma cópia separada. Testes de integração em 360, 390 e 430 px. Medição curta de 60 quadros por segundo na quadra com marcação dupla no computador. O desempenho e o áudio em Android e iPhone físicos ainda precisam de confirmação.
