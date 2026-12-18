@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mussum: o pior plantão da história</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #063f43; overflow: hidden; }
+  body { display: flex; flex-direction: column; }
+  /* barra onde mora o X do site, para ele nao cobrir os botoes do jogo */
+  #barra { flex: none; height: 44px; padding-top: env(safe-area-inset-top, 0px); display: flex; justify-content: flex-end; align-items: center; }
+  #carta { height: 36px; margin-right: 8px; padding: 0 14px; border: 0; border-radius: 4px; background: #ffcf49; color: #083e40; font: 900 15px Arial, sans-serif; }
+  #carta[hidden] { display: none; }
+  iframe { flex: 1; min-height: 0; display: block; width: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div id="barra"><button id="carta" type="button" hidden>abrir minha carta</button></div>
+<iframe id="jogo" title="O pior plantão da história" allow="autoplay"></iframe>
+<script>
+/* ADAPTADOR DO JOGO
+   O Mussum.html avisa o resultado com o evento "mussum:resultado". Este arquivo
+   traduz para o contrato do site, sem mexer no jogo:
+     jogo -> site: pronto, venceu, sair      site -> jogo: pausar, retomar */
+(function () {
+  var quadro = document.getElementById("jogo"), carta = document.getElementById("carta");
+  var dentro = window.parent !== window;
+  function envia(tipo) {
+    if (dentro) window.parent.postMessage({ origem: "jogo", tipo: tipo }, "*");
+  }
+  carta.addEventListener("click", function () { envia("sair"); });
+
+  quadro.addEventListener("load", function () {
+    var jogo = quadro.contentWindow;
+    // iPhone: toca mesmo com a chave de silencioso ligada
+    try { if (jogo.navigator.audioSession) jogo.navigator.audioSession.type = "playback"; } catch (e) {}
+    jogo.addEventListener("mussum:resultado", function (e) {
+      if (!e.detail || !e.detail.win) return;
+      envia("venceu");
+      carta.hidden = !dentro;
+    });
+    envia("pronto");
+  });
+  // o jogo pausa sozinho no "blur" e espera o toque em Continuar
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (e.source === window.parent && d.origem === "site" && d.tipo === "pausar") {
+      quadro.contentWindow.dispatchEvent(new Event("blur"));
+    }
+  });
+  quadro.src = "Mussum.html";
+})();
+</script>
+</body>
+</html>

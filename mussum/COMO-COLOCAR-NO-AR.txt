@@ -1,0 +1,34 @@
+COMO COLOCAR O SITE DO MUSSUM NO AR
+
+1. TESTAR NO COMPUTADOR
+   Na pasta sitesamigos, rode:
+     python -m http.server 8737
+   e abra http://localhost:8737/mussum/ no navegador.
+
+2. TESTAR A MAQUINA DO TEMPO
+   Depois da data: http://localhost:8737/mussum/?agora=2027-12-18
+   (toca no lacre: o video desembaralha e toca)
+
+3. O JOGO
+   Fica em jogo/Mussum.html. O jogo/index.html e so um adaptador que liga o jogo
+   ao site: quando ele vence, a carta destrava. Nao precisa mexer.
+   Na versao publicada o dono do buffet se chama Jorjao. O jogo original esta em
+   originais/mussum/jogo-original/.
+   Teste: ?venceu=0 apaga a vitoria, ?venceu=1 finge que venceu.
+
+4. PUBLICAR
+   git add mussum mascote
+   git commit -m "Site do Mussum"
+   git push origin main
+   Endereco: https://caiokant08.github.io/sitesamigos/mussum/
+   (leva 1 ou 2 minutos para atualizar)
+
+5. GRAVAR NO CARTAO NFC
+   App "NFC Tools" > Escrever > Adicionar registro > URL > colar o endereco
+   > Escrever > encostar o cartao no celular.
+
+6. MAQUINA DO TEMPO
+   Abre sozinha em 17/12/2027. O video ja vai publicado, embaralhado
+   (videos/maquina-do-tempo.cofre). Nao precisa fazer nada no dia.
+   A data fica em js/conteudo.js, campo "liberacao".
+   O video original fica em originais/ (fora do git). Nunca publique o .mp4.

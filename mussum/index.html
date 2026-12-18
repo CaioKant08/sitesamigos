@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4d0d18">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mussum</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="trancado" data-caio-pausa>
+
+  <!-- 1. ABERTURA: a capa do disco -->
+  <section id="abertura" aria-label="Abertura">
+    <div class="ab-palco">
+      <div class="vinil ab-vinil" aria-hidden="true"></div>
+      <div class="ab-capa">
+        <div class="ab-capa-topo"><span>estéreo</span><span>lado A · lado B</span></div>
+        <h1 class="letreiro" id="letreiro"></h1>
+        <div class="listras" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="ab-nome" id="ab-nome"></p>
+      </div>
+    </div>
+    <button class="botao" id="ab-entrar" type="button"><span>pôr pra tocar</span><small>toca aqui, com som</small></button>
+  </section>
+
+  <button id="som" class="som" type="button" aria-label="Tocar ou pausar a música" hidden>
+    <span class="som-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="som-aviso" id="som-aviso" aria-live="polite"></div>
+  <audio id="musica" preload="none" loop></audio>
+
+  <main id="site">
+
+    <!-- 2. CAIXA DE DISCOS (album) -->
+    <section id="discos" class="secao s-creme" data-caio="Arrasta os discos e toca pra virar.">
+      <header class="cab">
+        <h2>a caixa<br>de discos</h2>
+        <p class="dica">arrasta pro lado e toca na capa pra virar</p>
+      </header>
+      <div id="lados"></div>
+      <p class="conta-discos"><b id="album-conta">0/0</b> discos tirados da caixa</p>
+    </section>
+
+    <!-- 3. ENCARTE -->
+    <section id="encarte" class="secao s-vinho" data-caio="Toca nos instrumentos pra ouvir.">
+      <header class="cab">
+        <h2>quem toca<br>nesse disco</h2>
+      </header>
+      <div class="encarte">
+        <p class="enc-nome" id="enc-nome"></p>
+        <p class="enc-rotulo">instrumentos <span>toca pra ouvir</span></p>
+        <div class="enc-inst" id="enc-inst"></div>
+        <dl class="enc-dados" id="enc-dados"></dl>
+        <div class="enc-notas" id="enc-notas"></div>
+      </div>
+    </section>
+
+    <!-- 3b. FAIXAS (memorias) -->
+    <section id="faixas" class="secao s-creme" data-caio="Escolhe uma faixa e deixa rodar.">
+      <header class="cab">
+        <h2>três faixas<br>marcantes</h2>
+        <p class="dica">toca numa faixa pra descer a agulha</p>
+      </header>
+      <div class="vitrola" id="vitrola" aria-hidden="true">
+        <div class="vinil vit-disco"></div>
+        <div class="braco"><i></i></div>
+        <span class="vit-luz"></span>
+      </div>
+      <ol class="lista-faixas" id="lista-faixas"></ol>
+    </section>
+
+    <!-- 3c. TROMPETE -->
+    <section id="trompete" class="secao s-mostarda" data-caio="Aperta os pistões marcados e sopra.">
+      <header class="cab">
+        <h2>aula de<br>trompete</h2>
+        <p class="dica">toca “Oh, When the Saints”: abaixa os pistões marcados e sopra</p>
+      </header>
+      <svg class="tp-desenho" id="tp-desenho" viewBox="0 0 340 130" aria-hidden="true">
+        <g fill="none" stroke="#4d0d18" stroke-width="9" stroke-linecap="round">
+          <path d="M22 48 H262"/>
+          <path d="M92 48 C62 48 62 102 92 102 H222 C252 102 252 48 222 48"/>
+          <path d="M112 86 H206" stroke-width="6"/>
+        </g>
+        <path d="M250 43.500 C286 43 304 30 322 8 V88 C304 66 286 53 250 52.500 Z" fill="#4d0d18"/>
+        <path d="M10 40 L24 44 V52 L10 56 Z" fill="#4d0d18"/>
+        <g class="tp-hastes" fill="#f3e8cf" stroke="#4d0d18" stroke-width="4">
+          <g><rect x="125" y="12" width="8" height="26"/><rect x="118" y="6" width="22" height="8" rx="4"/></g>
+          <g><rect x="153" y="12" width="8" height="26"/><rect x="146" y="6" width="22" height="8" rx="4"/></g>
+          <g><rect x="181" y="12" width="8" height="26"/><rect x="174" y="6" width="22" height="8" rx="4"/></g>
+        </g>
+        <g fill="#1f5a3a" stroke="#4d0d18" stroke-width="4">
+          <rect x="118" y="34" width="22" height="80" rx="4"/><rect x="146" y="34" width="22" height="80" rx="4"/><rect x="174" y="34" width="22" height="80" rx="4"/>
+        </g>
+      </svg>
+      <div class="pauta-caixa">
+        <svg class="pauta" id="pauta" viewBox="0 0 320 112" role="img" aria-label="Pauta com as notas da música"></svg>
+        <p class="tp-ordem" id="tp-ordem" aria-live="polite"></p>
+      </div>
+      <div class="pistoes" id="pistoes"></div>
+      <div class="sopros">
+        <button type="button" class="sopro" id="sopro-leve"><span>sopro leve</span></button>
+        <button type="button" class="sopro" id="sopro-forte"><span>sopro forte</span></button>
+      </div>
+      <p class="tp-msg" id="tp-msg">segura o sopro pra nota durar</p>
+      <button type="button" class="link" id="tp-ouvir">ouvir como é</button>
+    </section>
+
+    <!-- 3d. PORTAL -->
+    <section id="portal" class="secao s-portal" data-caio="Chama ele. Duvido que ele venha.">
+      <header class="cab">
+        <h2>bora<br>marcar?</h2>
+        <p class="dica">escolhe o rolê e tenta tirar ele de casa</p>
+      </header>
+      <div class="convites" id="convites" role="group" aria-label="Escolha o rolê"></div>
+      <div class="submundo" id="submundo">
+        <div class="sub-anel"></div>
+        <div class="sub-anel sub-anel-2"></div>
+        <div class="sub-boca">
+          <svg class="tio" viewBox="0 0 160 200" aria-hidden="true">
+            <path d="M20 200 C20 132 48 118 80 118 C112 118 140 132 140 200 Z" fill="#d99a1c"/>
+            <path d="M64 118 L80 146 L96 118 Z" fill="#f3e8cf"/>
+            <path d="M30 150 q14 -8 22 4 M108 154 q12 -12 24 -2 M40 178 q12 -8 20 3 M102 180 q12 -8 20 3" stroke="#b5271f" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <rect x="69" y="96" width="22" height="28" rx="9" fill="#6b9c7d"/>
+            <ellipse cx="80" cy="74" rx="32" ry="37" fill="#83b494"/>
+            <path d="M34 50 H126 Q122 42 106 41 L102 16 Q80 6 58 16 L54 41 Q38 42 34 50 Z" fill="#f3e8cf"/>
+            <path d="M55 34 H105 L106 41 H54 Z" fill="#b5271f"/>
+            <circle cx="67" cy="70" r="7" fill="#fff6c9"/><circle cx="93" cy="70" r="7" fill="#fff6c9"/>
+            <circle cx="68" cy="71" r="3" fill="#17110f"/><circle cx="92" cy="71" r="3" fill="#17110f"/>
+            <path d="M58 88 Q69 80 80 87 Q91 80 102 88 Q91 94 80 90 Q69 94 58 88 Z" fill="#17110f"/>
+            <path d="M70 99 Q80 105 90 99" stroke="#17110f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <p class="desculpa" id="desculpa" aria-live="polite"></p>
+      <button type="button" class="botao botao-claro" id="sub-chamar"><span>chamar o Mussum</span></button>
+      <div class="mentira">
+        <div class="mentira-cab"><span>detector de mentira</span><b id="mentira-pct">0%</b></div>
+        <div class="mentira-barra"><i id="mentira-barra"></i></div>
+      </div>
+    </section>
+
+    <!-- 4. CONTADOR -->
+    <section id="contador" class="secao s-campo" data-caio="Toca no número que a conta muda.">
+      <div class="linhas-campo" aria-hidden="true"></div>
+      <header class="cab">
+        <h2>tempo<br>de jogo</h2>
+        <p class="dica">a gente se conhece desde <span id="ct-desde"></span></p>
+      </header>
+      <button class="placar" id="placar" type="button" aria-label="Trocar a unidade do contador"></button>
+      <p class="placar-dica">toca no placar pra trocar a conta</p>
+    </section>
+
+    <!-- 5. MAQUINA DO TEMPO -->
+    <section id="maquina" class="secao s-creme" data-caio="Esse só abre ano que vem. Toca no lacre.">
+      <header class="cab">
+        <h2>o disco que<br>ainda não saiu</h2>
+        <p class="dica">tem uma mensagem minha gravada aqui dentro</p>
+      </header>
+      <div class="placa-data">
+        <span id="placa-rotulo">abre em</span>
+        <strong id="placa-data"></strong>
+        <span class="placa-falta" id="placa-falta"></span>
+      </div>
+      <div class="lacrado" id="lacrado">
+        <div class="vinil lac-vinil" aria-hidden="true"></div>
+        <div class="lac-capa">
+          <p class="lac-aviso" id="lac-aviso">faltam</p>
+          <p class="lac-dias" id="lac-dias">---</p>
+          <p class="lac-unidade" id="lac-unidade">dias</p>
+          <p class="lac-relogio" id="lac-relogio">--h --m --s</p>
+          <span class="lac-plastico" aria-hidden="true"></span>
+        </div>
+        <button class="lacre" id="lacre" type="button" aria-label="Lacre da máquina do tempo"><span id="lacre-txt">lacrado</span></button>
+      </div>
+      <p class="maquina-msg" id="maquina-msg" aria-live="polite">Antes do dia o lacre não sai. Mas pode tentar.</p>
+      <div class="maquina-video" id="maquina-video" hidden></div>
+      <div class="rebobina">
+        <div class="rebobina-cab"><span>do dia que a gente se conheceu até o lançamento</span><b id="rb-pct">0%</b></div>
+        <div class="rebobina-barra"><i id="rb-barra"></i></div>
+      </div>
+    </section>
+
+    <!-- 6. JOGO -->
+    <section id="jogo" class="secao s-verde" data-caio="Vence o jogo que a carta abre.">
+      <header class="cab">
+        <h2>agora<br>joga você</h2>
+      </header>
+      <div class="jogo-capa" aria-hidden="true">
+        <svg viewBox="0 0 300 190">
+          <g fill="none" stroke="#f3e8cf" stroke-width="3"><path d="M40 170 V40 H260 V170"/></g>
+          <g stroke="#f3e8cf" stroke-width="1" opacity=".5"><path d="M62 40V170M84 40V170M106 40V170M128 40V170M150 40V170M172 40V170M194 40V170M216 40V170M238 40V170M40 62H260M40 84H260M40 106H260M40 128H260M40 150H260"/></g>
+          <path d="M10 170 H290" stroke="#f3e8cf" stroke-width="3"/>
+        </svg>
+        <div class="vinil jogo-bola"></div>
+      </div>
+      <p class="jogo-premio" id="jogo-premio"></p>
+      <button class="botao botao-claro" id="jg-abrir" type="button"><span>jogar</span></button>
+    </section>
+
+    <!-- 7. CARTA FINAL -->
+    <section id="carta" class="secao s-carta" data-caio="Essa é pra ouvir com calma.">
+      <header class="cab cab-calma">
+        <h2>Faixa bônus</h2>
+        <p class="dica">a carta que eu gravei pra você</p>
+      </header>
+      <div class="envelope" id="envelope">
+        <div class="vinil env-vinil" aria-hidden="true"></div>
+        <button class="env-papel" id="env-papel" type="button">
+          <span class="env-selo"><small>para</small><b id="cr-para"></b><em id="env-txt">abrir</em></span>
+        </button>
+      </div>
+      <p class="carta-status" id="carta-status"></p>
+      <button class="botao" id="carta-acao" type="button" hidden></button>
+      <div class="carta-video" id="carta-video" hidden></div>
+    </section>
+
+    <!-- 8. ENCERRAMENTO: vitral -->
+    <section id="fim" class="secao s-fim" data-caio="Toca nos vidros apagados.">
+      <div class="vitral" id="vitral" role="group" aria-label="Vitral com as fotos"></div>
+      <p class="fim-conta" id="fim-conta"></p>
+      <p class="fim-frase" id="fim-frase"></p>
+      <p class="fim-assina" id="fim-assina"></p>
+      <button class="link" id="fim-topo" type="button">voltar pro início</button>
+    </section>
+  </main>
+
+  <div id="zoom" hidden role="dialog" aria-label="Foto ampliada">
+    <figure><img id="zoom-img" alt=""><figcaption id="zoom-leg"></figcaption></figure>
+  </div>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/instrumentos.js"></script>
+  <script src="js/trompete.js"></script>
+  <script src="js/portal.js"></script>
+  <script src="js/cofre.js"></script>
+  <script src="js/maquina.js"></script>
+  <script src="js/ponte-jogo.js"></script>
+  <script src="js/carta.js"></script>
+  <script defer src="../mascote/caio.js"></script>
+</body>
+</html>
