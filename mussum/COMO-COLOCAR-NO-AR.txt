@@ -12,6 +12,7 @@ COMO COLOCAR O SITE DO MUSSUM NO AR
 3. O JOGO
    Fica em jogo/Mussum.html. O jogo/index.html e so um adaptador que liga o jogo
    ao site: quando ele vence, a carta destrava. Nao precisa mexer.
+   Na terceira derrota a carta destrava mesmo assim (numero no jogo/index.html).
    Na versao publicada o dono do buffet se chama Jorjao. O jogo original esta em
    originais/mussum/jogo-original/.
    Teste: ?venceu=0 apaga a vitoria, ?venceu=1 finge que venceu.

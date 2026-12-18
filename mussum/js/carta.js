@@ -33,12 +33,12 @@
     $("env-txt").textContent = ok ? "abrir" : "trancada";
     acao.hidden = aberta;
     if (!aberta) {
-      status.textContent = ok ? (P.existe ? "Venceu. A carta é sua." : "") : C.jogo.premio;
+      status.textContent = ok ? (P.existe ? "A carta é sua." : "") : C.jogo.premio;
       acao.textContent = "";
       acao.appendChild(U.el("span", null, ok ? "abrir a carta" : "ir pro jogo"));
     }
     $("jogo-premio").textContent = !P.existe ? "O jogo ainda tá sendo feito. Por enquanto a carta tá liberada."
-      : ok ? "Você venceu. A carta tá destravada." : C.jogo.premio;
+      : ok ? "A carta tá destravada." : C.jogo.premio;
   }
 
   function clique() {

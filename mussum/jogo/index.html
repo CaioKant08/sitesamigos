@@ -29,6 +29,14 @@
   function envia(tipo) {
     if (dentro) window.parent.postMessage({ origem: "jogo", tipo: tipo }, "*");
   }
+  // ninguem fica sem a carta: na terceira derrota ela destrava mesmo assim
+  var DERROTAS = 3, CHAVE = "sitesamigos-mussum-derrotas", derrotas = 0;
+  try { derrotas = +localStorage.getItem(CHAVE) || 0; } catch (e) {}
+  function somaDerrota() {
+    derrotas++;
+    try { localStorage.setItem(CHAVE, derrotas); } catch (e) {}
+    return derrotas;
+  }
   carta.addEventListener("click", function () { envia("sair"); });
 
   quadro.addEventListener("load", function () {
@@ -36,7 +44,9 @@
     // iPhone: toca mesmo com a chave de silencioso ligada
     try { if (jogo.navigator.audioSession) jogo.navigator.audioSession.type = "playback"; } catch (e) {}
     jogo.addEventListener("mussum:resultado", function (e) {
-      if (!e.detail || !e.detail.win) return;
+      if (!e.detail) return;
+      if (!e.detail.win && somaDerrota() < DERROTAS) return;
+      carta.textContent = e.detail.win ? "abrir minha carta" : "abrir a carta mesmo assim";
       envia("venceu");
       carta.hidden = !dentro;
     });
