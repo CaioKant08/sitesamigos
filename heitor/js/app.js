@@ -42,7 +42,7 @@
   for (var rep = 0; rep < 4; rep++) {
     itens.forEach(function (t) { faixa.appendChild(el("span", null, t + " ✦")); });
   }
-  setTimeout(function () { var b = $("ab-entrar"); if (b) b.classList.add("visivel"); }, reduzido ? 0 : 2600);
+  setTimeout(function () { var b = $("ab-entrar"); if (b) b.classList.add("visivel"); }, reduzido ? 0 : 1500);
 
   /* ---------- musica ---------- */
   var audio = $("musica");
@@ -77,15 +77,41 @@
   }
   window.SOM = { tocar: tocar, pausar: pausar, tocando: function () { return !audio.paused; }, abaixa: abaixa, ctx: audioCtx };
 
+  // trocou de aplicativo ou bloqueou a tela: a musica para, e volta junto com ele
+  var voltaTocando = false;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { voltaTocando = !audio.paused; if (voltaTocando) pausar(); }
+    else if (voltaTocando) { voltaTocando = false; tocar(); }
+  });
+
+  // pedra rachando: dois estalos de ruido grave
+  function somDeRacha() {
+    var a = audioCtx(); if (!a) return;
+    [0, 0.4].forEach(function (quando, k) {
+      var dur = k ? 0.5 : 0.12, n = Math.floor(a.sampleRate * dur);
+      var buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.5);
+      var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      src.buffer = buf;
+      f.type = "lowpass"; f.frequency.value = k ? 700 : 2400;
+      g.gain.value = k ? 0.7 : 0.35;
+      src.connect(f).connect(g).connect(a.destination);
+      src.start(a.currentTime + quando);
+    });
+  }
+
   $("ab-entrar").addEventListener("click", function () {
     tocar();
     audioCtx();
     botaoSom.hidden = false;
-    var ab = $("abertura");
-    ab.classList.add("saindo");
-    document.body.classList.remove("trancado");
-    document.body.removeAttribute("data-caio-pausa");
-    setTimeout(function () { ab.remove(); avisa(nomeMusica); }, 900);
+    $("ab-entrar").disabled = true;
+    somDeRacha();
+    if (navigator.vibrate) navigator.vibrate([30, 60, 90]);
+    window.EFEITOS.quebra($("abertura"), function () {
+      document.body.classList.remove("trancado");
+      document.body.removeAttribute("data-caio-pausa");
+      avisa(nomeMusica);
+    });
   });
 
   /* ---------- 2a. TRES ANOS (tarjas) ---------- */
@@ -191,14 +217,21 @@
       if (observador) observador.observe(fig); else revela(fig);
     });
 
-    trilho.addEventListener("scroll", function () {
+    var agendado = false;
+    function centraliza() {
+      agendado = false;
       var figs = trilho.children, centro = trilho.scrollLeft + trilho.clientWidth / 2, melhor = 0, dist = 1e9;
       for (var k = 0; k < figs.length; k++) {
         var d = Math.abs(figs[k].offsetLeft + figs[k].offsetWidth / 2 - centro);
         if (d < dist) { dist = d; melhor = k; }
       }
+      for (k = 0; k < figs.length; k++) figs[k].classList.toggle("centro", k === melhor);
       pos.textContent = (melhor + 1) + "/" + figs.length;
+    }
+    trilho.addEventListener("scroll", function () {
+      if (!agendado) { agendado = true; requestAnimationFrame(centraliza); }
     }, { passive: true });
+    trilho.firstChild.classList.add("centro");
 
     bloco.appendChild(trilho);
     $("lotes").appendChild(bloco);
@@ -208,9 +241,18 @@
   function abreZoom(src, leg) {
     $("zoom-img").src = src;
     $("zoom-leg").textContent = leg;
+    focoAntes = document.activeElement;
     $("zoom").hidden = false;
+    $("zoom-fechar").focus({ preventScroll: true });
   }
-  $("zoom").addEventListener("click", function () { $("zoom").hidden = true; });
+  var focoAntes = null;
+  function fechaZoom() {
+    if ($("zoom").hidden) return;
+    $("zoom").hidden = true;
+    if (focoAntes) focoAntes.focus({ preventScroll: true });
+  }
+  $("zoom").addEventListener("click", fechaZoom);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fechaZoom(); });
 
   /* ---------- 3. FICHA DO AGENTE ---------- */
   var inicio = new Date(C.conhecemos);
@@ -282,19 +324,22 @@
     function digita() {
       digitando = true;
       li.classList.add("lendo");
-      status.textContent = "status: desclassificado";
+      status.textContent = inc.segredo ? "status: censurado pra sempre" : "status: desclassificado";
       texto.textContent = "";
+      var escrito = el("span", "inc-escrito"), resto = el("span", "inc-resto", inc.texto);
+      texto.appendChild(escrito); texto.appendChild(resto);
       var n = 0, inicioT = performance.now(), dur = reduzido ? 1 : Math.max(1400, inc.texto.length * 40);
       (function quadro(t) {
         var f = Math.min(1, (t - inicioT) / dur);
         n = Math.round(f * inc.texto.length);
-        texto.textContent = inc.texto.slice(0, n);
+        escrito.textContent = inc.texto.slice(0, n);
+        resto.textContent = inc.texto.slice(n);
         if (f < 1) requestAnimationFrame(quadro);
         else {
           digitando = false;
           li.classList.remove("lendo");
           li.classList.add("lido");
-          status.textContent = "consequência pra ele: nenhuma · toca pra ler de novo";
+          status.textContent = inc.segredo ? "status: censurado pra sempre" : "consequência pra ele: nenhuma · toca pra ler de novo";
         }
       })(performance.now());
     }
@@ -340,7 +385,19 @@
     placar.classList.add("trocando");
     setTimeout(function () { montaPlacar(); placar.classList.remove("trocando"); }, 180);
   });
-  montaPlacar();
+  function fixaAltura() {
+    var atual = modo, maior = 0;
+    placar.style.minHeight = "";
+    for (modo = 0; modo < MODOS.length; modo++) { montaPlacar(); maior = Math.max(maior, placar.offsetHeight); }
+    modo = atual;
+    montaPlacar();
+    placar.style.minHeight = maior + "px";
+  }
+  fixaAltura();
+  var larguraAntes = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth !== larguraAntes) { larguraAntes = window.innerWidth; fixaAltura(); }
+  });
   setInterval(atualizaContador, 1000);
 
   /* ---------- 8. ENCERRAMENTO ---------- */

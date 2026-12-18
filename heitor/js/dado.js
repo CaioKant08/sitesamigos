@@ -62,22 +62,25 @@
     $("r-dado").textContent = "…"; $("r-total").textContent = "…";
     for (var k = 0; k < 7; k++) estalo(k * 0.11 + Math.random() * 0.03, 0.5 - k * 0.05);
     var trocas = 0;
-    var giro = setInterval(function () {
+    // os numeros vao passando cada vez mais devagar, como um dado parando
+    (function gira() {
+      if (++trocas > (reduzido ? 1 : 11)) return mostra(resultado);
       num.textContent = 1 + Math.floor(Math.random() * 20);
-      if (++trocas > (reduzido ? 1 : 9)) { clearInterval(giro); mostra(resultado); }
-    }, 85);
+      setTimeout(gira, 40 + trocas * trocas * 1.5);
+    })();
   });
 
   function mostra(n) {
     num.textContent = n;
     $("r-dado").textContent = n;
     $("r-total").textContent = n - 20;
-    d20.className = "d20";
+    d20.className = "d20 pousou";
     if (n === 20) {
       criticos++;
       d20.classList.add("critico");
       ver.className = "veredito critico";
       ver.textContent = "20 NATURAL em “" + acao + "”! Passou no teste... e fez merda mesmo assim.";
+      window.EFEITOS.faiscas(d20, 26);
       acorde([523, 659, 784, 1047], "triangle");
       if (navigator.vibrate) navigator.vibrate([50, 40, 50, 40, 120]);
     } else {

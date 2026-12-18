@@ -58,6 +58,7 @@
     if (!liberada() || envelope.classList.contains("abrindo")) return;
     montaCarta();
     envelope.classList.add("abrindo");
+    window.EFEITOS.faiscas($("env-lacre"), 20);
     acao.hidden = true;
     status.textContent = "";
     setTimeout(function () {
@@ -79,12 +80,25 @@
     botaoJogo.innerHTML = "<span>em breve</span><small>o jogo ainda tá sendo feito</small>";
   } else {
     botaoJogo.addEventListener("click", P.abrir);
+    $("jg-capa").addEventListener("click", P.abrir);
   }
 
   P.aoVencer(function (primeira) {
     estado();
-    if (primeira) envelope.classList.add("destravou");
+    if (primeira) { envelope.classList.add("destravou"); levaPraCarta = true; }
+    venceuEm = Date.now();
   });
+
+  // venceu e fechou o jogo: a pagina desce sozinha ate a carta
+  var levaPraCarta = false, venceuEm = 0, jogando = false;
+  new MutationObserver(function () {
+    var agora = document.documentElement.classList.contains("jogo-aberto");
+    if (jogando && !agora && (levaPraCarta || Date.now() - venceuEm < 800)) {
+      levaPraCarta = false;
+      setTimeout(function () { $("carta").scrollIntoView({ behavior: "smooth", block: "start" }); }, 250);
+    }
+    jogando = agora;
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
   estado();
 })();

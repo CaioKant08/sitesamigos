@@ -27,7 +27,8 @@ window.CONTEUDO = {
   // memorias: texto, ano e se comeca com tarja dupla (censura)
   incidentes: [
     { texto: "Quando ele apertou os bagos do professor Gustavo.", ano: "2024" },
-    { texto: "Quando ele bateu uma bronha na praça, em público.", ano: "2025", censura: true },
+    // segredo: depois das duas tarjas o texto continua riscado, de proposito
+    { texto: "O incidente da praça. ████████ ██████ ████. Você sabe o que fez.", ano: "2025", censura: true, segredo: true },
     { texto: "Quando ele bateu o carro na pilastra e quase matou eu e ele.", ano: "2024" }
   ],
 
@@ -99,7 +100,7 @@ window.CONTEUDO = {
   // jogo feito a parte (pasta jogo/). null = ainda nao tem jogo, carta fica aberta.
   // Quando o jogo chegar: { pasta: "jogo/index.html", premio: "Conclui a missão pra destravar a carta final." }
   jogo: {
-    pasta: "jogo/index.html",
+    pasta: "jogo/index.html?v=2",
     premio: "Zera o jogo que a carta abre."
   },
 

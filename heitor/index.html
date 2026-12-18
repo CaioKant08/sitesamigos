@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#09090a">
   <meta name="robots" content="noindex, nofollow">
   <title>Heitor</title>
-  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/estilo.css?v=2">
 </head>
 <body class="trancado" data-caio-pausa>
 
@@ -27,10 +27,15 @@
   </svg>
 
   <!-- 1. ABERTURA -->
-  <section id="abertura" aria-label="Abertura">
+  <section id="abertura" class="abertura" aria-label="Abertura" data-brasas>
+    <svg class="ab-horizonte" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="hz-longe" d="M0 190V96l14-9 9 7 12-18 13 15V70l8-22 8 22v20l20-6 12 10 16-13 15 12 17-9 14 10 21-11 16 12 17-8 18 10 16-13 19 12V66l9-27 9 27v25l16-10 14 11 20-13 18 12 16-9 22 11L400 88V190Z"/>
+      <path class="hz-perto" d="M0 190v-58l10-16 7 12 9-27 10 24 9-13 10 20 18-5V98l6-19 6 19v29h14v-12h8v12h30v-9h84v9h30v-12h8v12h14V98l6-19 6 19v29l18 5 9-21 10 15 9-27 11 26 8-14 11 19 13-16 13 20L400 124V190Z"/>
+    </svg>
     <p class="ab-topo"><span class="ab-pisca"></span> arquivo nº 080219 · acesso restrito</p>
     <div class="ab-centro">
       <div class="ab-selo">
+        <span class="lua" aria-hidden="true"></span>
         <svg class="ab-sigilo" viewBox="0 0 200 200" aria-hidden="true"><use href="#sigilo"/></svg>
         <p class="ab-pre">dossiê do agente</p>
         <h1 class="prata" id="ab-apelido"></h1>
@@ -38,7 +43,7 @@
       <p class="ab-nome" id="ab-nome"></p>
     </div>
     <div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="ab-faixa"></div></div>
-    <button class="botao-selo" id="ab-entrar" type="button">
+    <button class="botao-selo botao-brasa" id="ab-entrar" type="button">
       <span>romper o selo</span>
       <small>toque · com som</small>
     </button>
@@ -56,7 +61,7 @@
     <section id="anos" class="secao" data-caio="Toca na tarja preta que aparece.">
       <header class="secao-cab">
         <span class="carimbo">registro</span>
-        <h2>Três anos<br>de ocorrências</h2>
+        <h2><span>Três anos<br>de ocorrências</span></h2>
         <p class="dica">toca na tarja pra desclassificar</p>
       </header>
       <ol class="anos" id="anos-lista"></ol>
@@ -64,9 +69,9 @@
 
     <!-- 2b. ALBUM (evidencias) -->
     <section id="evidencias" class="secao secao-papel" data-caio="Arrasta pro lado, tem foto que você nem lembra.">
-      <header class="secao-cab">
+      <header class="secao-cab cab-fita">
         <span class="carimbo carimbo-sangue">evidências</span>
-        <h2>Material<br>apreendido</h2>
+        <h2><span>Material<br>apreendido</span></h2>
         <p class="dica">arrasta pro lado · toca pra virar</p>
       </header>
       <div id="lotes"></div>
@@ -75,9 +80,9 @@
 
     <!-- 3. FICHA DO AGENTE + INCIDENTES -->
     <section id="agente" class="secao" data-caio="Lê os incidentes aí embaixo.">
-      <header class="secao-cab">
+      <header class="secao-cab cab-aba">
         <span class="carimbo">ficha do agente</span>
-        <h2>Agente<br><span id="ag-apelido"></span></h2>
+        <h2><span>Agente <b id="ag-apelido"></b></span></h2>
       </header>
 
       <article class="ficha">
@@ -109,9 +114,10 @@
 
     <!-- 3b. POKEDEX -->
     <section id="pokedex" class="secao secao-carvao" data-caio="Tenta pegar ele, mas ele foge.">
-      <header class="secao-cab">
+      <header class="secao-cab cab-dex">
+        <span class="dex-luzes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="carimbo">espécime</span>
-        <h2>Entrada<br>da Pokédex</h2>
+        <h2><span>Entrada<br>da Pokédex</span></h2>
         <p class="dica">toca no ▶ pra ler · joga a pokébola</p>
       </header>
 
@@ -148,9 +154,9 @@
 
     <!-- 3c. DADO -->
     <section id="dado" class="secao" data-caio="Escolhe uma e rola. Spoiler: ele falha.">
-      <header class="secao-cab">
+      <header class="secao-cab cab-centro">
         <span class="carimbo carimbo-sangue">teste</span>
-        <h2>Teste de<br>consequência</h2>
+        <h2><span>Teste de<br>consequência</span></h2>
         <p class="dica">escolhe a ação · toca no dado</p>
       </header>
       <div class="acoes" id="acoes" role="group" aria-label="Ação do teste"></div>
@@ -177,17 +183,17 @@
     <section id="contador" class="secao secao-carvao" data-caio="Toca no número que a conta muda.">
       <header class="secao-cab">
         <span class="carimbo">tempo de exposição</span>
-        <h2>A gente se<br>conhece há</h2>
+        <h2><span>A gente se<br>conhece há</span></h2>
       </header>
       <button class="placar" id="placar" type="button" aria-label="Trocar a unidade do contador"></button>
       <p class="placar-rodape">desde <span id="ct-desde"></span> · <b>toca no número pra trocar</b></p>
     </section>
 
     <!-- 5. MAQUINA DO TEMPO -->
-    <section id="maquina" class="secao" data-caio="Só abre ano que vem. Toca no selo.">
-      <header class="secao-cab">
+    <section id="maquina" class="secao" data-brasas data-caio="Só abre ano que vem. Toca no selo.">
+      <header class="secao-cab cab-centro cab-ornado">
         <span class="carimbo carimbo-sangue">ritual selado</span>
-        <h2>Uma mensagem<br>que só abre<br>no dia certo</h2>
+        <h2><span>Uma mensagem<br>que só abre<br>no dia certo</span></h2>
       </header>
 
       <div class="placa-data">
@@ -197,6 +203,7 @@
       </div>
 
       <div class="ritual" id="ritual">
+        <span class="lua" aria-hidden="true"></span>
         <svg class="ritual-sigilo" viewBox="0 0 200 200" aria-hidden="true"><use href="#sigilo"/></svg>
         <svg class="ritual-anel" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="98" class="anel-fundo"/>
@@ -223,18 +230,17 @@
     </section>
 
     <!-- 6. JOGO -->
-    <section id="jogo" class="secao secao-carvao" data-caio="Zera o jogo que a carta abre.">
-      <header class="secao-cab">
+    <section id="jogo" class="secao secao-noite" data-brasas data-caio="Zera o jogo que a carta abre.">
+      <header class="secao-cab cab-centro cab-ornado">
         <span class="carimbo">missão</span>
-        <h2>Missão<br>do agente</h2>
+        <h2><span>Missão do agente</span></h2>
       </header>
       <div class="missao">
-        <div class="missao-capa" aria-hidden="true">
-          <svg viewBox="0 0 200 200"><use href="#sigilo"/></svg>
-          <span>o ritual da inconsequência</span>
-        </div>
+        <button class="missao-capa" id="jg-capa" type="button" aria-label="Jogar O Ritual da Inconsequência">
+          <img src="jogo/capa.jpg" width="720" height="816" alt="" loading="lazy" decoding="async">
+        </button>
         <p class="jogo-premio" id="jogo-premio"></p>
-        <button class="botao-selo" id="jg-abrir" type="button"><span>jogar</span><small>tela cheia</small></button>
+        <button class="botao-selo botao-brasa" id="jg-abrir" type="button"><span>jogar</span><small>tela cheia</small></button>
       </div>
     </section>
 
@@ -254,11 +260,11 @@
         <button class="env-lacre" id="env-lacre" type="button"><span id="lacre-txt">H</span></button>
       </div>
       <p class="carta-status" id="carta-status"></p>
-      <button class="botao-selo" id="carta-acao" type="button" hidden></button>
+      <button class="botao-selo botao-brasa" id="carta-acao" type="button" hidden></button>
     </section>
 
     <!-- 8. ENCERRAMENTO -->
-    <section id="fim" class="secao secao-fim" data-caio="É isso, mano. Tamo junto.">
+    <section id="fim" class="secao secao-fim" data-brasas data-caio="É isso, mano. Tamo junto.">
       <div class="album-final" id="album-final" aria-hidden="true"></div>
       <p class="fim-album" id="fim-album"></p>
       <p class="fim-frase" id="fim-frase"></p>
@@ -268,18 +274,20 @@
   </main>
 
   <!-- foto ampliada -->
-  <div id="zoom" hidden>
+  <div id="zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button class="zoom-fechar" id="zoom-fechar" type="button" aria-label="Fechar a foto">✕</button>
     <figure><img id="zoom-img" alt=""><figcaption id="zoom-leg"></figcaption></figure>
   </div>
 
-  <script src="js/conteudo.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/pokedex.js"></script>
-  <script src="js/dado.js"></script>
-  <script src="js/cofre.js"></script>
-  <script src="js/maquina.js"></script>
-  <script src="js/ponte-jogo.js"></script>
-  <script src="js/carta.js"></script>
+  <script src="js/conteudo.js?v=2"></script>
+  <script src="js/efeitos.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+  <script src="js/pokedex.js?v=2"></script>
+  <script src="js/dado.js?v=2"></script>
+  <script src="js/cofre.js?v=2"></script>
+  <script src="js/maquina.js?v=2"></script>
+  <script src="js/ponte-jogo.js?v=2"></script>
+  <script src="js/carta.js?v=2"></script>
   <script defer src="../mascote/caio.js"></script>
 </body>
 </html>

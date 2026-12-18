@@ -71,6 +71,7 @@
     estado = "invocando";
     ritual.classList.add("invocando");
     selo.classList.add("quebrando");
+    window.EFEITOS.faiscas(selo, 22);
     $("rt-aviso").textContent = "invocando";
     $("rt-dias").textContent = "…";
     $("rt-unidade").textContent = "lendo o arquivo";

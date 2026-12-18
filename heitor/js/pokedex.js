@@ -57,7 +57,13 @@
     bip(880, 0.05);
     mostraEntrada();
   });
-  mostraEntrada();
+  // so comeca a escrever quando a pokedex aparece na tela
+  if ("IntersectionObserver" in window) {
+    var obsDex = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { obsDex.disconnect(); mostraEntrada(); }
+    }, { threshold: 0.5 });
+    obsDex.observe($("dex-entrada"));
+  } else mostraEntrada();
 
   /* ---- sons ---- */
   function bip(freq, dur) {
@@ -146,6 +152,7 @@
     function fim() {
       if (vai) {
         bola.className = "pokebola presa";
+        window.EFEITOS.faiscas(bola, 18);
         var primeira = !capturado();
         marcaCapturado(primeira);
         msg.textContent = primeira

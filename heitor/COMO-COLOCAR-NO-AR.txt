@@ -14,6 +14,8 @@ COMO COLOCAR O SITE DO HEITOR NO AR
    Fica em jogo/Heitor.html. O jogo/index.html e so um adaptador que liga o jogo
    ao site: quando ele toca em "Abrir minha carta" no fim, o site marca a vitoria,
    fecha o jogo e a carta destrava. Nao precisa mexer.
+   Para trocar por uma versao nova do jogo: substitua o Heitor.html e aumente o
+   numero depois de "?v=" em jogo/index.html, senao o celular pode abrir a antiga.
 
 4. PUBLICAR
    git add heitor mascote
