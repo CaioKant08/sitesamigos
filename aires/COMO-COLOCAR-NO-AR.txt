@@ -1,0 +1,33 @@
+COMO COLOCAR O SITE DA AIRES NO AR
+
+1. TESTAR NO COMPUTADOR
+   Na pasta sitesamigos, rode:
+     python -m http.server 8737
+   e abra http://localhost:8737/aires/ no navegador.
+
+2. TESTAR A MAQUINA DO TEMPO
+   Depois da data: http://localhost:8737/aires/?agora=2027-12-18
+   (toca no bau: o video desembaralha e toca)
+
+3. O JOGO
+   Fica em jogo/. Vencer destrava a garrafa com a carta.
+   Textos e cores do jogo: jogo/config.js.
+   O zip original esta em originais/aires/jogo-original/.
+   Teste: ?venceu=0 apaga a vitoria, ?venceu=1 finge que venceu.
+
+4. PUBLICAR
+   git add aires mascote
+   git commit -m "Site da Aires"
+   git push origin main
+   Endereco: https://caiokant08.github.io/sitesamigos/aires/
+   (leva 1 ou 2 minutos para atualizar)
+
+5. GRAVAR NO CARTAO NFC
+   App "NFC Tools" > Escrever > Adicionar registro > URL > colar o endereco
+   > Escrever > encostar o cartao no celular.
+
+6. MAQUINA DO TEMPO
+   Abre sozinha em 17/12/2027. O video ja vai publicado, embaralhado
+   (videos/maquina-do-tempo.cofre). Nao precisa fazer nada no dia.
+   A data fica em js/conteudo.js, campo "liberacao".
+   O video original fica em originais/ (fora do git). Nunca publique o .mp4.

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101429">
+<title>Eu ACHAVA que era aqui!</title>
+<link rel="stylesheet" href="estilo.css">
+<!-- iPhone: o som do jogo toca mesmo com a chave de silencioso ligada -->
+<script>try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}</script>
+<script defer src="config.js"></script>
+<script defer src="jogo.js"></script>
+</head>
+<body>
+<div id="frame">
+  <header id="top"></header>
+  <main id="page"></main>
+  <aside id="overlay" hidden></aside>
+  <output id="toast" aria-live="polite"></output>
+</div>
+</body>
+</html>
