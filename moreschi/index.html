@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff2e88">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Moreschi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="trancado" data-caio-pausa>
+
+  <!-- desenhos usados em mais de um lugar -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="d-martelo" viewBox="0 0 200 150"><g stroke="#150b10" stroke-width="6" stroke-linejoin="round"><path d="M92 62L186 104L180 118L86 76Z" fill="#fff"/><path d="M62 10L112 32L78 108L28 86Z" fill="#ffe81f"/><path d="M56 4L120 32L113 48L49 20Z" fill="#fff"/><path d="M27 70L91 98L84 114L20 86Z" fill="#fff"/></g></symbol>
+      <symbol id="d-peixe" viewBox="0 0 120 80"><path d="M6 40C26 8 66 8 88 34L114 14V66L88 46C66 72 26 72 6 40Z"/><circle cx="30" cy="35" r="5" fill="#fff"/><path d="M48 22C56 34 56 46 48 58" fill="none" stroke="#fff" stroke-width="4"/></symbol>
+      <symbol id="d-ovo" viewBox="0 0 120 80"><path d="M14 46C6 26 26 18 42 14C58 2 78 6 88 18C108 20 116 38 104 52C98 70 76 66 62 72C44 80 20 70 14 46Z"/><circle cx="60" cy="40" r="17" fill="#ffe81f"/></symbol>
+      <symbol id="d-caixa" viewBox="0 0 120 80"><path d="M32 0H88V80H32Z"/><circle cx="60" cy="52" r="20" fill="#fff"/><circle cx="60" cy="52" r="8"/><circle cx="60" cy="16" r="9" fill="#fff"/></symbol>
+      <symbol id="d-casa" viewBox="0 0 120 80"><path d="M60 2L112 42H98V78H22V42H8Z"/><path d="M50 78V50H70V78Z" fill="#fff"/></symbol>
+      <symbol id="d-boca" viewBox="0 0 120 80"><path d="M4 36C24 10 44 4 60 16C76 4 96 10 116 36C98 66 78 76 60 76S22 66 4 36Z"/><path d="M20 37C46 30 74 30 100 37C80 52 40 52 20 37Z" fill="#fff"/></symbol>
+      <symbol id="d-oculos" viewBox="0 0 120 80"><path d="M2 30L14 26M118 30L106 26M52 36Q60 28 68 36" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="33" cy="40" r="20" fill="#fff" stroke="currentColor" stroke-width="7"/><circle cx="87" cy="40" r="20" fill="#fff" stroke="currentColor" stroke-width="7"/></symbol>
+      <symbol id="d-chupeta" viewBox="0 0 120 80"><circle cx="60" cy="60" r="15" fill="none" stroke="currentColor" stroke-width="7"/><path d="M22 34Q60 20 98 34Q104 50 92 52Q60 42 28 52Q16 50 22 34Z"/><path d="M52 28C40 14 48 2 60 2S80 14 68 28Z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. ABERTURA: cartaz do baile. Tres marteladas acendem o nome -->
+  <section id="abertura" aria-label="Abertura">
+    <div class="ab-raios" aria-hidden="true"></div>
+    <div class="ab-palco">
+      <p class="bloco ab-titulo" data-max="999"><span>Tribunal do baile</span></p>
+      <div class="ab-figura">
+      <div class="ab-falante"><img src="img/capa.jpg" width="640" height="640" alt=""></div>
+      <p class="ab-faixa" id="ab-juiza"></p>
+      <h1 class="ab-nome" id="ab-nome"><span class="bloco" data-max="999"><span id="ab-letras"></span></span></h1>
+      </div>
+      <button id="ab-martelo" class="ab-martelo" type="button">
+        <svg class="ab-batida" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 46V4M36 48L20 14M84 48L100 14M22 56L2 42M98 56L118 42"/></svg>
+        <svg class="ab-cabo" viewBox="0 0 220 100" aria-hidden="true">
+          <path d="M88 38H206Q216 38 216 48T206 58H88Z" fill="#fff"/>
+          <rect x="22" y="14" width="70" height="72" fill="#ffe81f"/>
+          <path d="M22 38H92M22 62H92"/>
+          <rect x="12" y="3" width="90" height="17" rx="4" fill="#fff"/><rect x="12" y="80" width="90" height="17" rx="4" fill="#fff"/>
+        </svg>
+        <span id="ab-texto">bate o martelo</span>
+      </button>
+      <p class="ab-som">Liga o som.</p>
+    </div>
+  </section>
+
+  <button id="som" class="som" type="button" aria-label="Tocar ou pausar a música" hidden>
+    <span class="som-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="som-aviso" id="som-aviso" aria-live="polite"></div>
+  <audio id="musica" preload="none" loop></audio>
+
+  <main id="site">
+
+    <!-- 2. ALBUM -->
+    <section id="muro" class="secao s-muro" data-caio="Arrasta o muro e toca nos cartazes.">
+      <header class="cab"><h2 class="bloco"><span>Colado</span><span>no muro</span></h2><p>Arrasta pro lado. Toca num cartaz pra ver o verso.</p></header>
+      <div class="trilho" id="trilho" tabindex="0" aria-label="Fotos"></div>
+      <p class="muro-conta"><b id="album-conta"></b> cartazes colados</p>
+    </section>
+
+    <!-- 3. QUEM E: o drinque -->
+    <section id="bar" class="secao s-rosa" data-caio="Toca nos ingredientes pra servir.">
+      <header class="cab"><h2 class="bloco"><span>Open bar</span><span>do fórum</span></h2><p>Esse drinque se chama Moreschi. Serve um ingrediente de cada vez.</p></header>
+      <p class="bar-fala" id="bar-fala" aria-live="polite"></p>
+      <div class="bar">
+        <button class="copo" id="copo" type="button" aria-label="Copo">
+          <svg viewBox="0 0 130 250" aria-hidden="true">
+            <defs><clipPath id="copo-corte"><path d="M13 12H117L104 238H26Z"/></clipPath></defs>
+            <path d="M8 8H122L108 244H22Z" fill="#fff" fill-opacity=".35"/>
+            <g id="copo-camadas" clip-path="url(#copo-corte)"></g>
+            <path d="M8 8H122L108 244H22Z" fill="none" stroke="#150b10" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M28 30L36 190" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          </svg>
+        </button>
+        <div class="ingredientes" id="ingredientes"></div>
+      </div>
+    </section>
+
+    <!-- 4. DIFERENCIAL 1: julga ai -->
+    <section id="julga" class="secao s-amarelo" data-caio="Arrasta o réu: esquerda condena, direita absolve.">
+      <header class="cab"><h2 class="bloco"><span>Julga aí</span></h2><p>Arrasta o réu. Pra esquerda é culpado, pra direita é inocente.</p></header>
+      <div class="banco-reus" id="reus"></div>
+      <p class="veredito" id="veredito" aria-live="polite"></p>
+      <div class="julga-botoes" id="julga-botoes">
+        <button type="button" class="botao" id="j-culpado">culpado</button>
+        <button type="button" class="botao botao-claro" id="j-inocente">inocente</button>
+      </div>
+      <button type="button" class="botao" id="j-denovo" hidden>abrir outra sessão</button>
+    </section>
+
+    <!-- 5. MEMORIAS -->
+    <section id="casos" class="secao s-branco" data-caio="Mexe em cada caso pra reabrir.">
+      <header class="cab"><h2 class="bloco"><span>Três casos</span><span>pra reabrir</span></h2></header>
+
+      <article class="caso">
+        <h3>A feira de ciências</h3>
+        <button class="bequer" id="bequer" type="button" aria-label="Mexer no béquer">
+          <svg viewBox="0 0 200 210" aria-hidden="true">
+            <defs><clipPath id="bq-corte"><path d="M44 32H156V186Q156 200 142 200H58Q44 200 44 186Z"/></clipPath></defs>
+            <g id="bq-espuma"><circle cx="66" cy="34" r="20"/><circle cx="96" cy="22" r="24"/><circle cx="130" cy="30" r="22"/><circle cx="40" cy="60" r="14"/><circle cx="160" cy="66" r="15"/><circle cx="38" cy="92" r="10"/></g>
+            <g clip-path="url(#bq-corte)"><rect id="bq-liquido" x="40" y="140" width="120" height="180" fill="#ff2e88"/><g id="bq-bolhas" fill="#ffe81f"><circle cx="70" cy="190" r="7"/><circle cx="104" cy="196" r="10"/><circle cx="134" cy="188" r="6"/></g></g>
+            <path d="M34 26H44V186Q44 200 58 200H142Q156 200 156 186V26H168" fill="none" stroke="#150b10" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M156 70H132M156 106H140M156 142H132" stroke="#150b10" stroke-width="5"/>
+          </svg>
+        </button>
+        <p class="caso-dica" id="bq-dica">Toca no béquer pra misturar.</p>
+        <p class="caso-texto" id="bq-texto" aria-live="polite"></p>
+      </article>
+
+      <article class="caso">
+        <h3>As teorias</h3>
+        <div class="tempo" id="tempo">
+          <svg viewBox="0 0 300 160" aria-hidden="true">
+            <path d="M30 150A120 120 0 0 1 270 150" fill="none" stroke="#150b10" stroke-width="7"/>
+            <path d="M30 150H48M150 30V48M270 150H252" stroke="#150b10" stroke-width="7"/>
+            <g id="tp-ponteiro"><path d="M143 150L150 52L157 150Z" fill="#ff2e88" stroke="#150b10" stroke-width="5" stroke-linejoin="round"/></g>
+            <circle cx="150" cy="150" r="11" fill="#150b10"/>
+          </svg>
+          <p class="bloco tp-palavra" data-max="84" id="tp-palavra"><span>passado</span></p>
+          <p class="tp-frase" id="tp-frase"></p>
+          <input id="tp-faixa" type="range" min="0" max="2" step="0.01" value="0" aria-label="Passado, presente ou futuro">
+        </div>
+        <p class="caso-dica" id="tp-dica">Leva o tempo até o futuro.</p>
+        <p class="caso-texto" id="tp-texto" aria-live="polite"></p>
+      </article>
+
+      <article class="caso">
+        <h3>A aula de mitomania</h3>
+        <div class="poligrafo">
+          <p class="pl-rotulo">Detector de mentiras</p>
+          <canvas id="pl-tela" aria-hidden="true"></canvas>
+          <p class="pl-frase" id="pl-frase" aria-live="polite"></p>
+          <button class="pl-sensor" id="pl-sensor" type="button"><i id="pl-nivel" aria-hidden="true"></i><span id="pl-botao">segura o dedo e mente</span></button>
+        </div>
+        <p class="caso-dica" id="pl-dica"></p>
+        <p class="caso-texto" id="pl-texto" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <!-- 6. DIFERENCIAL 2: MPC de funk -->
+    <section id="mpc" class="secao s-preto" data-caio="Segue o botão que acende.">
+      <header class="cab"><h2 class="bloco"><span>Solta o</span><span>tamborzão</span></h2><p id="mpc-dica"></p></header>
+      <div class="paredao" id="mpc-paredao" aria-hidden="true"></div>
+      <div class="pads" id="pads"></div>
+      <button type="button" class="botao botao-amarelo" id="mpc-base">soltar a base</button>
+    </section>
+
+    <!-- 7. CONTADOR -->
+    <section id="pena" class="secao s-cela" data-caio="Toca no número que a conta muda.">
+      <header class="cab"><h2 class="bloco"><span>Pena</span><span>cumprida</span></h2><p id="ct-desde"></p></header>
+      <button class="pena-placa" id="ct-troca" type="button">
+        <span id="ct-num"></span>
+        <span id="ct-uni"></span>
+      </button>
+      <p class="pena-dica">Toca no número pra trocar a conta.</p>
+      <div class="pena-vivo">
+        <div><b id="ct-d"></b><span>dias</span></div><div><b id="ct-h"></b><span>horas</span></div><div><b id="ct-m"></b><span>minutos</span></div><div><b id="ct-s"></b><span>segundos</span></div>
+      </div>
+      <div class="riscos" id="riscos"></div>
+      <p class="pena-dica" id="riscos-leg"></p>
+    </section>
+
+    <!-- 8. BENICIO -->
+    <section id="benicio" class="secao s-bebe" data-caio="Carimba. Rápido.">
+      <header class="cab"><h2 class="bloco"><span>Benício</span><span>x Moreschi</span></h2></header>
+      <div class="pedido" id="bn-pedido">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><use href="#d-chupeta"/></svg>
+        <p class="pedido-texto" id="bn-texto"></p>
+        <p class="pedido-prazo" id="bn-prazo"></p>
+        <div id="bn-carimbos" aria-hidden="true"></div>
+      </div>
+      <p class="veredito" id="bn-fala" aria-live="polite"></p>
+      <button type="button" class="botao" id="bn-nega">indeferir</button>
+      <p class="bn-conta" id="bn-conta"></p>
+    </section>
+
+    <!-- 9. MAQUINA DO TEMPO -->
+    <section id="maquina" class="secao s-amarelo" data-caio="Puxa uma senha e espera a sua vez.">
+      <header class="cab"><h2 class="bloco"><span>Audiência</span><span>marcada</span></h2><p>Gravei um vídeo pra você. Ele só abre no dia.</p></header>
+      <div class="maq-quando">
+        <span id="maq-rotulo">Abre em</span>
+        <strong class="bloco" data-max="60"><span id="maq-data"></span></strong>
+        <span id="maq-falta"></span>
+      </div>
+      <button class="painel" id="painel" type="button">
+        <span id="pn-cima"></span><b id="pn-num"></b><span id="pn-baixo"></span><small id="pn-relogio"></small>
+      </button>
+      <div class="senha-boca"><div class="senha" id="senha"><span>sua senha</span><b id="senha-num"></b><p id="senha-msg"></p></div></div>
+      <button class="botao" id="senha-puxa" type="button">puxar senha</button>
+      <p class="maq-msg" id="maq-msg" aria-live="polite"></p>
+      <div class="maq-trilha"><div><i id="maq-barra"></i></div><p><span id="maq-de"></span><span id="maq-pct"></span><span id="maq-ate"></span></p></div>
+      <div class="quadro-video" id="maquina-video" hidden></div>
+    </section>
+
+    <!-- 10. JOGO -->
+    <section id="jogo" class="secao s-jogo" data-caio="Esse cartaz abre o jogo.">
+      <header class="cab"><h2 class="bloco"><span id="jogo-cima">Hoje tem</span><span>Moreschi</span><span>no jogo</span></h2><p id="jogo-premio"></p></header>
+      <button class="jg-cartaz" id="jg-cartaz" type="button" aria-label="Abrir o jogo"><img src="img/capa-jogo.jpg" width="640" height="1018" alt="" loading="lazy"></button>
+      <button class="botao botao-grande" id="jg-abrir" type="button">jogar</button>
+    </section>
+
+    <!-- 11. CARTA -->
+    <section id="carta" class="secao s-carta" data-caio="Essa é pra ouvir com calma.">
+      <header class="cab cab-calma"><h2>A sentença</h2><p>Gravei pra você. Essa é sem brincadeira.</p></header>
+      <button class="envelope" id="envelope" type="button">
+        <span class="env-papel"></span><span class="env-frente"></span><span class="env-aba"></span><span class="env-lacre"><svg viewBox="0 0 200 150" aria-hidden="true"><use href="#d-martelo"/></svg></span>
+      </button>
+      <p class="carta-status" id="carta-status" aria-live="polite"></p>
+      <button class="botao" id="carta-acao" type="button"></button>
+      <div class="quadro-video" id="carta-video" hidden></div>
+    </section>
+
+    <!-- 12. FIM -->
+    <section id="fim" class="secao s-fim" data-caio="Sessão encerrada. Toca nas fotos.">
+      <div class="fim-muro" id="fim-muro"></div>
+      <p class="fim-conta" id="fim-conta"></p>
+      <p class="fim-frase" id="fim-frase"></p>
+      <p class="fim-assina" id="fim-assina"></p>
+      <button class="botao-texto" id="fim-topo" type="button">voltar pro começo</button>
+    </section>
+  </main>
+
+  <div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <figure><img id="zoom-img" alt=""><figcaption id="zoom-leg"></figcaption></figure>
+    <button id="zoom-fecha" type="button">fechar</button>
+  </div>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/copo.js"></script>
+  <script src="js/julga.js"></script>
+  <script src="js/casos.js"></script>
+  <script src="js/mpc.js"></script>
+  <script src="js/benicio.js"></script>
+  <script src="js/cofre.js"></script>
+  <script src="js/maquina.js"></script>
+  <script src="js/ponte-jogo.js"></script>
+  <script src="js/carta.js"></script>
+  <script defer src="../mascote/caio.js"></script>
+</body>
+</html>

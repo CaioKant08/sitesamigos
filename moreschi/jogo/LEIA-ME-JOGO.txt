@@ -1,0 +1,59 @@
+DRA. MORESCHI — PROTESTO!
+
+Moreschi defende o Caio em quatro processos no Tribunal da Ciranda.
+Encontre as provas e conserte a máquina do tempo para voltar a 02/02/2023.
+
+COMO JOGAR
+Abra jogo/index.html em um navegador, com os arquivos da pasta juntos.
+Também funciona por HTTP ou dentro do site. Não precisa de internet.
+Em cada processo há cinco provas e três chances. O losango aceso indica
+uma chance restante. Perdeu as três? Refaça só o processo atual.
+Após três derrotas, Jogar com ajuda oferece respostas marcadas,
+ajuste automático das rodas e tentativas sem limite.
+
+1. Arraste a barra ou toque nas setas para achar o quadro que combina
+com a pista. Confira lugar, hora e pessoas antes de apresentar a gravação.
+2. Toque nos pratos para identificar os ingredientes. Selecione todas as
+provas pedidas. Toque novamente para desmarcar um prato.
+3. Escolha uma frase do Caio e o documento que a contradiz. Toque em Protesto!
+4. Use + ou − para alcançar o destino. Cada roda também altera a roda
+imediatamente à direita. Resolva da esquerda para a direita. Verde indica acerto.
+No fim, toque em Encerrar a sessão para concluir a vitória. A pontuação
+começa em 2.000 e perde 25 por prova recusada, com mínimo de 200.
+O som é opcional. Ao voltar à partida pausada, toque em Continuar.
+
+EDIÇÃO E ORIGEM
+Em config.js ficam as cores principais, fontes, nomes, enunciados, gabaritos,
+falas e encerramento. O título da capa também está desenhado em assets/capa.webp.
+A ficha inspirou a primeira pergunta, a Ciranda, a feira de ciências, as
+teorias sobre o tempo, o interesse por Direito, o funk, as fofocas, os conselhos,
+a brincadeira sobre mentir e a aversão a peixe e ovo. Os processos, as provas,
+as demais falas e a mensagem assinada por Caio são adaptações de humor.
+Os personagens vêm de elenco-v4. Capa, cenários e pratos são ilustrações
+criadas para este jogo com imagegen. A trilha é sintetizada no navegador.
+
+INTEGRAÇÃO
+Copie jogo/ inteira. Use jogo/index.html no iframe do site. O jogo envia
+pronto, venceu (uma vez por vitória, com pontos) e sair, com origem jogo.
+Do pai aceita pausar e retomar com origem site. O site registra a vitória
+e libera a carta. A versão avulsa termina na mensagem e não abre a carta.
+A partida fica em memória. Só mudo e contagem de derrotas usam localStorage.
+
+VERIFICAÇÃO
+Testes automatizados no Edge de computador com dimensões de celular
+360 × 640, 390 × 844 e 430 × 932. Conferidos arquivo local, versão de
+arquivo único por toques emulados e HTTP com o simulador do kit-anuario
+em revisao/ferramentas/testar-jogo.html. Duas vitórias no mesmo iframe,
+uma assistida após três derrotas e outra normal, geraram dois avisos de
+vitória. Verificados saída, pausa repetida, mensagem inválida, aba oculta
+simulada, redimensionamento, erros e retomada. Sem erros no console.
+Na simulação de movimento contínuo da barra com testes simultâneos,
+o computador registrou cerca de 53 quadros por segundo.
+
+Tempo ativo estimado de 4 min 34 s em partida normal, 4 min 14 s com
+ajuda e até 5 min 20 s para leitura mais lenta com erros. Média aproximada
+de 4 min 43 s entre esses perfis. Estimativas de leitura e decisão nas
+provas, sem menus e transições, usando 130 a 160 palavras/min, 0,35 s por
+ação e 1,35 s por decisão. A automação de toques sem tempo de leitura
+concluiu em 18,5 s. Não há espera obrigatória. Falta testar com pessoas,
+em Android e iPhone físicos e na página final.

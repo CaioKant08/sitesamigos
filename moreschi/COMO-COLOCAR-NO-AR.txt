@@ -1,0 +1,34 @@
+COMO COLOCAR O SITE DA MORESCHI NO AR
+
+1. TESTAR NO COMPUTADOR
+   Na pasta sitesamigos, rode:
+     python -m http.server 8737
+   e abra http://localhost:8737/moreschi/ no navegador.
+
+2. TESTAR A MAQUINA DO TEMPO (audiencia marcada)
+   Depois da data: http://localhost:8737/moreschi/?agora=2027-12-19
+   (toca em "entrar na audiencia": o video desembaralha e toca)
+
+3. O JOGO
+   "Dra. Moreschi, Protesto!" fica em jogo/. Abre em tela cheia pela secao do
+   jogo ou pelo botao da carta lacrada. A carta so abre depois que ela vencer.
+   Depois de 3 derrotas o jogo oferece "Jogar com ajuda".
+   Teste: ?venceu=0 apaga a vitoria, ?venceu=1 finge que venceu.
+
+4. PUBLICAR
+   A ficha e os arquivos de modelo ja sairam daqui (originais/moreschi/modelo/).
+   git add moreschi
+   git commit -m "Site da Moreschi com jogo"
+   git push origin main
+   Endereco: https://caiokant08.github.io/sitesamigos/moreschi/
+   (leva 1 ou 2 minutos para atualizar)
+
+5. GRAVAR NO CARTAO NFC
+   App "NFC Tools" > Escrever > Adicionar registro > URL > colar o endereco
+   > Escrever > encostar o cartao no celular.
+
+6. MAQUINA DO TEMPO
+   Abre sozinha em 18/12/2027. O video ja vai publicado, embaralhado
+   (videos/maquina-do-tempo.cofre). Nao precisa fazer nada no dia.
+   A data fica em js/conteudo.js, campo "liberacao".
+   O video original fica em originais/ (fora do git). Nunca publique o .mp4.
