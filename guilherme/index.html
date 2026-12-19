@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1a5c">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Guigermes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="trancado" data-caio-pausa>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="s-estrela" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.100.7-4.5 4.2 1.2 6-5.400-3-5.4 3 1.200-6L1.3 7.8l6.100-.7z"/></symbol>
+      <symbol id="s-palma" viewBox="0 0 120 220"><path d="M56 60Q70 140 54 220H68Q82 140 64 60Z"/><path d="M60 62Q30 30 2 62Q34 48 58 68ZM60 62Q34 8 10 22Q44 28 58 66ZM60 62Q62 2 92 4Q66 26 64 66ZM60 62Q94 18 116 48Q84 42 62 68ZM60 62Q100 54 110 92Q88 66 60 68ZM60 62Q22 62 18 96Q36 70 62 68Z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. ABERTURA: capa do jogo, com as 5 estrelas do sobrenome acendendo -->
+  <section id="abertura" aria-label="Abertura">
+    <div class="ab-sol" aria-hidden="true"></div>
+    <div class="ab-mar" aria-hidden="true"></div>
+    <svg class="ab-cidade" viewBox="0 0 390 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="ab-predios"></g></svg>
+    <svg class="ab-palma ab-palma1" aria-hidden="true"><use href="#s-palma"/></svg><svg class="ab-palma ab-palma2" aria-hidden="true"><use href="#s-palma"/></svg>
+    <div class="ab-rua" aria-hidden="true"><svg id="ab-carro" class="ab-carro" viewBox="0 0 240 92"><image href="jogo/assets/cab-guigay.webp" x="88" y="0" width="44" height="50"/><path d="M8 54L12 34H148L224 44Q234 48 232 70H8Z" fill="#ff4f8b"/><path d="M8 64H232V70H8Z" fill="#c9326d"/><path d="M10 52H230V56H10Z" fill="#fff3df"/><path d="M148 34L135 8" stroke="#fff3df" stroke-width="4"/><path d="M224 48H232V57H224Z" fill="#ffe27a"/><path d="M7 46H13V56H7Z" fill="#ff3434"/><g class="roda" style="transform-origin:54px 70px"><circle cx="54" cy="70" r="18" fill="#1b1233"/><circle cx="54" cy="70" r="10" fill="#fff3df"/><path d="M45 70H63M54 61V79" stroke="#1b1233" stroke-width="2.5"/></g><g class="roda" style="transform-origin:186px 70px"><circle cx="186" cy="70" r="18" fill="#1b1233"/><circle cx="186" cy="70" r="10" fill="#fff3df"/><path d="M177 70H195M186 61V79" stroke="#1b1233" stroke-width="2.5"/></g></svg></div>
+    <div class="ab-meio">
+      <h1 id="ab-logo"></h1>
+      <p class="ab-nome" id="ab-nome"></p>
+      <div class="ab-estrelas" id="ab-estrelas" aria-label="Cinco estrelas"></div>
+    </div>
+    <div class="ab-pe"><button id="ab-entrar" class="botao" type="button">apertar start</button><p>Liga o som.</p></div>
+  </section>
+
+  <button id="som" class="som" type="button" aria-label="Tocar ou pausar a música" hidden><span class="som-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  <div class="som-aviso" id="som-aviso" aria-live="polite"></div>
+  <audio id="musica" preload="none" loop></audio>
+
+  <main id="site">
+    <div class="procurado" id="procurado" aria-hidden="true"></div>
+
+    <!-- 2. ALBUM -->
+    <section id="album" class="secao s-album" data-caio="Arrasta os quadros e toca pra virar.">
+      <header class="cab"><h2>Arte da capa</h2><p>Todo jogo bom tem quadrinho na capa. O seu tem esses. Arrasta pro lado e toca pra virar.</p></header>
+      <div class="trilho" id="trilho"></div>
+      <p class="trilho-pe" id="album-conta"></p>
+    </section>
+
+    <!-- 3. QUEM E -->
+    <section id="stats" class="secao s-stats" data-caio="Toca nas barras pra encher.">
+      <div class="menu">
+        <div class="menu-topo"><h2>Estatísticas</h2><span id="menu-nome"></span></div>
+        <div class="menu-corpo">
+          <div class="menu-lista" id="menu-lista"></div>
+          <div class="menu-boneco" id="menu-boneco"><img src="img/guilherme.webp" width="188" height="610" alt="Guilherme em pixel art" loading="lazy"></div>
+        </div>
+        <p class="menu-texto" id="menu-texto" aria-live="polite">Toca numa barra pra subir de nível.</p>
+        <p class="menu-conta" id="menu-conta"></p>
+      </div>
+    </section>
+
+    <!-- 4. RADIO -->
+    <section id="radio" class="secao s-radio" data-caio="Arrasta o ponteiro até parar o chiado.">
+      <header class="cab"><h2>Rádio Guigermes</h2><p>Sete estações, só curiosidade aleatória. Arrasta o ponteiro até o chiado sumir.</p></header>
+      <div class="painel">
+        <div class="visor"><b id="r-freq">88,0</b><span id="r-nome">sem sinal</span><i class="r-sinal" id="r-sinal" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i></div>
+        <div class="mostrador" id="mostrador" role="slider" tabindex="0" aria-label="Sintonia do rádio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3"><div class="marcas" id="marcas"></div><div class="ponteiro" id="ponteiro"></div></div>
+        <div class="memorias" id="r-teclas" role="group" aria-label="Estações já encontradas"></div>
+      </div>
+      <p class="r-texto" id="r-texto" aria-live="polite"></p>
+      <p class="conta" id="r-conta"></p>
+    </section>
+
+    <!-- 5. RIP -->
+    <section id="rip" class="secao s-rip" data-caio="Escolhe quem foi dessa vez.">
+      <header class="cab"><h2>R.I.P.</h2><p>Você fala isso pra todo mundo. Aqui pode. Quem foi dessa vez?</p></header>
+      <div class="rip-opcoes" id="rip-opcoes"></div>
+      <form class="rip-form" id="rip-form"><input id="rip-nome" type="text" maxlength="16" placeholder="escreve outro" aria-label="Escreve o que vai pro cemitério" autocomplete="off"><button class="botao" type="submit">R.I.P.</button></form>
+      <div class="cemiterio" id="cemiterio" aria-live="polite"><p id="rip-vazio">Cemitério vazio. Por enquanto.</p></div>
+      <p class="conta" id="rip-conta"></p>
+    </section>
+
+    <!-- 6. CONTADOR -->
+    <section id="contador" class="secao s-save" data-caio="Toca no save pra trocar a conta.">
+      <header class="cab"><h2>Jogo salvo</h2><p>O tempo dessa amizade. Toca no save pra contar de outro jeito.</p></header>
+      <button class="save" id="ct-toque" type="button">
+        <span class="save-disco" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M4 4H48L56 12V56H4Z" fill="#1b1233"/><path d="M16 4H42V22H16Z" fill="#ffd35c"/><path d="M33 7H38V19H33Z" fill="#1b1233"/><path d="M12 32H48V56H12Z" fill="#fff3df"/><path d="M17 39H43M17 46H43" stroke="#ff4f8b" stroke-width="3"/></svg></span>
+        <span class="save-num"><b id="ct-num"></b><span id="ct-uni"></span></span>
+      </button>
+      <div class="ct-linha"><p><b id="ct-d"></b>dias</p><p><b id="ct-h"></b>horas</p><p><b id="ct-m"></b>minutos</p><p><b id="ct-s"></b>segundos</p></div>
+      <p class="conta" id="ct-desde"></p>
+    </section>
+
+    <!-- 7. MAQUINA DO TEMPO -->
+    <section id="maquina" class="secao s-maquina" data-caio="Esse trailer só sai ano que vem.">
+      <header class="cab"><h2>Próximo trailer</h2><p>Gravei um vídeo pra você que só estreia na data aí embaixo.</p></header>
+      <div class="maq-aviso"><p id="maq-rotulo">Abre em</p><strong id="maq-data"></strong><p id="maq-falta"></p></div>
+      <button class="outdoor" id="maq-toque" type="button">
+        <span class="od-tela"><span class="od-cima" id="maq-cima"></span><span class="od-num" id="maq-num"></span><span class="od-baixo" id="maq-baixo"></span><span class="od-relogio" id="maq-relogio"></span></span>
+        <span class="od-pes" aria-hidden="true"></span>
+      </button>
+      <p class="maq-msg" id="maquina-msg" aria-live="polite"></p>
+      <div class="video-caixa" id="maquina-video" hidden></div>
+      <div class="maq-tempo"><div class="maq-trilho"><i></i></div><p><span id="maq-de"></span><b id="maq-pct"></b><span id="maq-ate"></span></p></div>
+    </section>
+
+    <!-- 8. JOGO -->
+    <section id="jogo" class="secao s-jogo" data-caio="A caixinha abre o jogo.">
+      <div class="caixinha">
+        <div class="cx-capa">
+          <div class="cx-q cx-a"><img src="jogo/assets/cab-guigay.webp" alt="" loading="lazy"></div><div class="cx-q cx-b"><svg aria-hidden="true"><use href="#s-palma"/></svg></div>
+          <div class="cx-q cx-c"><img src="jogo/assets/cab-caio.webp" alt="" loading="lazy"><img src="jogo/assets/cab-xandao.webp" alt="" loading="lazy"></div><div class="cx-q cx-d"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 34L10 22H38L54 28V42H6Z" fill="#f4f4f8"/><path d="M14 25H24V31H12ZM27 25H36L42 31H27Z" fill="#1b1233"/><path d="M19 16H26V21H19Z" fill="#ff2f4e"/><path d="M26 16H33V21H26Z" fill="#3f8cff"/><circle cx="17" cy="43" r="6" fill="#1b1233"/><circle cx="43" cy="43" r="6" fill="#1b1233"/></svg></div>
+          <div class="cx-logo"><span>Estrelow em</span><div id="cx-logo"></div></div>
+          <div class="cx-estrelas" id="cx-estrelas" aria-hidden="true"></div>
+        </div>
+      </div>
+      <h2>Cinco estrelas</h2>
+      <p class="jg-sub">Três missões: buscar o bonde, acertar as perguntas de geografia e história, e fugir até o farol.</p>
+      <p class="jg-premio" id="jogo-premio"></p>
+      <button class="botao" id="jg-abrir" type="button">jogar</button>
+    </section>
+
+    <!-- 9. CARTA -->
+    <section id="carta" class="secao s-carta" data-caio="Essa é pra ouvir com calma.">
+      <header class="cab cab-calma"><h2>O que tem na maleta</h2><p>Não é dinheiro. É uma carta minha pra você.</p></header>
+      <button class="maleta" id="carta-cena" type="button" aria-label="Abrir a maleta">
+        <svg viewBox="0 0 320 300" aria-hidden="true">
+          <ellipse cx="160" cy="282" rx="140" ry="12" fill="#1b1233" opacity=".35"/>
+          <g class="mal-tampa"><path d="M24 150L44 62H276L296 150Z" fill="#6d3b25" stroke="#1b1233" stroke-width="5" stroke-linejoin="round"/><path d="M44 142L58 76H262L276 142Z" fill="#ffd9b0"/></g>
+          <g class="mal-carta"><rect x="82" y="112" width="156" height="104" rx="3" fill="#fff9ec" stroke="#1b1233" stroke-width="4"/><path d="M82 114L160 172L238 114" fill="none" stroke="#1b1233" stroke-width="4" stroke-linejoin="round"/><circle cx="160" cy="168" r="14" fill="#ff4f8b" stroke="#1b1233" stroke-width="3"/><use href="#s-estrela" x="151" y="159" width="18" height="18" fill="#ffd35c"/></g>
+          <path d="M118 124V104Q118 94 128 94H192Q202 94 202 104V124" class="mal-alca" fill="none" stroke="#1b1233" stroke-width="13"/><path d="M118 124V104Q118 94 128 94H192Q202 94 202 104V124" class="mal-alca" fill="none" stroke="#a4623d" stroke-width="5"/>
+          <path d="M24 124H296V272H24Z" fill="#8f4f31" stroke="#1b1233" stroke-width="5" stroke-linejoin="round" class="mal-base"/><path d="M24 186H296" stroke="#1b1233" stroke-width="4" class="mal-risco"/><path d="M27 127H50V150L27 162ZM293 127H270V150L293 162ZM27 269H50V246L27 234ZM293 269H270V246L293 234Z" fill="#6d3b25"/>
+          <g class="mal-trava mal-t1"><rect x="72" y="172" width="34" height="28" fill="#ffd35c" stroke="#1b1233" stroke-width="4"/></g><g class="mal-trava mal-t2"><rect x="214" y="172" width="34" height="28" fill="#ffd35c" stroke="#1b1233" stroke-width="4"/></g>
+          <g class="mal-segredo"><rect x="130" y="174" width="60" height="26" fill="#1b1233"/><text x="160" y="194" text-anchor="middle">5 5 5</text></g>
+        </svg>
+      </button>
+      <p class="carta-status" id="carta-status" aria-live="polite"></p>
+      <div class="centro"><button class="botao" id="carta-acao" type="button"></button></div>
+      <div class="video-caixa carta-video" id="carta-video" hidden></div>
+    </section>
+
+    <!-- 10. FIM -->
+    <section id="fim" class="secao s-fim" data-caio="Fim de jogo. Toca nos quadros.">
+      <div class="fim-capa" id="fim-capa"></div>
+      <p class="fim-conta" id="fim-conta"></p>
+      <p class="fim-frase" id="fim-frase"></p>
+      <p class="fim-assina" id="fim-assina"></p>
+      <button class="botao-texto" id="fim-topo" type="button">voltar pro começo</button>
+    </section>
+  </main>
+
+  <div class="ferrou" id="ferrou" hidden aria-hidden="true"><b>R.I.P.</b><span id="ferrou-nome"></span></div>
+  <div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><figure><img id="zoom-img" alt=""><figcaption id="zoom-leg"></figcaption></figure><button id="zoom-fecha" type="button">fechar</button></div>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/letreiro.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/radio.js"></script>
+  <script src="js/rip.js"></script>
+  <script src="js/cofre.js"></script>
+  <script src="js/maquina.js"></script>
+  <script src="js/ponte-jogo.js"></script>
+  <script src="js/carta.js"></script>
+  <script defer src="../mascote/caio.js"></script>
+</body>
+</html>

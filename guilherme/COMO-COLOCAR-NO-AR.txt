@@ -1,0 +1,32 @@
+COMO COLOCAR O SITE DO GUILHERME NO AR
+
+1. TESTAR NO COMPUTADOR
+   Na pasta sitesamigos, rode:
+     python -m http.server 8737
+   e abra http://localhost:8737/guilherme/ no navegador.
+
+2. TESTAR A MAQUINA DO TEMPO
+   Depois da data: http://localhost:8737/guilherme/?agora=2027-12-20
+   (toca nela: o video desembaralha e toca)
+
+3. TESTAR O JOGO E A CARTA
+   ?venceu=0 no fim do endereco apaga a vitoria (carta trancada)
+   ?venceu=1 finge que ele ja venceu (carta liberada)
+   Textos, nomes e fases do jogo ficam em jogo/config.js.
+
+4. PUBLICAR
+   git add guilherme
+   git commit -m "Ajustes no site do Guilherme"
+   git push origin main
+   Endereco: https://caiokant08.github.io/sitesamigos/guilherme/
+   (leva 1 ou 2 minutos para atualizar)
+
+5. GRAVAR NO CARTAO NFC
+   App "NFC Tools" > Escrever > Adicionar registro > URL > colar o endereco
+   > Escrever > encostar o cartao no celular.
+
+6. MAQUINA DO TEMPO
+   Abre sozinha em 19/12/2027. O video ja vai publicado, embaralhado
+   (videos/maquina-do-tempo.cofre). Nao precisa fazer nada no dia.
+   A data fica em js/conteudo.js, campo "liberacao".
+   O video original fica em originais/ (fora do git). Nunca publique o .mp4.

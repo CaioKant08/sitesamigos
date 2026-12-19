@@ -1,0 +1,28 @@
+ESTRELOW: CINCO ESTRELAS
+
+O Guigermes dirige por uma cidade de praia vista de cima, em três missões: buscar o
+bonde e levar pra escola, responder cinco perguntas de geografia e história dirigindo
+até a placa certa, e juntar cinco estrelas fugindo da polícia até o farol.
+
+COMO JOGAR
+Toque em qualquer ponto da tela e arraste: o carro vai para onde o dedo aponta.
+Segurar mais longe do ponto inicial acelera mais. A seta mostra o próximo destino.
+Bater e ser pego tira energia. Se a energia acabar aparece R.I.P. e a missão recomeça.
+Depois de três derrotas aparece "jogar com ajuda" (polícia mais lenta e carro que não
+quebra).
+
+ARQUIVOS
+config.js    textos, perguntas e ajustes de dificuldade
+cidade.js    desenho da cidade
+jogo.js      regras
+casca.js     telas, pausa, som e conversa com o site (igual nos jogos do Vito e do Xandão)
+letreiro.js  letras do título
+assets/      personagens em pixel art (os mesmos dos outros jogos)
+
+INTEGRAÇÃO
+O site abre jogo/index.html num iframe. O jogo avisa "pronto", "venceu" e "sair" e
+atende "pausar" e "retomar". Só o site cuida da carta.
+
+TESTES
+Um piloto automático venceu 14 de 14 partidas em 2 a 3 minutos. Uma pessoa deve levar
+de 3 a 5. Falta confirmar som e desempenho em Android e iPhone de verdade.

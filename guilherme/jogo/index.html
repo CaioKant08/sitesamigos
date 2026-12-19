@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Estrelow: cinco estrelas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="tela" aria-label="Cidade vista de cima, com o carro do Guigermes"></canvas>
+<div id="hud" aria-hidden="true">
+  <div class="h-dir"><b id="h-grana">$0</b><span id="h-estrelas"></span><i class="h-vida"><u id="h-vida"></u></i></div>
+  <p id="h-alvo"></p>
+</div>
+<p id="fala" aria-live="polite"></p>
+<div class="cantos"><button data-acao="pausa" class="b-canto" id="b-pausa" aria-label="Pausar"><svg viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg></button><button data-acao="som" class="b-canto" id="b-som"><svg viewBox="0 0 20 20"><path d="M2 7h4l5-4v14l-5-4H2z"/><path class="onda" d="M13 6q3 4 0 8M15.5 4q5 6 0 12" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="risco" d="M13 7l5 6M18 7l-5 6" stroke="currentColor" stroke-width="2"/></svg></button></div>
+
+<section id="t-inicio" class="t t-inicio" hidden>
+  <div class="capa"><p class="capa-cima">Estrelow em</p><h1 id="logo" aria-label="Guigermes"></h1><p class="capa-sub">cinco estrelas</p></div>
+  <div class="acoes"><button class="b" data-acao="jogar">apertar start</button><button class="b2" data-acao="sair">voltar ao site</button></div>
+</section>
+<section id="t-fase" class="t t-caixa" hidden><div class="caixa"><img id="fase-rosto" alt=""><p id="fase-cima"></p><h2 id="fase-titulo"></h2><p id="fase-texto"></p><button class="b" id="fase-botao" data-acao="seguir"></button></div></section>
+<section id="t-pausa" class="t t-caixa" hidden><div class="caixa"><h2>Pausado</h2><button class="b" data-acao="continuar">continuar</button><button class="b2" data-acao="recomecar">começar do zero</button><button class="b2" data-acao="sair">voltar ao site</button></div></section>
+<section id="t-perdeu" class="t t-perdeu" hidden><h2>R.I.P.</h2><p id="perdeu-texto"></p><p id="perdeu-dica">Com ajuda, a polícia vai mais devagar e o carro não quebra.</p><button class="b" id="perdeu-ajuda" data-acao="ajuda">jogar com ajuda</button><button class="b" data-acao="tentar">repetir a missão</button><button class="b2" data-acao="sair">voltar ao site</button></section>
+<section id="t-venceu" class="t t-venceu" hidden><p class="capa-cima">missão cumprida</p><h2>Respeito <b>+5</b></h2><div class="v-estrelas" id="v-estrelas"></div><p id="venceu-texto"></p><button class="b" data-acao="sair">abrir a carta no site</button><button class="b2" data-acao="jogar">jogar de novo</button></section>
+
+<script src="config.js"></script><script src="letreiro.js"></script><script src="casca.js"></script><script src="cidade.js"></script><script src="jogo.js"></script>
+</body>
+</html>
