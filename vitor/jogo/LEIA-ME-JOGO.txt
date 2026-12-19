@@ -1,0 +1,30 @@
+SINAPSE
+
+O Vito gira em volta de um neurônio e, com um toque, salta em linha reta pro próximo.
+São quatro regiões do cérebro: tronco, cerebelo, hipocampo e córtex. Atrás vem o
+branco (a névoa do esquecimento). Se ele alcança, dá branco e a região recomeça.
+
+COMO JOGAR
+Um toque em qualquer lugar solta o Vito. A linha pontilhada mostra pra onde ele vai, e
+o neurônio brilha quando a mira está certa. São três corações por região.
+Cerebelo: neurônios que se mexem. Hipocampo: buscar a turma, e neurônio que esquece
+você se ficar parado. Córtex: tudo junto.
+Livro empurra o branco. Paninho insalubre protege de um germe. MPB desacelera tudo.
+Modo tribal deixa invencível por alguns segundos.
+Depois de três derrotas aparece "jogar com ajuda" (mais devagar e sem limite de vidas).
+
+ARQUIVOS
+config.js     textos, regiões e dificuldade
+arte.js       neurônios, cérebro, germes e névoa (o site também usa, no laboratório)
+jogo.js       regras e música
+casca.js      telas, pausa, som e conversa com o site
+optotipo.js   letras de exame de vista
+assets/       personagens em pixel art (os mesmos dos outros jogos)
+
+INTEGRAÇÃO
+O site abre jogo/index.html num iframe. O jogo avisa "pronto", "venceu" e "sair" e
+atende "pausar" e "retomar". Só o site cuida da carta.
+
+TESTES
+Quinze partidas simuladas com erro de mira humano terminaram entre 3 e 5 minutos.
+Falta confirmar som e desempenho em Android e iPhone de verdade.

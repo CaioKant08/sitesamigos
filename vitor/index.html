@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#cfe6da">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vito</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="trancado" data-caio-pausa>
+
+  <!-- 1. ABERTURA: exame de vista -->
+  <section id="abertura" aria-label="Abertura">
+    <div class="quadro"><h1 id="tabela" class="tabela"></h1><span class="faixa-vd" aria-hidden="true"></span></div>
+    <div class="ab-pe"><p id="ab-pergunta" aria-live="polite"></p><button id="ab-entrar" class="botao" type="button">entrar no consultório</button><small>Liga o som.</small></div>
+  </section>
+
+  <button id="som" class="som" type="button" aria-label="Tocar ou pausar a música" hidden><span class="som-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  <div class="som-aviso" id="som-aviso" aria-live="polite"></div>
+  <audio id="musica" preload="none" loop></audio>
+
+  <main id="site">
+    <!-- 2. ALBUM -->
+    <section id="album" class="secao s-raio" data-caio="Arrasta as chapas e toca pra virar.">
+      <header class="cab"><h2>Radiologia</h2><p>Saiu o raio-x dos nossos anos. A chapa acende quando chega no meio. Toca pra virar.</p></header>
+      <div class="trilho" id="trilho"></div>
+      <p class="trilho-pe" id="album-conta"></p>
+    </section>
+
+    <!-- 3. PRONTUARIO -->
+    <section id="prontuario" class="secao s-pront" data-caio="Examina item por item.">
+      <div class="prancheta">
+        <span class="garra" aria-hidden="true"></span>
+        <h2>Prontuário</h2>
+        <div class="pr-topo">
+          <dl><dt>Paciente</dt><dd id="pr-nome"></dd><dt>Conhecido como</dt><dd id="pr-apelido"></dd><dt>Quem examina</dt><dd>você mesmo</dd></dl>
+          <div class="pr-foto"><img src="jogo/assets/cab-vitor.webp" alt="Vito em pixel art" loading="lazy"></div>
+        </div>
+        <ul class="sinais" id="sinais"></ul>
+        <p class="pr-conta" id="pr-conta"></p>
+        <p class="carimbo" id="carimbo" hidden></p>
+      </div>
+    </section>
+
+    <!-- 4. ESTETOSCOPIO -->
+    <section id="escuta" class="secao s-escuta" data-caio="Arrasta o estetoscópio pelo corpo.">
+      <header class="cab"><h2>Ausculta</h2><p>Arrasta o estetoscópio pelo corpo e escuta o que tem dentro. Melhor com o som ligado.</p></header>
+      <div class="esc-corpo" id="esc-corpo">
+        <img src="img/vitor.webp" width="189" height="610" alt="Vito de corpo inteiro em pixel art" loading="lazy">
+        <svg class="esc-tubo" id="esc-tubo" aria-hidden="true"><path class="t1"/><path class="t2"/></svg>
+        <button class="esc-campana" id="esc-campana" type="button" aria-label="Estetoscópio. Use as setas para mover."><span></span></button>
+        <p class="esc-dica" id="esc-dica" aria-hidden="true">arrasta</p>
+      </div>
+      <div class="tirinha"><canvas id="esc-ecg" aria-hidden="true"></canvas><div aria-live="polite"><b id="esc-nome">Procurando</b><p id="esc-texto">Encosta em algum ponto do corpo.</p></div></div>
+      <p class="conta" id="esc-conta"></p>
+    </section>
+
+    <!-- 5. CEREBRO -->
+    <section id="neuro" class="secao s-neuro" data-caio="Toca numa região do cérebro.">
+      <header class="cab"><h2>Neurologia</h2><p>Toca numa região pra acender. O que cada uma faz é verdade. O resto também.</p></header>
+      <svg id="cb-svg" class="cb-svg" viewBox="-4 -4 208 182" role="group" aria-label="Cérebro de perfil, com seis regiões">
+        <defs>
+          <clipPath id="cb-clip"><path d="M30 96C10 84 10 56 30 44C34 22 62 10 84 16C102 2 136 4 148 20C172 22 190 44 184 66C194 84 184 106 164 110C150 122 122 122 108 114C90 126 62 124 52 112C40 112 32 106 30 96Z"/></clipPath>
+        </defs>
+        <path class="cb-fixo" d="M94 116C102 122 110 121 117 125C116 138 118 153 126 168L108 171C99 155 94 136 94 116Z"/>
+        <g clip-path="url(#cb-clip)"><rect class="cb-fixo" x="0" y="0" width="200" height="130"/>
+          <path id="r-frontal" class="cb-r" style="--c:#ffd24d" d="M0 0H78C70 26 74 50 62 66C52 80 34 84 0 92Z"/>
+          <path id="r-temporal" class="cb-r" style="--c:#ff8ac2" d="M28 100C46 90 60 98 84 106C104 108 118 108 132 100L142 130H20Z"/>
+          <path id="r-occipital" class="cb-r" style="--c:#7cc7ff" d="M200 40H168C156 60 156 88 148 130H200Z"/>
+        </g>
+        <path id="r-cerebelo" class="cb-r" style="--c:#ff9d5c" d="M118 124C132 113 164 112 173 122C177 140 160 153 144 151C126 150 113 139 118 124Z"/>
+        <path id="r-hipocampo" class="cb-r" style="--c:#5ff0c0" d="M84 80C98 64 126 66 134 81C138 94 125 102 115 95C119 88 112 82 106 86C100 93 89 93 84 80Z"/>
+        <g id="r-amigdala" class="cb-r" style="--c:#ff6b5e"><circle cx="74" cy="90" r="13" fill="transparent" stroke="none"/><circle cx="74" cy="89" r="7.5"/></g>
+        <g class="cb-linhas" aria-hidden="true"><path d="M30 96C10 84 10 56 30 44C34 22 62 10 84 16C102 2 136 4 148 20C172 22 190 44 184 66C194 84 184 106 164 110C150 122 122 122 108 114C90 126 62 124 52 112C40 112 32 106 30 96Z"/><path class="fino" d="M44 50C58 46 62 58 54 66M72 24C68 38 82 42 92 36M104 12C100 26 112 34 122 28M140 24C134 38 146 48 158 42M172 56C160 56 154 66 162 74M26 72C38 68 46 76 40 86M148 108C142 100 150 92 160 94M66 48C76 44 88 48 88 56M106 46C116 44 126 50 122 58M140 62C134 70 140 80 148 78M98 110C102 104 110 102 116 106"/><path class="fino" d="M122 130C138 124 156 124 172 128M120 137C138 132 158 133 172 137M126 145C142 141 156 142 164 144"/></g>
+      </svg>
+      <div class="cb-ficha" id="cb-ficha" aria-live="polite"><b id="cb-nome">Nenhuma região acesa</b><p id="cb-faz">Começa por onde você quiser.</p><p class="cb-ele" id="cb-ele"></p></div>
+      <div class="cb-botoes" id="cb-botoes"></div>
+      <p class="conta" id="cb-conta"></p>
+    </section>
+
+    <!-- 6. MICROSCOPIO -->
+    <section id="lab" class="secao s-lab" data-caio="Não encosta nesse paninho.">
+      <header class="cab"><h2>Laboratório</h2><p>Amostra do dia: o paninho insalubre. Olha pela lente por sua conta e risco.</p></header>
+      <div class="lente"><canvas id="lam-tela" aria-label="Paninho visto pelo microscópio"></canvas><span id="lam-zoom"></span></div>
+      <p class="lam-texto" id="lam-texto" aria-live="polite"></p>
+      <div class="centro"><button class="botao" id="lam-mais" type="button"></button></div>
+    </section>
+
+    <!-- 7. CONTADOR -->
+    <section id="contador" class="secao s-monitor" data-caio="Toca no monitor pra trocar a conta.">
+      <header class="cab"><h2>Monitor</h2><p>O tempo dessa amizade, contando agora. Toca na tela pra medir de outro jeito.</p></header>
+      <button class="monitor" id="ct-toque" type="button">
+        <span class="mon-tela"><canvas id="mon-ecg" aria-hidden="true"></canvas><span class="mon-num"><b id="ct-num"></b><span id="ct-uni"></span></span><svg class="mon-cor" id="mon-cor" viewBox="0 0 20 18" aria-hidden="true"><path d="M10 17C2 11 1 8 1 5.5C1 1 7.5 0 10 4.5C12.5 0 19 1 19 5.5C19 8 18 11 10 17Z"/></svg></span>
+        <span class="mon-botoes" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="ct-linha"><p><b id="ct-d"></b>dias</p><p><b id="ct-h"></b>horas</p><p><b id="ct-m"></b>minutos</p><p><b id="ct-s"></b>segundos</p></div>
+      <p class="conta" id="ct-desde"></p>
+    </section>
+
+    <!-- 8. MAQUINA DO TEMPO -->
+    <section id="maquina" class="secao s-maquina" data-caio="Esse remédio é só pro ano que vem.">
+      <header class="cab"><h2>Farmácia</h2><p>Deixei uma cápsula com um vídeo meu pra você. Dose única, com data certa pra tomar.</p></header>
+      <div class="maq-aviso"><p id="maq-rotulo">Abre em</p><strong id="maq-data"></strong><p id="maq-falta"></p></div>
+      <button class="capsula" id="maq-toque" type="button">
+        <span class="cap-a"><span class="cap-cheio"></span><span class="cap-txt"><span id="maq-cima"></span><b id="maq-num"></b><span id="maq-baixo"></span></span></span>
+        <span class="cap-b"><span id="maq-relogio"></span></span>
+      </button>
+      <p class="maq-msg" id="maquina-msg" aria-live="polite"></p>
+      <div class="video-caixa" id="maquina-video" hidden></div>
+      <div class="maq-tempo"><div class="maq-trilho"><i></i></div><p><span id="maq-de"></span><b id="maq-pct"></b><span id="maq-ate"></span></p></div>
+    </section>
+
+    <!-- 9. JOGO -->
+    <section id="jogo" class="secao s-jogo" data-caio="A lâmina abre o jogo.">
+      <div class="lamina-jogo">
+        <div class="jg-logo" id="jg-logo"></div>
+        <svg viewBox="-4 -4 208 182" aria-hidden="true"><path fill="#5ff0c0" d="M94 116C102 122 110 121 117 125C116 138 118 153 126 168L108 171C99 155 94 136 94 116Z"/><path fill="#7cc7ff" d="M30 96C10 84 10 56 30 44C34 22 62 10 84 16C102 2 136 4 148 20C172 22 190 44 184 66C194 84 184 106 164 110C150 122 122 122 108 114C90 126 62 124 52 112C40 112 32 106 30 96Z"/><path fill="#ffd24d" d="M118 124C132 113 164 112 173 122C177 140 160 153 144 151C126 150 113 139 118 124Z"/><path fill="#ff8ac2" d="M78 84C92 68 122 70 131 85C136 98 122 107 111 99C116 92 109 86 102 90C96 98 84 97 78 84Z"/><path class="fino" d="M44 50C58 46 62 58 54 66M72 24C68 38 82 42 92 36M104 12C100 26 112 34 122 28M140 24C134 38 146 48 158 42M172 56C160 56 154 66 162 74M34 78C46 74 54 82 48 92M62 108C62 98 72 94 82 98M148 108C142 100 150 92 160 94"/></svg>
+        <span class="jg-orbita"><img src="jogo/assets/cab-vitor.webp" alt="" loading="lazy"></span>
+        <p>Lâmina 01</p>
+      </div>
+      <h2>Salto de neurônio</h2>
+      <p class="jg-sub">Do tronco cerebral até o córtex, pulando de neurônio em neurônio antes que dê branco. Um dedo resolve.</p>
+      <p class="jg-premio" id="jogo-premio"></p>
+      <button class="botao" id="jg-abrir" type="button">jogar</button>
+    </section>
+
+    <!-- 10. CARTA -->
+    <section id="carta" class="secao s-carta" data-caio="Essa é pra ouvir com calma.">
+      <header class="cab cab-calma"><h2>O resultado que faltava</h2><p>Não é exame. É uma carta minha pra você.</p></header>
+      <button class="envelope" id="carta-cena" type="button" aria-label="Abrir o envelope">
+        <svg viewBox="0 0 320 290" aria-hidden="true">
+          <g class="en-tampa-atras"><path d="M20 96L160 12L300 96Z" fill="#a9c9bb" stroke="#10201d" stroke-width="4" stroke-linejoin="round"/></g>
+          <path d="M20 96H300V274H20Z" fill="#8fb5a5" stroke="#10201d" stroke-width="4"/>
+          <g class="en-folha"><rect x="46" y="84" width="228" height="170" fill="#fffdf6" stroke="#10201d" stroke-width="3.5"/><path d="M66 112H150M66 132H250M66 148H236M66 164H246" stroke="#10201d" stroke-width="3" opacity=".35"/><path d="M62 206H108L116 206L122 190L132 226L140 198L146 206H258" fill="none" stroke="#d8352a" stroke-width="4" stroke-linejoin="round"/></g>
+          <path d="M20 96L128 190H192L300 96V274H20Z" fill="#d5eae0" stroke="#10201d" stroke-width="4" stroke-linejoin="round"/><path d="M20 274L128 188M300 274L192 188" stroke="#10201d" stroke-width="3" opacity=".5"/>
+          <g class="en-tampa"><path d="M20 96L160 206L300 96Z" fill="#c2dfd2" stroke="#10201d" stroke-width="4" stroke-linejoin="round"/></g>
+          <g class="en-lacre"><circle cx="160" cy="186" r="30" fill="#d8352a" stroke="#10201d" stroke-width="4"/><path d="M155 170H165V181H176V191H165V202H155V191H144V181H155Z" fill="#fff"/></g>
+        </svg>
+      </button>
+      <p class="carta-status" id="carta-status" aria-live="polite"></p>
+      <div class="centro"><button class="botao" id="carta-acao" type="button"></button></div>
+      <div class="video-caixa carta-video" id="carta-video" hidden></div>
+    </section>
+
+    <!-- 11. FIM -->
+    <section id="fim" class="secao s-fim" data-caio="Pode levar a receita.">
+      <div class="bloco">
+        <p class="bl-topo">Receituário</p><p class="bl-para">Para: <span>Vito</span></p>
+        <div class="receita" id="receita"></div>
+        <p class="fim-assina" id="fim-assina"></p>
+      </div>
+      <p class="fim-frase" id="fim-frase"></p>
+      <div class="fim-fotos" id="fim-fotos"></div>
+      <p class="fim-conta" id="fim-conta"></p>
+      <button class="botao-texto" id="fim-topo" type="button">voltar pro começo</button>
+    </section>
+  </main>
+
+  <div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><figure><img id="zoom-img" alt=""><figcaption id="zoom-leg"></figcaption></figure><button id="zoom-fecha" type="button">fechar</button></div>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/optotipo.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/ecg.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/escuta.js"></script>
+  <script src="js/cerebro.js"></script>
+  <script src="jogo/arte.js"></script>
+  <script src="js/lamina.js"></script>
+  <script src="js/cofre.js"></script>
+  <script src="js/maquina.js"></script>
+  <script src="js/ponte-jogo.js"></script>
+  <script src="js/carta.js"></script>
+  <script defer src="../mascote/caio.js"></script>
+</body>
+</html>
