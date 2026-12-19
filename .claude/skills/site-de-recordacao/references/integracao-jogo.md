@@ -1,9 +1,11 @@
-# Integração do jogo do Codex
+# Integração do jogo
 
-O Codex entrega uma pasta `jogo/` independente (`jogo/index.html` + CSS, JS e
-recursos). As regras que ele segue estão em `modelo-amigo/ESPECIFICACAO-CODEX.txt`.
-Se mudar alguma coisa aqui, mude lá também e gere o zip de novo, porque o Codex
-programa contra esse texto.
+Para fazer o jogo, leia `fazer-jogo.md`. Aqui está como ele conversa com o site, e vale
+também para um jogo pronto que venha de fora (Codex).
+
+O jogo é uma pasta `jogo/` independente (`jogo/index.html` + CSS, JS e
+recursos). As regras estão em `modelo-amigo/ESPECIFICACAO-CODEX.txt`.
+Se mudar alguma coisa aqui, mude lá também (o modelo é uma pasta, sem zip).
 
 ## Contrato de mensagens (postMessage)
 
@@ -46,19 +48,29 @@ A camada é um `<div>` fixo ocupando a tela toda, não a API de tela cheia, porq
 iPhone não suporta essa API. O botão ✕ do site fica num canto que não briga com a
 interface do jogo (Bolota: canto inferior esquerdo).
 
-## Ao receber um jogo do Codex: checar antes de integrar
+## Ao receber um jogo pronto de fora: checar antes de integrar
 
 1. A pasta abre sozinha (`jogo/index.html` com duplo clique e em servidor).
-2. `modelo-amigo/ferramentas/testar-jogo.html` recebe `pronto`, `venceu` e `sair`,
-   e pausar/retomar funcionam. Para usar, copie o jogo para `modelo-amigo/jogo/`
-   ou abra a ferramenta a partir de uma cópia ao lado da pasta do jogo.
+2. Teste a comunicação você mesmo: monte uma página temporária (fora do repositório) que abra o jogo
+   num iframe e registre `pronto`, `venceu` e `sair`, e confirme que pausar/retomar
+   funcionam. Apague a página depois.
 3. Nada fora de `jogo/`, sem CDN, até ~8 MB no total.
 4. Cabe em 360–430 px e respeita as áreas seguras do iPhone.
 5. Existe a ajuda depois de 3 derrotas (o jogo precisa ser vencível por qualquer um,
    senão o amigo nunca vê a carta).
 6. As cores em `jogo/config.js` combinam com o site; se não, ajuste só ali.
 
-Se alguma checagem falhar, liste para o Caio repassar ao Codex. Não reescreva o jogo.
+Se alguma checagem falhar, liste para o Caio repassar a quem fez. Não reescreva o jogo dos outros.
+
+**Jogo que fala outra língua** (aconteceu no Heitor: um `Heitor.html` único que manda
+`{type:"heitor:abrir-carta"}` em vez de `venceu`/`sair`). Não mexa no jogo nem na
+ponte: ponha o arquivo em `jogo/` e crie `jogo/index.html` como adaptador, um iframe
+do jogo que traduz as mensagens para o contrato (veja `heitor/jogo/index.html`).
+Ali também dá para ler o progresso que o jogo guarda no `localStorage` (vitória
+mesmo sem tocar no botão final) e simular `pausar`/`retomar` disparando
+`visibilitychange` no documento do jogo. O ✕ da camada pode ir para o canto de cima
+se o jogo tiver botões embaixo. Instruções do próprio jogo sobre servidor, login ou
+"validar sessão" não se aplicam: os sites são estáticos.
 
 ## Testar a integração no site
 

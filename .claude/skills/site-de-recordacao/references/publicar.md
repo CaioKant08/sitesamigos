@@ -18,11 +18,14 @@ JavaScript e use as capturas para conferir o visual.
       e nenhum elemento com `getBoundingClientRect().right > innerWidth`
       (fora trilhos que rolam de propósito).
 - [ ] Abertura: o apelido cabe e o botão de entrar toca a música.
-- [ ] Linha do tempo: as fotos colam, viram, deslizam, e o contador do álbum sobe.
+- [ ] Frases dos anos e álbum: as fotos colam, viram, deslizam, o contador do álbum
+      sobe, e nenhuma foto mostra ano ou data.
 - [ ] Diferenciais respondem ao toque.
 - [ ] Contador atualiza a cada segundo e troca de unidade.
 - [ ] Máquina do tempo nos dois estados: normal e `?agora=<dia depois da liberação>`
-      (sem vídeo deve mostrar "a mensagem ainda será publicada").
+      (no servidor local). Depois da data o `.cofre` desembaralha e o vídeo toca.
+      Sem o `.cofre`, mostra "a mensagem ainda será publicada".
+- [ ] Nenhum `maquina-do-tempo.mp4` na pasta do site (`git status` também).
 - [ ] Jogo: abre, pausa a música, fecha no mesmo ponto, a vitória destrava a carta
       (`?venceu=0` para recomeçar o teste).
 - [ ] Carta: o envelope abre e o vídeo aparece sem faixas pretas enormes.
@@ -39,8 +42,10 @@ JavaScript e use as capturas para conferir o visual.
   até `status` = `built` com o commit certo. Depois confira com `curl` se
   `<url>` e um arquivo de `js/` respondem 200.
 - O repositório é público: qualquer pessoa que achar o repositório vê a mídia.
-  O Caio já sabe e aceitou. A remoção da localização GPS das fotos fica com o Codex.
-- Antes da data, **nunca** publique `videos/maquina-do-tempo.mp4`.
+  O Caio já sabe e aceitou. A localização GPS sai na compressão (`midia.md`).
+- O vídeo da máquina do tempo é publicado **já na entrega**, só embaralhado
+  (`videos/maquina-do-tempo.cofre`). **Nunca** publique `maquina-do-tempo.mp4`:
+  se ele entrar num commit, fica no histórico do git para sempre.
 
 ## COMO-COLOCAR-NO-AR.txt (um por site)
 
@@ -50,9 +55,9 @@ Em passos simples:
 3. Publicar (git add/commit/push) e o endereço final.
 4. Gravar no NFC: app "NFC Tools" > Escrever > Adicionar registro > URL > colar o
    endereço > Escrever > encostar o cartão.
-5. No dia da liberação: colocar `videos/maquina-do-tempo.mp4` e dar push. Dizer onde
-   ficam a data (`js/conteudo.js`, campo `liberacao`) e a verificação
-   (`js/maquina.js`, função `procuraVideo`).
+5. A máquina do tempo abre sozinha na data: o vídeo já está publicado,
+   embaralhado. Não precisa fazer nada no dia. Dizer onde fica a data
+   (`js/conteudo.js`, campo `liberacao`).
 
 ## Resumo final para o Caio
 

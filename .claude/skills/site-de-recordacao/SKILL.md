@@ -1,6 +1,6 @@
 ---
 name: site-de-recordacao
-description: Cria, melhora, integra e publica os sites-presente de recordação do ensino médio do projeto sitesamigos (um site por amigo, aberto no celular por cartão NFC, com linha do tempo, contador, máquina do tempo, jogo feito pelo Codex e carta final). Use sempre que o Caio pedir para fazer, refazer, ajustar ou publicar o site de algum amigo, mandar uma pasta com ficha.txt, pedir para integrar um jogo do Codex (pasta jogo/), mexer no modelo do zip ou na especificação do Codex, mesmo que ele não diga "skill" nem "site de recordação".
+description: Cria, melhora, integra e publica os sites-presente de recordação do ensino médio do projeto sitesamigos (um site por amigo, aberto no celular por cartão NFC, com álbum de fotos, contador, máquina do tempo, jogo próprio e carta final). Use sempre que o Caio pedir para fazer, refazer, ajustar ou publicar o site de algum amigo, mandar uma pasta com ficha.txt, pedir para fazer, ajustar ou integrar o jogo de um amigo (pasta jogo/), mexer no modelo ou na especificação do jogo, mesmo que ele não diga "skill" nem "site de recordação".
 ---
 
 # Site de recordação (projeto sitesamigos)
@@ -18,14 +18,17 @@ resolvidas (estrutura de arquivos, máquina do tempo, ponte do jogo, carta), mas
 
 ## Quem faz o quê
 
-- **Claude (você):** o site inteiro. Identidade visual, abertura, linha do tempo,
-  diferenciais interativos, contador, máquina do tempo, seção do jogo, carta,
-  encerramento, integração do jogo, publicação no GitHub Pages.
-- **Codex:** o jogo (pasta `jogo/`) e a compressão das mídias. As regras dele
-  estão em `modelo-amigo/ESPECIFICACAO-CODEX.txt`.
-- Não crie, sugira nem programe o jogo de um amigo novo. Não comprima de novo
-  mídia que já chegou comprimida; só confira os tamanhos e avise se passar dos
-  limites da especificação (fotos até ~350 KB, vídeos até ~25 MB).
+- **Claude (você):** a compressão da mídia (`references/midia.md`) e o site
+  inteiro. Identidade visual, abertura, frases dos anos e álbum, diferenciais
+  interativos, contador, máquina do tempo, seção do jogo, carta, encerramento,
+  integração do jogo, publicação no GitHub Pages.
+- **O jogo também é seu** (pasta `jogo/`), seguindo
+  `modelo-amigo/ESPECIFICACAO-CODEX.txt` e `references/fazer-jogo.md`. O Codex fazia
+  essa parte antes; se o Caio mandar um jogo pronto dele, só integre
+  (`references/integracao-jogo.md`).
+- Não comprima de novo
+  mídia que já chegou comprimida; só confira os tamanhos (fotos até ~350 KB,
+  vídeos até ~25 MB). Se já existe `originais/<pasta>/`, a compressão foi feita.
 
 ## Com quem você fala
 
@@ -40,9 +43,11 @@ plano combinado, execute e conte o resultado resumido.
    "→"), `fotos/`, `videos/`, `audio/`, `jogo/`. Liste o que tem.
 2. **Conferir a mídia** com `ffprobe` (vem no PATH): tamanho, orientação real do
    vídeo (veja a rotação e rode `cropdetect`: um vídeo "1920x1080" pode ser vertical),
-   duração da música. Se algo estiver fora do limite, avise; não pare por isso.
-3. **Apontar o que falta** numa lista curta (campo obrigatório vazio, foto sem
-   prefixo, vídeo ausente). Para o que faltar, use um padrão sensato e diga qual.
+   duração da música. Mídia crua (vídeo de centenas de MB, `.mov`, música sem ser
+   `musica.mp3`): comprima seguindo `references/midia.md` e embaralhe a máquina
+   do tempo. Já comprimida: só confira os limites.
+3. **Apontar o que falta** numa lista curta (campo obrigatório vazio, foto com
+   nome que não vira legenda boa, como `IMG_2041.jpg`, vídeo ausente). Para o que faltar, use um padrão sensato e diga qual.
 4. **Propor o conceito em poucas linhas e esperar o ok do Caio:**
    - a metáfora visual do site (no Bolota: placar de estádio + álbum de figurinhas
      + fita VHS, tirados de futebol/Flamengo e do humor dele);
@@ -81,6 +86,16 @@ plano combinado, execute e conte o resultado resumido.
 - Informação importante nunca em letra miúda.
 - Mobile-first, vertical, 360–430 px. Respeite `env(safe-area-inset-*)` e
   `prefers-reduced-motion`.
+- **Sem zoom pré-definido (regra nova, vinda do teste no celular):** em celulares
+  de tela maior o site abriu já ampliado e o amigo tinha que dar pinça para
+  poder usar. Em todo site novo: `<meta name="viewport" content="width=device-width,
+  initial-scale=1, viewport-fit=cover">`; `html{-webkit-text-size-adjust:100%;
+  text-size-adjust:100%}`; `html,body{max-width:100%;overflow-x:hidden}`; nada
+  com largura fixa em px maior que a tela (use `%`, `vw`, `clamp()`,
+  `min(100%, …)`); imagens e vídeos com `max-width:100%`; nenhum elemento
+  decorativo (leque, brilho, rotação) pode alargar a página. Não bloqueie a pinça
+  (sem `user-scalable=no`), só garanta que ela não seja necessária. Teste em
+  larguras de 360, 390, 430 e 480 px e confira `scrollWidth == innerWidth`.
 
 ## Interatividade (o que fez o site ganhar)
 
@@ -104,11 +119,12 @@ que acendem, o aura-ômetro. Pediu "um pouco mais". Então:
   js/conteudo.js           TUDO que é pessoal (textos, datas, lista de fotos, música)
   js/app.js                monta as seções a partir do conteudo.js
   js/maquina.js            máquina do tempo
+  js/cofre.js              copie de assets/cofre.js (data do servidor + vídeo embaralhado)
   js/ponte-jogo.js         copie de assets/ponte-jogo.js (não mude o contrato)
   js/carta.js              carta trancada/destravada
   js/<diferencial>.js      um arquivo por diferencial
-  fotos/ videos/ audio/    mídia já comprimida
-  jogo/                    pasta do Codex (ou vazia)
+  fotos/ videos/ audio/    mídia já comprimida (máquina do tempo só como .cofre)
+  jogo/                    o jogo (veja references/fazer-jogo.md)
   COMO-COLOCAR-NO-AR.txt
 ```
 
@@ -118,8 +134,9 @@ relativos. Sem servidor, sem banco de dados, sem rastreador, `noindex`.
 ## Seções (resumo; detalhes em references/secoes.md)
 
 1. Abertura curta e marcante com o apelido; o toque de entrada libera a música.
-2. Linha do tempo 1º→3º ano como algo que se folheia (no Bolota: álbum que desliza
-   para o lado, figurinha que cola ao aparecer e vira ao tocar).
+2. Frases dos três anos (pergunta 9) e, separado, um álbum de fotos que se folheia
+   (no Bolota: álbum que desliza para o lado, figurinha que cola ao aparecer e vira
+   ao tocar). **Fotos não têm ano:** só legenda, tirada do nome do arquivo.
 3. Quem é a pessoa + memórias com interação + diferenciais.
 4. Contador de amizade ao vivo, com unidade escrita, e toque troca a unidade.
 5. Máquina do tempo: "faltam X dias" e a data por extenso em destaque.
@@ -127,24 +144,43 @@ relativos. Sem servidor, sem banco de dados, sem rastreador, `noindex`.
 7. Carta final trancada até vencer o jogo, com abertura de envelope.
 8. Encerramento calmo, com recapitulação (fotos) e assinatura.
 
+## Mascote Caio
+
+Todo site carrega o mascote compartilhado (`mascote/` na raiz): um script, uma
+fala `data-caio` por seção, canto oposto ao botão de música, escondido durante a
+abertura. Ele sempre volta pro canto depois de qualquer gesto. Tudo em
+`references/mascote.md`.
+
 ## Jogo
 
 O site abre `jogo/index.html` num iframe em camada fixa, pausa a música, retoma ao
 sair e volta ao mesmo ponto da página. A vitória fica guardada no celular e destrava
 a carta. Contrato de mensagens e como integrar: `references/integracao-jogo.md`.
-Use `assets/ponte-jogo.js` sem alterar o contrato, porque o Codex programa contra ele.
+Use `assets/ponte-jogo.js` sem alterar o contrato: os jogos já publicados dependem dele.
 
 ## Arquivos desta skill
 
 - `references/secoes.md` — requisitos e padrões aprovados de cada seção. Leia
   antes de construir.
-- `references/integracao-jogo.md` — contrato com o jogo do Codex e checagens.
+- `references/fazer-jogo.md` — como fazer o jogo: padrão, mecânicas já usadas, pixel arts, base.
+- `references/integracao-jogo.md` — contrato entre jogo e site e checagens.
 - `references/publicar.md` — checklist de teste, publicação, NFC, entrega.
+- `references/mascote.md` — como instalar e configurar o mascote Caio.
+- `references/midia.md` — como comprimir vídeo, foto e música (comandos ffmpeg).
 - `assets/ponte-jogo.js` — ponte do jogo pronta para copiar.
+- `assets/casca.js` — base dos jogos (telas, pausa, som, ajuda, mensagens).
+- `assets/base.js`, `assets/maquina.js`, `assets/carta.js` — peças do site iguais em
+  guilherme, vitor e xandao (som, álbum, contador, máquina do tempo, carta). Só o
+  visual e os textos mudam; os ids estão no `index.html` desses sites.
+- `assets/cofre.js` — hora do servidor e desembaralhador do vídeo da máquina.
+- `assets/embaralhar-video.ps1` — embaralha o vídeo da máquina e gera a chave.
 
 Fora da skill, no repositório:
-- `bolota/` — implementação de referência.
-- `modelo-amigo/` e `modelo-amigo.zip` — o modelo que o Caio preenche (ficha,
-  pastas com LEIA-ME, especificação do Codex, `ferramentas/testar-jogo.html`).
-  Se mudar alguma regra que afete o Codex ou a ficha, atualize o modelo e gere o
-  zip de novo.
+- `bolota/` — implementação de referência (anterior às regras de fotos sem ano
+  e do cofre da máquina do tempo; nesses dois pontos, siga esta skill).
+- `originais/<pasta>/` — mídia original e o `.mp4` limpo da máquina do tempo,
+  com `chave-maquina.txt`. Fora do git. Nunca publique.
+- `modelo-amigo/` — o modelo que o Caio preenche (ficha, pastas com LEIA-ME,
+  especificação do jogo). Entregue sempre como pasta normal, nunca como zip, e
+  sem `ferramentas/testar-jogo.html` (o Caio não quer). Se mudar alguma regra que
+  afete o jogo ou a ficha, atualize a pasta.

@@ -16,6 +16,12 @@ Os arquivos citados ficam em `bolota/`.
 - Cuidado: o apelido grande precisa caber em 360 px (`clamp()` no tamanho da fonte).
 - Timers da animação podem disparar depois que a abertura foi removida: confira se
   o elemento existe antes de mexer nele.
+- **iPhone (Safari com barra translúcida embaixo):** a camada fixa termina antes da
+  barra e o resto da página aparece por baixo. Sempre: `body.trancado main,
+  html.jogo-aberto main { visibility: hidden; }` e fundo do `body` escuro enquanto
+  trancado.
+- Som gerado (Web Audio) no iPhone: `navigator.audioSession.type = "playback"` e
+  ligar/retomar o AudioContext em `click`/`touchend` (em `pointerdown` o iPhone ignora).
 
 ## Música (vale para o site todo)
 
@@ -27,18 +33,30 @@ Os arquivos citados ficam em `bolota/`.
 - Pausa quando o jogo abre ou um vídeo toca. Volta ao sair do jogo, se estava tocando.
 - Diferenciais com som (ex.: violão) abaixam o volume da música enquanto tocam.
 
-## 2. Linha do tempo (1º ao 3º ano)
+## 2. Os três anos e o álbum de fotos
 
-- Fotos com prefixo `1ano_`, `2ano_`, `3ano_` (e `extra_`, sem ano). Ordem e
-  agrupamento saem do prefixo. A legenda sai do nome do arquivo: tira o prefixo, a
-  extensão, `_destaque` e o número final, e troca hífen por espaço.
-- Uma frase por ano (pergunta 9 da ficha). Sem frase: use algo neutro e avise.
+**Regra nova (decisão do Caio, dez/2026):** as fotos **não** são ligadas a ano.
+Ele não vai saber a data de muitas delas. Ano só aparece nas frases da pergunta 9.
+O Bolota foi feito antes dessa regra e ainda agrupa por ano; não use isso como modelo.
+
+- **Frases dos anos** (pergunta 9 da ficha): um bloco curto e próprio, antes do
+  álbum, com 1º, 2º e 3º ano e a frase de cada um, com algum gesto (ex.: cartão que
+  vira, fita que passa). Não tem foto nesse bloco. Ano sem frase: não invente,
+  deixe o ano de fora ou use algo neutro e avise. Sem nenhuma frase: pule o bloco.
+- **Álbum de fotos:** um só, sem divisão por ano. Nome do arquivo:
+  `[NN_]o-que-mostra[N][_destaque].jpg`.
+  - Ordem: pelo número do início (`01_`, `02_`...), se houver; senão, alfabética.
+  - Legenda: tira a extensão, o número do início com o `_`, o `_destaque` e o
+    número final, e troca hífen por espaço.
+  - Arquivo antigo com `1ano_`, `2ano_`, `3ano_` ou `extra_`: só tire o prefixo da
+    legenda. **Não use** para agrupar nem para escrever o ano em lugar nenhum.
 - **Nada de rolar todas as fotos em fila.** Isso cansou no beta. Padrão aprovado:
-  cada ano tem um cabeçalho fixo (`position: sticky`) com o número do ano e a frase,
-  e as fotos ficam num trilho que desliza para o lado (`scroll-snap`), com um
-  marcador "2/3".
+  as fotos ficam num trilho que desliza para o lado (`scroll-snap`), com um
+  marcador "5/14". Com muitas fotos (mais de ~12), pode dividir em 2 ou 3 trilhos
+  com títulos temáticos do próprio site (ex.: "lado A / lado B"), nunca por ano.
 - Interação: a foto "cola" quando aparece na tela (IntersectionObserver) e vira ao
-  ser tocada, mostrando o verso com número, legenda, ano e um botão para ampliar.
+  ser tocada, mostrando o verso com número, legenda e um botão para ampliar.
+  Nada de ano ou data no verso.
 - Cartão que se adapta à orientação da foto (retrato fica mais estreito) para não
   cortar rostos em foto de grupo.
 - Um contador de progresso ("figurinhas coladas 5/8") que aparece de novo no
@@ -76,15 +94,32 @@ Os arquivos citados ficam em `bolota/`.
   X meses / X dias". Na tela, "FALTAM", o número de dias enorme e "DIAS". Horas,
   minutos e segundos menores.
 - Sem data na ficha: 1 ano depois da data de entrega.
-- Antes da data: só a contagem e a mensagem de que ainda não é a hora. O caminho
-  do vídeo (`videos/maquina-do-tempo.mp4`, configurado no `conteudo.js`) **só é
-  montado depois da data**. No site real, o arquivo só é publicado no dia.
+- **Vídeo publicado já na entrega, embaralhado (decisão do Caio, dez/2026).** Ele
+  não vai lembrar de publicar daqui a um ano. Então:
+  - o vídeo vai para o site como `videos/maquina-do-tempo.cofre`, gerado por
+    `assets/embaralhar-video.ps1` (AES-256). No GitHub ele aparece como arquivo
+    que não toca. O `.mp4` limpo fica em `originais/<pasta>/` (fora do git);
+  - a chave vai no `conteudo.js` (`chaveMaquina`). Se o vídeo já foi embaralhado,
+    a chave está em `originais/<pasta>/chave-maquina.txt`. Para embaralhar de novo
+    com a mesma chave: `-Chave <hex>`;
+  - copie `assets/cofre.js` para `js/cofre.js` e carregue antes do `maquina.js`.
+    Use `COFRE.sincronizar()` para a hora (vem do servidor, então mudar a data do
+    celular não adianta) e `COFRE.abrir(conteudo.videoMaquina, conteudo.chaveMaquina)`
+    para pegar o endereço do vídeo. Não use `Date.now()` nem `?agora=` próprios
+    na máquina: o `cofre.js` já trata, e só aceita `?agora=` no computador.
+  - É criptografia básica: quem souber programar acha a chave no código. O Caio
+    sabe e aceitou.
+- Antes da data: só a contagem e a mensagem de que ainda não é a hora. O
+  `COFRE.abrir` **só é chamado depois da data**.
+- Enquanto `sincronizar()` não responde (meio segundo, normalmente), mostre a
+  contagem pelo relógio do aparelho, mas só libere a fita depois da resposta.
 - Depois da data: um gesto destrava (Bolota: tocar na fita, que entra no
-  videocassete, a TV chia e o vídeo toca). Se o vídeo não existir, mostre "a mensagem
-  ainda será publicada" e deixe tentar de novo. Use `?t=` + horário no endereço do
-  vídeo para o celular não lembrar de um "não existe" antigo.
+  videocassete, a TV chia e o vídeo toca). Durante o download (~20 MB) mostre que
+  está carregando (chiado, "lendo a fita..."). Se der `erro.semVideo`, mostre
+  "a mensagem ainda será publicada" e deixe tentar de novo.
 - Antes da data, a interação responde com humor ("faltam X dias", bordões).
-- Teste com `?agora=AAAA-MM-DD` no endereço (veja `bolota/js/maquina.js`).
+- Teste com `?agora=AAAA-MM-DD` no servidor local. O Bolota é anterior ao cofre:
+  use-o só para o visual da máquina, não para a parte de data e vídeo.
 - A barra de progresso do dia em que se conheceram até a abertura funciona bem.
 
 ## 6. Seção do jogo
