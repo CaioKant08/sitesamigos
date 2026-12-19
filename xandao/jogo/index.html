@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Duelo de phonk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="tela" aria-label="Xandão dançando contra um brainrot, com as notas 6 e 7 descendo"></canvas>
+<div class="cantos"><button data-acao="pausa" class="b-canto" id="b-pausa" aria-label="Pausar"><svg viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg></button><button data-acao="som" class="b-canto" id="b-som"><svg viewBox="0 0 20 20"><path d="M2 7h4l5-4v14l-5-4H2z"/><path class="onda" d="M13 6q3 4 0 8M15.5 4q5 6 0 12" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="risco" d="M13 7l5 6M18 7l-5 6" stroke="currentColor" stroke-width="2"/></svg></button></div>
+
+<section id="t-inicio" class="t t-inicio" hidden>
+  <h1><span>Duelo</span><span>de phonk</span></h1>
+  <div class="acoes"><button class="b" data-acao="jogar">dançar</button><button class="b2" data-acao="sair">voltar ao site</button></div>
+</section>
+<section id="t-fase" class="t t-caixa" hidden><div class="caixa"><img id="fase-rosto" alt="" hidden><p id="fase-cima"></p><h2 id="fase-titulo"></h2><p id="fase-texto"></p><button class="b" id="fase-botao" data-acao="seguir"></button></div></section>
+<section id="t-pausa" class="t t-caixa meio" hidden><div class="caixa"><h2>Pausado</h2><button class="b" data-acao="continuar">continuar</button><button class="b2" data-acao="recomecar">começar do zero</button><button class="b2" data-acao="sair">voltar ao site</button></div></section>
+<section id="t-perdeu" class="t t-perdeu" hidden><h2 id="l-num">-67</h2><p class="de">de aura</p><p id="perdeu-texto"></p><p id="perdeu-dica">Com ajuda, dá mais tempo de acertar e a aura não zera.</p><button class="b" id="perdeu-ajuda" data-acao="ajuda">jogar com ajuda</button><button class="b" data-acao="tentar">repetir o duelo</button><button class="b2" data-acao="sair">voltar ao site</button></section>
+<section id="t-venceu" class="t t-venceu" hidden><h2>Aura infinita</h2><p id="venceu-texto"></p><button class="b" data-acao="sair">abrir a carta no site</button><button class="b2" data-acao="jogar">jogar de novo</button></section>
+
+<script src="config.js"></script><script src="bichos.js"></script><script src="casca.js"></script><script src="jogo.js"></script>
+</body>
+</html>

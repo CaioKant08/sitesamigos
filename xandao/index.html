@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a0c">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Xandão</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="trancado" data-caio-pausa>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="n6" viewBox="-.6 -.6 6.2 9.2"><path fill-rule="evenodd" d="M1 0H5V2H2V3H4L5 4V7L4 8H1L0 7V1ZM2 5V6H3V5Z"/></symbol>
+      <symbol id="n7" viewBox="-.6 -.6 6.2 9.2"><path d="M0 0H5V2L3 8H.9L2.9 2H0Z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. ABERTURA: xerox preto e branco, o 6 e o 7 fazendo o gesto em volta do Xandao -->
+  <section id="abertura" aria-label="Abertura">
+    <div class="ab-raios" aria-hidden="true"></div>
+    <h1>Xandão</h1>
+    <div class="ab-meio" aria-hidden="true">
+      <svg class="ab-n ab-6"><use href="#n6"/></svg><svg class="ab-n ab-7"><use href="#n7"/></svg>
+      <img src="img/xandao.webp" width="249" height="610" alt="">
+    </div>
+    <div class="ab-pe"><button id="ab-entrar" class="botao" type="button">soltar o phonk</button><p>Liga o som.</p></div>
+  </section>
+
+  <button id="som" class="som" type="button" aria-label="Tocar ou pausar a música" hidden><span class="som-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  <div class="som-aviso" id="som-aviso" aria-live="polite"></div>
+  <audio id="musica" preload="none" loop></audio>
+
+  <main id="site">
+    <!-- 2. ALBUM -->
+    <section id="album" class="secao s-album" data-caio="Arrasta os edits e toca pra virar.">
+      <header class="cab"><h2>Seus edits</h2><p>Entra em preto e branco, o beat bate e a cor volta. Arrasta pro lado e toca pra virar.</p></header>
+      <div class="trilho" id="trilho"></div>
+      <p class="trilho-pe" id="album-conta"></p>
+    </section>
+
+    <!-- 3. QUEM E: a mesa que monta o beat -->
+    <section id="mesa" class="secao s-mesa" data-caio="Sobe os canais e escuta o beat nascer.">
+      <header class="cab"><h2 class="longo">Do que você é feito</h2><p>Sete canais, sete coisas suas. Sobe cada um e o phonk vai se montando.</p></header>
+      <div class="mesa">
+        <div class="mesa-topo"><span>Xandão mix</span><button id="mesa-toca" type="button" aria-pressed="false">tocar</button></div>
+        <div id="canais"></div>
+        <p class="mesa-texto" id="mesa-texto" aria-live="polite">Arrasta um canal pra direita.</p>
+      </div>
+      <p class="conta" id="mesa-conta"></p>
+    </section>
+
+    <!-- 4. LABORATORIO DE BRAINROT -->
+    <section id="lab" class="secao s-lab" data-caio="Cuidado com o que sai daí.">
+      <header class="cab"><h2 class="longo">Laboratório de brainrot</h2><p>Você sabe o nome de todos. Desses aqui não, porque acabaram de nascer.</p></header>
+      <div class="lab-tela"><canvas id="lab-tela" aria-label="Criatura criada no laboratório"></canvas><p id="lab-num" aria-hidden="true"></p></div>
+      <p class="lab-nome" id="lab-nome" aria-live="polite"></p>
+      <div class="lab-rolos"><button type="button" data-rolo="c">cabeça</button><button type="button" data-rolo="b">corpo</button><button type="button" data-rolo="p">pés</button></div>
+      <div class="centro"><button class="botao" id="lab-gera" type="button">misturar tudo</button><br><button class="botao-texto" id="lab-fala" type="button">ouvir o nome em italiano</button></div>
+      <p class="conta" id="lab-conta"></p>
+    </section>
+
+    <!-- 5. FARM DE AURA -->
+    <section id="aura" class="secao s-aura" data-caio="Segura nele e não mexe. Nem um pouco.">
+      <header class="cab"><h2>Farm de aura</h2><p>Aura não se pede. Segura o dedo no Xandão e não mexe nada.</p></header>
+      <div class="farm" id="farm" data-nivel="0">
+        <canvas id="farm-tela" aria-hidden="true"></canvas>
+        <p class="farm-num"><b id="farm-num">0</b><span id="farm-nivel">npc</span></p>
+        <p class="farm-distrai" id="farm-distrai" aria-hidden="true"></p>
+        <button id="farm-boneco" type="button" aria-label="Segurar para farmar aura"><img src="img/xandao.webp" width="249" height="610" alt="Xandão em pixel art" loading="lazy" draggable="false"></button>
+      </div>
+      <p class="farm-msg" id="farm-msg" aria-live="polite">Segura aqui. Quanto mais parado, mais aura.</p>
+      <p class="conta" id="farm-conta"></p>
+    </section>
+
+    <!-- 6. CONTADOR: a fita -->
+    <section id="contador" class="secao s-fita" data-caio="Toca na fita pra trocar a conta.">
+      <header class="cab"><h2>Lado A</h2><p>Essa amizade tá gravando até agora. Toca na fita pra contar de outro jeito.</p></header>
+      <button class="fita" id="ct-toque" type="button">
+        <span class="fita-rotulo"><b id="ct-num"></b><span id="ct-uni"></span></span>
+        <svg viewBox="0 0 300 74" aria-hidden="true"><path d="M44 4H256L270 70H30Z" fill="#0b0a0c"/><path d="M96 36H204" stroke="#8d1237" stroke-width="42"/><g class="rolo" style="transform-origin:86px 37px"><circle cx="86" cy="37" r="26" fill="#f3efe6"/><path d="M86 11V23M86 51V63M60 37H72M100 37H112M68 19L76 27M96 47L104 55M104 19L96 27M76 47L68 55" stroke="#0b0a0c" stroke-width="6"/><circle cx="86" cy="37" r="9" fill="#0b0a0c"/></g><g class="rolo" style="transform-origin:214px 37px"><circle cx="214" cy="37" r="26" fill="#f3efe6"/><path d="M214 11V23M214 51V63M188 37H200M228 37H240M196 19L204 27M224 47L232 55M232 19L224 27M204 47L196 55" stroke="#0b0a0c" stroke-width="6"/><circle cx="214" cy="37" r="9" fill="#0b0a0c"/></g></svg>
+      </button>
+      <div class="ct-linha"><p><b id="ct-d"></b>dias</p><p><b id="ct-h"></b>horas</p><p><b id="ct-m"></b>minutos</p><p><b id="ct-s"></b>segundos</p></div>
+      <p class="conta" id="ct-desde"></p>
+    </section>
+
+    <!-- 7. MAQUINA DO TEMPO: o banheiro ocupado -->
+    <section id="maquina" class="secao s-maquina" data-caio="Tá ocupado. Volta ano que vem.">
+      <header class="cab"><h2 class="longo">Banheiro do futuro</h2><p>Tem um vídeo meu pra você aí dentro. Só que tá ocupado até a data.</p></header>
+      <div class="maq-aviso"><p id="maq-rotulo">Abre em</p><strong id="maq-data"></strong><p id="maq-falta"></p></div>
+      <button class="cabine" id="maq-toque" type="button">
+        <span class="cab-dentro" aria-hidden="true"><svg class="privada" viewBox="0 0 160 220"><g stroke="#0b0a0c" stroke-width="6" stroke-linejoin="round"><path d="M34 22H126V96H34Z" fill="#dfe7ee"/><path d="M24 8H136V26H24Z" fill="#fff"/><path d="M20 128Q30 176 52 182V214H108V182Q130 176 140 128Z" fill="#eef3f7"/><ellipse cx="80" cy="88" rx="54" ry="44" fill="#fff"/><ellipse cx="80" cy="130" rx="66" ry="17" fill="#fff"/><ellipse cx="80" cy="130" rx="48" ry="9" fill="#2fb5c9" stroke-width="4"/><circle cx="60" cy="78" r="16" fill="#fff"/><circle cx="100" cy="78" r="16" fill="#fff"/></g><circle cx="62" cy="80" r="7"/><circle cx="102" cy="80" r="7"/><path d="M62 106Q80 118 98 106" fill="none" stroke="#0b0a0c" stroke-width="6" stroke-linecap="round"/></svg></span>
+        <span class="porta"><span class="trinco"></span><span class="pt-cima" id="maq-cima"></span><b id="maq-num"></b><span class="pt-baixo" id="maq-baixo"></span><span class="pt-relogio" id="maq-relogio"></span></span>
+      </button>
+      <p class="maq-msg" id="maquina-msg" aria-live="polite"></p>
+      <div class="video-caixa" id="maquina-video" hidden></div>
+      <div class="maq-tempo"><div class="maq-trilho"><i></i></div><p><span id="maq-de"></span><b id="maq-pct"></b><span id="maq-ate"></span></p></div>
+    </section>
+
+    <!-- 8. JOGO -->
+    <section id="jogo" class="secao s-jogo" data-caio="Polegares prontos? Six, seven.">
+      <div class="cartaz"><canvas id="jg-capa" aria-label="Xandão contra os quatro brainrots"></canvas><p>ao vivo</p></div>
+      <h2>Duelo de phonk</h2>
+      <p class="jg-sub">Quatro brainrots te chamaram pra dançar. Um polegar no 6, outro no 7, no ritmo.</p>
+      <p class="jg-premio" id="jogo-premio"></p>
+      <button class="botao" id="jg-abrir" type="button">dançar</button>
+    </section>
+
+    <!-- 9. CARTA: o bandeirao -->
+    <section id="carta" class="secao s-carta" data-caio="Essa é pra ouvir com calma.">
+      <header class="cab cab-calma"><h2>Debaixo do bandeirão</h2><p>Agora sem zoeira. Tem uma carta minha pra você.</p></header>
+      <button class="bandeirao" id="carta-cena" type="button" aria-label="Subir o bandeirão">
+        <svg viewBox="0 0 320 300" aria-hidden="true">
+          <defs><clipPath id="ba-corte"><path d="M0 0H320V300H0Z"/></clipPath></defs>
+          <path d="M0 0H320V300H0Z" fill="#23342c"/><g id="ba-torcida"></g>
+          <g class="ba-carta"><path d="M70 62H250V244H70Z" fill="#fffdf6" stroke="#0b0a0c" stroke-width="4"/><path d="M92 96H196M92 120H228M92 144H220M92 168H206" stroke="#b9b2a2" stroke-width="4"/><path d="M160 226Q132 206 146 194Q156 188 160 199Q164 188 174 194Q188 206 160 226Z" fill="#8d1237"/></g>
+          <g clip-path="url(#ba-corte)"><g class="ba-pano"><g class="ba-onda"><path d="M8 24Q60 12 110 24T212 24T312 24V264Q260 276 212 264T110 264T8 264Z" fill="#fff" stroke="#0b0a0c" stroke-width="5"/><path d="M10 26Q60 14 109 24V264Q60 252 10 262Z" fill="#8d1237"/><path d="M211 24Q260 36 310 26V262Q260 274 211 264Z" fill="#0b7a46"/><path d="M60 18V258M262 30V270" stroke="#000" stroke-opacity=".12" stroke-width="12"/><use href="#n6" x="112" y="98" width="46" height="70"/><use href="#n7" x="162" y="98" width="46" height="70"/></g></g></g>
+        </svg>
+      </button>
+      <p class="carta-status" id="carta-status" aria-live="polite"></p>
+      <div class="centro"><button class="botao" id="carta-acao" type="button"></button></div>
+      <div class="video-caixa carta-video" id="carta-video" hidden></div>
+    </section>
+
+    <!-- 10. FIM -->
+    <section id="fim" class="secao s-fim" data-caio="Valeu por tudo, Xandão.">
+      <button class="fim-67" id="fim-67" type="button" aria-label="Six seven"><svg><use href="#n6"/></svg><svg><use href="#n7"/></svg></button>
+      <p class="fim-frase" id="fim-frase"></p>
+      <p class="fim-assina" id="fim-assina"></p>
+      <div class="fim-fotos" id="fim-fotos"></div>
+      <p class="fim-conta" id="fim-conta"></p>
+      <button class="botao-texto" id="fim-topo" type="button">voltar pro começo</button>
+    </section>
+  </main>
+
+  <div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><figure><img id="zoom-img" alt=""><figcaption id="zoom-leg"></figcaption></figure><button id="zoom-fecha" type="button">fechar</button></div>
+
+  <script src="js/conteudo.js"></script>
+  <script src="jogo/bichos.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/mesa.js"></script>
+  <script src="js/laboratorio.js"></script>
+  <script src="js/aura.js"></script>
+  <script src="js/cofre.js"></script>
+  <script src="js/maquina.js"></script>
+  <script src="js/ponte-jogo.js"></script>
+  <script src="js/carta.js"></script>
+  <script defer src="../mascote/caio.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+DUELO DE PHONK
+
+O Xandão dança contra quatro brainrots inventados pra este jogo: Privadini Tenissoni,
+Capivarello Pneumatico, Jacarelli Televisore e, na final, Urubuzzo Rubronegrini.
+A turma fica na plateia.
+
+COMO JOGAR
+Polegar esquerdo no 6, direito no 7, quando a nota chegar no alvo. Nota comprida:
+segurar. Duas notas ligadas: os dois polegares juntos. Acertar puxa a aura, deixar
+passar perde. Se a aura zera, ou se a música acaba com menos da metade, é derrota.
+Um combo de 67 tem surpresa.
+No computador: setas esquerda e direita, ou as teclas 6 e 7.
+Depois de três derrotas aparece "jogar com ajuda" (mais tempo pra acertar e a aura
+não zera).
+
+ARQUIVOS
+config.js     textos, rivais, velocidade e dificuldade
+bichos.js     fábrica de brainrots (o laboratório do site também usa)
+jogo.js       regras, partitura e o phonk, que é gerado na hora
+casca.js      telas, pausa, som e conversa com o site
+assets/       personagens em pixel art (os mesmos dos outros jogos)
+
+INTEGRAÇÃO
+O site abre jogo/index.html num iframe. O jogo avisa "pronto", "venceu" e "sair" e
+atende "pausar" e "retomar". Só o site cuida da carta.
+
+TESTES
+Partidas simuladas com erro de mira humano vão do começo ao fim em pouco mais de três
+minutos, sem contar derrotas.
+Falta confirmar som, atraso do áudio e desempenho em Android e iPhone de verdade.
